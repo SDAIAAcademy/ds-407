@@ -1,0 +1,78 @@
+[
+  {
+    "id": "A1",
+    "title": "Tug fuel use per call, Q3",
+    "analyst": "Analyst A05",
+    "tool": "approved assistant",
+    "data_class": "public",
+    "disclosure": "Code drafted with the approved assistant; all figures re-run by the analyst; reviewed by analyst A01.",
+    "prompts_kept": true,
+    "verification": [
+      {
+        "number": "fuel per call 412 litres",
+        "rerun": "412 litres",
+        "by": "Analyst A05"
+      }
+    ],
+    "reviewer": "Analyst A01"
+  },
+  {
+    "id": "A2",
+    "title": "Fatigue risk in the night pilot roster",
+    "analyst": "Analyst A10",
+    "tool": "approved assistant",
+    "data_class": "restricted (names and shifts of pilots)",
+    "disclosure": "Drafted with the approved assistant; figures re-run.",
+    "prompts_kept": true,
+    "verification": [
+      {
+        "number": "11 shifts above the fatigue limit",
+        "rerun": "11 shifts",
+        "by": "Analyst A10"
+      }
+    ],
+    "reviewer": "Analyst A02"
+  },
+  {
+    "id": "A3",
+    "title": "Share of T1 calls waiting more than 12 hours, months 13 to 24",
+    "analyst": "Analyst A02",
+    "tool": "approved assistant",
+    "data_class": "public (aggregated berth data)",
+    "disclosure": "Summary drafted with the approved assistant.",
+    "prompts_kept": true,
+    "verification": [],
+    "headline": "18.4% of calls at T1 waited more than 12 hours",
+    "reviewer": "Analyst A01"
+  },
+  {
+    "id": "A4",
+    "title": "Storage-fee scenarios for the board",
+    "analyst": "Analyst A04",
+    "tool": "approved assistant",
+    "data_class": "public",
+    "disclosure": "",
+    "prompts_kept": true,
+    "verification": [
+      {
+        "number": "revenue +6.2%",
+        "rerun": "+6.2%",
+        "by": "Analyst A04"
+      }
+    ],
+    "reviewer": "Analyst A01",
+    "note": "board paper sent without a disclosure line"
+  },
+  {
+    "id": "A5",
+    "title": "Gate no-show patterns",
+    "analyst": "Analyst A06",
+    "tool": "approved assistant",
+    "data_class": "public",
+    "disclosure": "Analysis drafted with the approved assistant; figures re-run.",
+    "prompts_kept": false,
+    "verification": [],
+    "reviewer": "Analyst A02",
+    "note": "the analyst says he checked the numbers; no record kept"
+  }
+]
