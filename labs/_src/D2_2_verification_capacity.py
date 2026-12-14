@@ -8,7 +8,7 @@
 #
 # Day 2 · Session 2 (Verification capacity for assisted work) · 25 min.
 #
-# Musawwada, the unit's drafting assistant, drafts dashboard refreshes, ad-hoc counts, briefing notes, board figures
+# The unit's drafting assistant drafts dashboard refreshes, ad-hoc counts, briefing notes, board figures
 # and model code. The unit's rules say every assisted number is verified before it leaves the unit, and the unit
 # budgets 16 hours a week for that. In week 5 the assistant was opened to every analyst. You find whether
 # verification still fits the hours, look for checks that became rubber stamps, and write a rule whose demand fits.
@@ -38,12 +38,12 @@ if IN_COLAB:
     os.chdir("/content/ds-407/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rassahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("ports.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import rassahil as U
+import ports as U
 
 d = U.drafts()
 v = U.js("verification")
@@ -154,7 +154,7 @@ U.check(rule["sample_every"] <= 10, "level 1 drafts are still sampled, at least 
 # %%
 def write_rule(rule: dict) -> dict:
     # BEGIN SOLUTION
-    return {"scope": "Every draft by Musawwada that leaves the analyst: dashboards, counts, notes, board figures, code",
+    return {"scope": "Every draft by the drafting assistant that leaves the analyst: dashboards, counts, notes, board figures, code",
             "level_2_up": "Verified in full before release: each number re-run, each line of code read and run",
             "level_1": f"One draft in {rule['sample_every']}, chosen at random, verified in full; the others get a {rule['quick_check_min']}-minute check of the headline number",
             "cap": f"At most {rule['cap_model_code']} model-code drafts a week; the rest wait for the next week",
@@ -168,7 +168,7 @@ def write_rule(rule: dict) -> dict:
 try:
     written = write_rule(rule)
 except NotImplementedError:
-    written = {"scope": "Every draft by Musawwada that leaves the analyst",
+    written = {"scope": "Every draft by the drafting assistant that leaves the analyst",
                "level_2_up": "Verified in full before release",
                "level_1": "One draft in 4, chosen at random, verified in full; the others get a 2-minute check",
                "cap": "At most 2 model-code drafts a week; the rest wait", "when_over_capacity": "Drafts wait; none is released unchecked",

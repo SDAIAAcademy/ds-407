@@ -22,7 +22,7 @@ if IN_COLAB:
     os.chdir("/content/ds-407/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rassahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("ports.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -36,7 +36,7 @@ for lib in ("pandas", "numpy"):
 print("missing libraries:", missing or "none")
 assert not missing, missing
 
-import rassahil as U
+import ports as U
 
 calls = U.csv("berth_calls")
 print(f"berth_calls.csv: {len(calls):,} vessel calls, {calls.terminal.nunique()} terminals, {calls.month.nunique()} months")

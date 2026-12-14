@@ -1,9 +1,9 @@
 """Helpers shared by every lab of Leading Analytical Work: Review, Standards and Stakeholders (DS-407).
 
-The case: Ras Sahil Ports Authority, a fictional port authority, and its analytics unit of twelve analysts. All data
+The case: a fictional port authority on the Gulf coast (the case organisation) and its analytics unit of twelve analysts. All data
 is synthetic (prepare_data.py, seed 407).
 
-    import rassahil as U
+    import ports as U
     U.js("requests")                      # data/requests.json
     U.check(cond, "what is true")         # prints a tick, or stops with what is not true yet
     U.sponsor("director", "question?")       # the scripted stand-in for a role-played sponsor
@@ -28,7 +28,7 @@ import pandas as pd
 LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 OUT = LABS / "out"
-QUICK = os.getenv("RASSAHIL_QUICK", "0") == "1"
+QUICK = os.getenv("PORTS_QUICK", "0") == "1"
 AREAS = ["question fit", "data", "method", "inference", "communication"]
 EFFECTS = ["low", "medium", "high"]
 
@@ -52,7 +52,7 @@ _load_env()
 
 # ------------------------------------------------------------------ files and checks
 def pick(full, quick):
-    """The small value in quick mode (RASSAHIL_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (PORTS_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -576,7 +576,7 @@ def review_problems(rev: dict) -> list[str]:
         probs.append("the review comes before the first result is used, not after")
     if len(rev.get("assumptions", [])) < 3:
         probs.append("list at least three assumptions of the method for the expert to test")
-    if rev.get("expert") and re.search(r"analyst|assistant|musawwada", str(rev["expert"]), re.I):
+    if rev.get("expert") and re.search(r"analyst|assistant", str(rev["expert"]), re.I):
         probs.append("the expert knows the process the method describes: someone outside the unit")
     return probs
 

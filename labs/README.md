@@ -1,7 +1,7 @@
 # Leading Analytical Work: Review, Standards and Stakeholders: labs
 
 Notebooks for the SDAIA Academy course **DS-407 Leading Analytical Work: Review, Standards and Stakeholders**. Every
-lab works on **Ras Sahil Ports Authority**, a fictional port authority, and its analytics unit of twelve analysts. Each
+lab works on **a fictional port authority on the Gulf coast** (the case organisation) and its analytics unit of twelve analysts. Each
 lab starts from files supplied in `data/`, so none depends on an earlier lab, and each has a solution in `solutions/`.
 All data is synthetic and generated with a fixed seed by `prepare_data.py`.
 
@@ -39,11 +39,11 @@ stand-in and say so.
 | `OPENROUTER_API_KEY` | empty | a free key from <https://openrouter.ai/keys>; optional |
 | `ASSISTANT_MODEL` | `google/gemma-4-31b-it:free` | any free model id from <https://openrouter.ai/models?max_price=0> |
 | `ASSISTANT_FALLBACKS` | `google/gemma-4-26b-a4b-it:free` | tried in order when the first is busy |
-| `RASSAHIL_QUICK` | `0` | `1` is accepted for the course's test runs; every lab is already fast |
+| `PORTS_QUICK` | `0` | `1` is accepted for the course's test runs; every lab is already fast |
 
 Free model ids change every few weeks: if the default disappears, pick another free model.
 
-The drafts of Musawwada, the unit's assistant, are recorded in `data/`: the labs review them and measure the time
+The drafts of the unit's drafting assistant are recorded in `data/`: the labs review them and measure the time
 it takes to verify them; they do not generate new ones. The sponsor and the second reviewer of the role-plays (Labs 2.1 and 3.1) have scripted stand-ins
 in `data/roles.json`; in class the trainer or a peer plays them, with an observer for Lab 3.1.
 

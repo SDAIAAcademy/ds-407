@@ -2,7 +2,8 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2"]
 # ///
-"""Write the synthetic data of Ras Sahil Ports Authority into labs/data/ (seed 407).
+"""Write the synthetic data of the case organisation, a fictional port authority on the Gulf coast, into labs/data/
+(seed 407).
 
 Everything here is invented: the authority, its people, its vessels and every number. The same files come out on
 every run. The planted problems and the numbers each lab's solution should print are in solutions/answer_key.md.
@@ -565,7 +566,7 @@ def write_capstone(rng):
 
 
 # ---------------------------------------------------------------------------------------------- 9 · unit standard, references
-UNIT_STANDARD = """# Analytical quality standard, Ras Sahil analytics unit (reference version)
+UNIT_STANDARD = """# Analytical quality standard, analytics unit of the port authority (reference version)
 
 The reference version that Labs 3.3, 3.4 and the capstone cite. Your own draft from Day 1 may differ.
 
@@ -989,7 +990,7 @@ def write_kpi(df):
 
 
 def erlang_wait(c, lam, s):
-    """Mean wait of an M/M/c queue (Erlang C), as rassahil.erlang_wait."""
+    """Mean wait of an M/M/c queue (Erlang C), as ports.erlang_wait."""
     import math
     a = lam * s
     top = a ** c / math.factorial(c) * c / (c - a)
@@ -997,7 +998,7 @@ def erlang_wait(c, lam, s):
 
 
 def simulate_wait(c, lam, s, booked, reps=5, n=100_000):
-    """As rassahil.simulate_wait, with the same random streams ([SEED, 8, booked, replication])."""
+    """As ports.simulate_wait, with the same random streams ([SEED, 8, booked, replication])."""
     out = []
     for r in range(reps):
         rng = np.random.default_rng([SEED, 8, int(booked), r])

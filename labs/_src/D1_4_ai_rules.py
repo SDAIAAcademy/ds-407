@@ -8,7 +8,8 @@
 #
 # Day 1 · Session 4 (Rules for AI-assisted analysis) · 25 min.
 #
-# More and more of the unit's work starts as a draft by Musawwada, the drafting assistant. The national Generative AI
+# You head the analytics unit of a fictional port authority on the Gulf coast (the case organisation).
+# More and more of the unit's work starts as a draft by the unit's drafting assistant. The national Generative AI
 # Guidelines for Government set duties for every user; your unit needs them as rules an analyst can follow and a
 # reviewer can check: what is **verified**, what is **disclosed**, what process evidence is **kept**, what **data**
 # may go to an assistant. You write them on one page and test them on eight scenarios from the unit.
@@ -37,13 +38,13 @@ if IN_COLAB:
     os.chdir("/content/ds-407/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rassahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("ports.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import rassahil as U
+import ports as U
 
 # %% [markdown]
 # ## 1 · The guideline duties (5')
@@ -144,7 +145,7 @@ U.check(right >= 7, "at least seven of eight scenarios decided as the reference"
 # not have yet.
 
 # %%
-md = ["# Rules for AI-assisted analysis, Ras Sahil analytics unit (draft)", ""]
+md = ["# Rules for AI-assisted analysis, analytics unit of the port authority (draft)", ""]
 for part, rs in rules.items():
     md += [f"**{part.capitalize()}**"] + [f"- {r['id']}. {r['rule']}" for r in rs] + [""]
 md += ["Based on the SDAIA Generative AI Guidelines for Government (duties G1 to G7 of the digest)."]

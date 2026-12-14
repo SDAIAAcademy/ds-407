@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 1 (Assurance proportionate to risk) · 25 min.
 #
-# You are the head of the analytics unit of Ras Sahil Ports Authority. Last year the unit decided the
+# You are the head of the analytics unit of a fictional port authority on the Gulf coast (the case organisation). Last year the unit decided the
 # assurance of each request case by case. You read the log of 30 requests, write the standard that sets the level
 # from the effect of an error and the complexity of the work, grade six new requests with it, and test it the only
 # way that counts: does a second reviewer, working alone with your standard, reach the same levels?
@@ -36,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/ds-407/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rassahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("ports.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import rassahil as U
+import ports as U
 
 req = U.js("requests")
 log = pd.DataFrame(req["log"])
@@ -173,7 +173,7 @@ try:
 except NotImplementedError:
     tighter = "(not written yet)"
 U.check(same >= 5, "a peer with your standard reaches your level on at least five of six requests")
-md = ["# Assurance standard, Ras Sahil analytics unit (draft)", "", "| effect \\ complexity | low | medium | high |", "|---|---|---|---|"]
+md = ["# Assurance standard, analytics unit of the port authority (draft)", "", "| effect \\ complexity | low | medium | high |", "|---|---|---|---|"]
 md += [f"| {e} | " + " | ".join(str(standard["matrix"][e][c]) for c in U.EFFECTS) + " |" for e in U.EFFECTS]
 md += ["", f"Escalators: {standard['escalators']} (at most level {standard['max_level']}).", "", "**Definitions**"]
 md += [f"- {k}: {v}" for k, v in standard.get("definitions", {}).items()]

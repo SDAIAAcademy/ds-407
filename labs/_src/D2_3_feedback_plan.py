@@ -36,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/ds-407/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rassahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("ports.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import rassahil as U
+import ports as U
 
 review = pd.DataFrame(U.js("new_analyst_review"))
 print(review.to_string(index=False))
