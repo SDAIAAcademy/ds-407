@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-407 · Level 400
 
 Set the unit's quality standard, run review as a system, and hold the line on evidence with sponsors
 
-Participants lead the analytics unit of the fictional Ras Sahil Ports Authority: twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard and review checklist, re-run and review colleagues' analyses, set the unit's rules for AI-assisted work, turn review findings into feedback, and negotiate scope, deadline and evidence with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.
+Participants lead the analytics unit of the fictional Ras Sahil Ports Authority: twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard, decide which manual steps to automate, turn a quarter of re-runs into repository rules, set the unit's rules for AI-assisted work and the hours to verify it, review colleagues' analyses and turn findings into feedback, agree a KPI definition with the domain teams that own it, and negotiate scope and deadline with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -30,9 +30,9 @@ Participants lead the analytics unit of the fictional Ras Sahil Ports Authority:
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Set the standard | Assurance proportionate to risk; A team review checklist; Reproducibility as a team rule; Rules for AI-assisted analysis | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Review and develop | Calibrating reviewers; Auditing assisted work; Feedback that builds skill; Review capacity and mentoring | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Work with sponsors | Scope and deadline; Agreeing the evidence first; Pressure on a finding; Reporting quality and correcting errors | [`slides/day3.html`](slides/day3.html) |
+| Day 1 | Set the standard | Assurance proportionate to risk; Automating error-prone manual steps; Reproducibility as a team rule; Rules for AI-assisted analysis | [`slides/day1.html`](slides/day1.html) |
+| Day 2 | Review and develop | Calibrating reviewers; Verification capacity for assisted work; Feedback that builds skill; Review capacity and mentoring | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Work with sponsors | Scope and deadline; Agreed definitions and new methods; Pressure on a finding; Reporting quality and correcting errors | [`slides/day3.html`](slides/day3.html) |
 | Capstone | Capstone: the staffing pack and the review meeting |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -50,15 +50,15 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | | Session | Lab | File |
 |---|---|---|---|
 | 1.1 | Day 1 · Session 1 | Six requests, four levels | [`D1_1_assurance_levels.ipynb`](labs/D1_1_assurance_levels.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb) |
-| 1.2 | Day 1 · Session 2 | A checklist adapted from REFORMS | [`D1_2_team_checklist.ipynb`](labs/D1_2_team_checklist.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_team_checklist.ipynb) |
-| 1.3 | Day 1 · Session 3 | Re-run a senior analyst's repository | [`D1_3_rerun_repository.ipynb`](labs/D1_3_rerun_repository.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_rerun_repository.ipynb) |
+| 1.2 | Day 1 · Session 2 | Which manual step to automate first | [`D1_2_automate_manual_steps.ipynb`](labs/D1_2_automate_manual_steps.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_automate_manual_steps.ipynb) |
+| 1.3 | Day 1 · Session 3 | Rules from a quarter of re-runs | [`D1_3_repository_policy.ipynb`](labs/D1_3_repository_policy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_repository_policy.ipynb) |
 | 1.4 | Day 1 · Session 4 | Rules for assisted work | [`D1_4_ai_rules.ipynb`](labs/D1_4_ai_rules.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb) |
 | 2.1 | Day 2 · Session 1 | Two reviewers, one analysis | [`D2_1_calibrate_reviewers.ipynb`](labs/D2_1_calibrate_reviewers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb) |
-| 2.2 | Day 2 · Session 2 | Audit five assisted analyses | [`D2_2_audit_assisted.ipynb`](labs/D2_2_audit_assisted.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_audit_assisted.ipynb) |
+| 2.2 | Day 2 · Session 2 | Verification hours for assisted drafts | [`D2_2_verification_capacity.ipynb`](labs/D2_2_verification_capacity.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_verification_capacity.ipynb) |
 | 2.3 | Day 2 · Session 3 | Feedback and a three-month plan | [`D2_3_feedback_plan.ipynb`](labs/D2_3_feedback_plan.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_3_feedback_plan.ipynb) |
 | 2.4 | Day 2 · Session 4 | A quarter's review rota | [`D2_4_review_capacity.ipynb`](labs/D2_4_review_capacity.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_4_review_capacity.ipynb) |
 | 3.1 | Day 3 · Session 1 | A result in a week | [`D3_1_scope_deadline.ipynb`](labs/D3_1_scope_deadline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb) |
-| 3.2 | Day 3 · Session 2 | An analysis agreement | [`D3_2_analysis_agreement.ipynb`](labs/D3_2_analysis_agreement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_analysis_agreement.ipynb) |
+| 3.2 | Day 3 · Session 2 | One definition, one new method | [`D3_2_kpi_new_method.ipynb`](labs/D3_2_kpi_new_method.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_kpi_new_method.ipynb) |
 | 3.3 | Day 3 · Session 3 | Drop the feeder result? | [`D3_3_pressure_finding.ipynb`](labs/D3_3_pressure_finding.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb) |
 | 3.4 | Day 3 · Session 4 | A quality statement and a correction | [`D3_4_quality_correction.ipynb`](labs/D3_4_quality_correction.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb) |
 <!-- /academy:labs -->
@@ -106,9 +106,15 @@ Each line is a capability; the examples are interchangeable.
 - [Kapoor et al. (2024): REFORMS, consensus-based recommendations for machine-learning-based science, Science Advances](https://doi.org/10.1126/sciadv.adk3452)
 - [REFORMS checklist and guidelines](https://reforms.cs.princeton.edu/)
 
+### Reproducible pipelines and new methods
+
+- [Government Analysis Function: Reproducible Analytical Pipelines (RAP) strategy](https://analysisfunction.civilservice.gov.uk/policy-store/reproducible-analytical-pipelines-strategy/)
+- [Adan and Resing (2015): Queueing Systems, lecture notes, Eindhoven University of Technology](https://www.win.tue.nl/~iadan/queueing.pdf)
+
 ### Review and agreement
 
 - [Cohen (1968): Weighted kappa, Psychological Bulletin 70(4)](https://doi.org/10.1037/h0026256)
+- [Parasuraman and Manzey (2010): Complacency and bias in human use of automation, Human Factors 52(3)](https://doi.org/10.1177/0018720810376055)
 
 ### National references
 
