@@ -165,7 +165,7 @@ Lab 1.1 · 25 min
 
 Read the unit's log of 30 requests, write the assurance matrix with its escalators, grade six new requests by risk and complexity, and compare your levels with a second reviewer's.
 
-[D1_1_assurance_levels.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D1_1_assurance_levels.ipynb)
+[D1_1_assurance_levels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb)
 
 - [ ] Read the log: where errors after release came from (5 min)
 - [ ] Write the matrix and its escalators (7 min)
@@ -263,7 +263,7 @@ Lab 1.2 · 25 min
 
 Draft a checklist from question to conclusion by adapting a published reproducibility checklist (REFORMS, 32 items): keep, rewrite or drop each item, add the privacy and classification check, and set the level at which each item applies.
 
-[D1_2_team_checklist.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D1_2_team_checklist.ipynb)
+[D1_2_team_checklist.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_team_checklist.ipynb)
 
 - [ ] Map the 32 items to the five review areas (6 min)
 - [ ] Keep, rewrite or drop each item (8 min)
@@ -373,7 +373,7 @@ Lab 1.3 · 25 min
 
 Re-run a colleague's cargo-dwell analysis from its repository, record every step that failed and its kind, and reproduce the reported figure.
 
-[D1_3_rerun_repository.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D1_3_rerun_repository.ipynb)
+[D1_3_rerun_repository.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_rerun_repository.ipynb)
 
 - [ ] Follow the README exactly (5 min)
 - [ ] Log each failure with its kind (8 min)
@@ -467,7 +467,7 @@ Lab 1.4 · 25 min
 
 Write what analysts must verify, disclose and keep as evidence when an assistant drafts work, on one page, and test the rules on eight scenarios from the unit.
 
-[D1_4_ai_rules.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D1_4_ai_rules.ipynb)
+[D1_4_ai_rules.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb)
 
 - [ ] Read the guideline duties (5 min)
 - [ ] Write the verify, disclose and keep rules (9 min)
@@ -640,7 +640,7 @@ Lab 2.1 · 25 min
 
 Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree.
 
-[D2_1_calibrate_reviewers.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D2_1_calibrate_reviewers.ipynb)
+[D2_1_calibrate_reviewers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
 
 - [ ] Re-run and review alone (9 min)
 - [ ] Rate each finding by its effect on the decision (5 min)
@@ -742,7 +742,7 @@ Lab 2.2 · 25 min
 
 Check five assistant-drafted analyses from the unit's log against the rules for AI-assisted work, recompute the one headline that can be recomputed, and record each breach with its rule.
 
-[D2_2_audit_assisted.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D2_2_audit_assisted.ipynb)
+[D2_2_audit_assisted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_audit_assisted.ipynb)
 
 - [ ] Read the rules and the log (4 min)
 - [ ] Check each record against the rules (9 min)
@@ -844,7 +844,7 @@ Lab 2.3 · 25 min
 
 Turn review findings on a new analyst's notebook into a feedback note that names the reasoning, and a three-month plan built on her skills profile.
 
-[D2_3_feedback_plan.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D2_3_feedback_plan.ipynb)
+[D2_3_feedback_plan.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_3_feedback_plan.ipynb)
 
 - [ ] Choose three findings to raise (5 min)
 - [ ] Write each note: observation, effect, reasoning, next step (9 min)
@@ -932,7 +932,7 @@ Lab 2.4 · 25 min
 
 Plan a quarter's review load and pairings for a team of twelve: assign 40 planned analyses to reviewers under the separation and seniority rules, find the shortfall and choose how to close it.
 
-[D2_4_review_capacity.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D2_4_review_capacity.ipynb)
+[D2_4_review_capacity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_4_review_capacity.ipynb)
 
 - [ ] Review hours by level for the quarter (5 min)
 - [ ] Assign reviewers under the rules (9 min)
@@ -1082,7 +1082,7 @@ Lab 3.1 · 25 min
 
 Role-play the director of marine operations, who wants the berth-allocation result in a week: agree what can be answered by the deadline, keep the agreement when his constraints change, and record it.
 
-[D3_1_scope_deadline.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D3_1_scope_deadline.ipynb)
+[D3_1_scope_deadline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb)
 
 - [ ] Size the questions against the deadline (5 min)
 - [ ] Open the meeting and ask (6 min)
@@ -1179,7 +1179,7 @@ Lab 3.2 · 25 min
 
 Write an analysis agreement for the pilot decision: question, decision rule and an evidence threshold the data can detect, with roles and sign-off.
 
-[D3_2_analysis_agreement.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D3_2_analysis_agreement.ipynb)
+[D3_2_analysis_agreement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_analysis_agreement.ipynb)
 
 - [ ] The decision and its options (5 min)
 - [ ] Compute the change the data can detect (8 min)
@@ -1276,7 +1276,7 @@ Lab 3.3 · 25 min
 
 Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from the pilot evaluation: recompute it, weigh the options, decide, and record the decision citing the unit's standard and the ethics principles.
 
-[D3_3_pressure_finding.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D3_3_pressure_finding.ipynb)
+[D3_3_pressure_finding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb)
 
 - [ ] Read the request and recompute the subgroup (6 min)
 - [ ] Weigh the options (5 min)
@@ -1361,7 +1361,7 @@ Lab 3.4 · 25 min
 
 Draft a board-paper quality statement for the pilot evaluation (what was checked, by whom, what remains uncertain) and a correction notice for the Q2 cargo-dwell figure found wrong after release.
 
-[D3_4_quality_correction.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D3_4_quality_correction.ipynb)
+[D3_4_quality_correction.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb)
 
 - [ ] Write the quality statement (8 min)
 - [ ] Find and size the Q2 error (7 min)

@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-407/slides/day1.md
   - Explain the four assurance roles and why the assurer is independent of the analyst
   - Grade a request by the effect of an error and the complexity of the work
   - Assign an assurance level with a matrix a peer applies the same way
-  - [Lab 1.1: Six requests, four levels (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D1_1_assurance_levels.ipynb)
+  - [Lab 1.1: Six requests, four levels (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb)
 - **Session 2: A team review checklist**
   - Adapt a published checklist to the unit's work instead of adopting it whole
   - Write each item as a question answered with evidence
   - Tie each item to the assurance levels, with a privacy and classification check in every level
-  - [Lab 1.2: A checklist adapted from REFORMS (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D1_2_team_checklist.ipynb)
+  - [Lab 1.2: A checklist adapted from REFORMS (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_team_checklist.ipynb)
 - **Session 3: Reproducibility as a team rule**
   - Re-run an analysis from its repository before reading its conclusions
   - Classify reproduction failures by kind
   - Write repository rules that make a re-run routine
-  - [Lab 1.3: Re-run a senior analyst's repository (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D1_3_rerun_repository.ipynb)
+  - [Lab 1.3: Re-run a senior analyst's repository (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_rerun_repository.ipynb)
 - **Session 4: Rules for AI-assisted analysis**
   - Turn the national generative AI guidelines into rules for analytical work
   - Specify the process evidence each analyst keeps
   - Test a rule set on real cases before adopting it
-  - [Lab 1.4: Rules for assisted work (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D1_4_ai_rules.ipynb)
+  - [Lab 1.4: Rules for assisted work (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb)
 
 ### Day 2: Review and develop
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-407/slides/day2.md
   - Rate review findings by their effect on the decision
   - Measure agreement between two reviewers, beyond chance
   - Turn disagreements into clearer checklist wording
-  - [Lab 2.1: Two reviewers, one analysis (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D2_1_calibrate_reviewers.ipynb)
+  - [Lab 2.1: Two reviewers, one analysis (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
 - **Session 2: Auditing assisted work**
   - Audit work against rules from its evidence, not its claims
   - Recompute a number an assistant drafted
   - Record each breach with the rule it breaks
-  - [Lab 2.2: Audit five assisted analyses (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D2_2_audit_assisted.ipynb)
+  - [Lab 2.2: Audit five assisted analyses (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_audit_assisted.ipynb)
 - **Session 3: Feedback that builds skill**
   - Choose the findings worth raising with an analyst
   - Write feedback that names the reasoning, not only the error
   - Plan development with goals, evidence and unaided practice
-  - [Lab 2.3: Feedback and a three-month plan (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D2_3_feedback_plan.ipynb)
+  - [Lab 2.3: Feedback and a three-month plan (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_3_feedback_plan.ipynb)
 - **Session 4: Review capacity and mentoring**
   - Estimate a quarter's review hours from assurance levels
   - Assign reviewers under separation and seniority rules
   - Use review pairings to develop analysts
-  - [Lab 2.4: A quarter's review rota (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D2_4_review_capacity.ipynb)
+  - [Lab 2.4: A quarter's review rota (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_4_review_capacity.ipynb)
 
 ### Day 3: Work with sponsors
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-407/slides/day3.md
   - Size questions against a deadline, review time included
   - Offer options when a request cannot be met as asked
   - Record what was agreed and what was not
-  - [Lab 3.1: A result in a week (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D3_1_scope_deadline.ipynb)
+  - [Lab 3.1: A result in a week (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb)
 - **Session 2: Agreeing the evidence first**
   - Write the decision rule before the analysis
   - Check an evidence threshold against what the data can detect
   - Record roles and sign-off in the agreement
-  - [Lab 3.2: An analysis agreement (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D3_2_analysis_agreement.ipynb)
+  - [Lab 3.2: An analysis agreement (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_analysis_agreement.ipynb)
 - **Session 3: Pressure on a finding**
   - Tell a legitimate challenge from pressure to suppress
   - Respond with options that keep the finding
   - Record a decision with its reasons and references
-  - [Lab 3.3: Drop the feeder result? (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D3_3_pressure_finding.ipynb)
+  - [Lab 3.3: Drop the feeder result? (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb)
 - **Session 4: Reporting quality and correcting errors**
   - Write a quality statement a board can read
   - Correct a released figure quickly and openly
   - Link a correction to the change in process
-  - [Lab 3.4: A quality statement and a correction (25 min)](https://sdaiaacademy.github.io/ds-407/labs/D3_4_quality_correction.ipynb)
+  - [Lab 3.4: A quality statement and a correction (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb)
 
 ### Capstone: Capstone: the staffing pack and the review meeting
 
@@ -167,4 +167,4 @@ A quality-assurance pack for one high-risk analysis (applied standard, review re
 
 SDAIA Academy · Data Science Track · Leading Analytical Work: Review, Standards and Stakeholders
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit a746638
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 5de9dec

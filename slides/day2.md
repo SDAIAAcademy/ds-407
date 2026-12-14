@@ -162,7 +162,7 @@ Lab 2.1 · 25 min
 
 Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree.
 
-[D2_1_calibrate_reviewers.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D2_1_calibrate_reviewers.ipynb)
+[D2_1_calibrate_reviewers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
 
 - [ ] Re-run and review alone (9 min)
 - [ ] Rate each finding by its effect on the decision (5 min)
@@ -264,7 +264,7 @@ Lab 2.2 · 25 min
 
 Check five assistant-drafted analyses from the unit's log against the rules for AI-assisted work, recompute the one headline that can be recomputed, and record each breach with its rule.
 
-[D2_2_audit_assisted.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D2_2_audit_assisted.ipynb)
+[D2_2_audit_assisted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_audit_assisted.ipynb)
 
 - [ ] Read the rules and the log (4 min)
 - [ ] Check each record against the rules (9 min)
@@ -366,7 +366,7 @@ Lab 2.3 · 25 min
 
 Turn review findings on a new analyst's notebook into a feedback note that names the reasoning, and a three-month plan built on her skills profile.
 
-[D2_3_feedback_plan.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D2_3_feedback_plan.ipynb)
+[D2_3_feedback_plan.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_3_feedback_plan.ipynb)
 
 - [ ] Choose three findings to raise (5 min)
 - [ ] Write each note: observation, effect, reasoning, next step (9 min)
@@ -454,7 +454,7 @@ Lab 2.4 · 25 min
 
 Plan a quarter's review load and pairings for a team of twelve: assign 40 planned analyses to reviewers under the separation and seniority rules, find the shortfall and choose how to close it.
 
-[D2_4_review_capacity.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D2_4_review_capacity.ipynb)
+[D2_4_review_capacity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_4_review_capacity.ipynb)
 
 - [ ] Review hours by level for the quarter (5 min)
 - [ ] Assign reviewers under the rules (9 min)

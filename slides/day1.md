@@ -149,7 +149,7 @@ Lab 1.1 · 25 min
 
 Read the unit's log of 30 requests, write the assurance matrix with its escalators, grade six new requests by risk and complexity, and compare your levels with a second reviewer's.
 
-[D1_1_assurance_levels.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D1_1_assurance_levels.ipynb)
+[D1_1_assurance_levels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb)
 
 - [ ] Read the log: where errors after release came from (5 min)
 - [ ] Write the matrix and its escalators (7 min)
@@ -247,7 +247,7 @@ Lab 1.2 · 25 min
 
 Draft a checklist from question to conclusion by adapting a published reproducibility checklist (REFORMS, 32 items): keep, rewrite or drop each item, add the privacy and classification check, and set the level at which each item applies.
 
-[D1_2_team_checklist.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D1_2_team_checklist.ipynb)
+[D1_2_team_checklist.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_team_checklist.ipynb)
 
 - [ ] Map the 32 items to the five review areas (6 min)
 - [ ] Keep, rewrite or drop each item (8 min)
@@ -357,7 +357,7 @@ Lab 1.3 · 25 min
 
 Re-run a colleague's cargo-dwell analysis from its repository, record every step that failed and its kind, and reproduce the reported figure.
 
-[D1_3_rerun_repository.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D1_3_rerun_repository.ipynb)
+[D1_3_rerun_repository.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_rerun_repository.ipynb)
 
 - [ ] Follow the README exactly (5 min)
 - [ ] Log each failure with its kind (8 min)
@@ -451,7 +451,7 @@ Lab 1.4 · 25 min
 
 Write what analysts must verify, disclose and keep as evidence when an assistant drafts work, on one page, and test the rules on eight scenarios from the unit.
 
-[D1_4_ai_rules.ipynb](https://sdaiaacademy.github.io/ds-407/labs/D1_4_ai_rules.ipynb)
+[D1_4_ai_rules.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb)
 
 - [ ] Read the guideline duties (5 min)
 - [ ] Write the verify, disclose and keep rules (9 min)
