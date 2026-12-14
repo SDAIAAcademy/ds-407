@@ -1,0 +1,22 @@
+{
+  "kpi": "Berth waiting per call",
+  "period": "months 1 to 12",
+  "definitions": {
+    "marine operations": "Mean waiting per call: every call in the period; a diverted call counts 24 hours; weather closures count.",
+    "commercial affairs": "Mean waiting per call: calls with a recorded wait only; calls during weather closures left out."
+  },
+  "card_fields": [
+    "name",
+    "purpose",
+    "population",
+    "start_event",
+    "end_event",
+    "exclusions",
+    "diverted_calls",
+    "unit_and_aggregation",
+    "owner",
+    "signed_by",
+    "version",
+    "change_control"
+  ]
+}

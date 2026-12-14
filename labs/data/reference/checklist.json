@@ -5,8 +5,8 @@
     "from": [
       "1a"
     ],
-    "item": "Does the analysis answer the decision question in the agreement, for the population it names?",
-    "evidence": "the agreement and the headline cell",
+    "item": "Does the analysis answer the decision question in the analysis plan, for the population it names?",
+    "evidence": "the analysis plan and the headline cell",
     "min_level": 1
   },
   {
@@ -14,7 +14,7 @@
     "area": "question fit",
     "from": [],
     "item": "Is the decision rule written down before the results, and is the result read against it?",
-    "evidence": "the dated agreement",
+    "evidence": "the dated analysis plan",
     "min_level": 2
   },
   {

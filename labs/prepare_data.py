@@ -138,47 +138,13 @@ def write_requests():
     return log, under
 
 
-# ---------------------------------------------------------------------------------------------- 2 · REFORMS items
-REFORMS = [  # our short paraphrase of each REFORMS item (Kapoor et al. 2024); module numbers as published
-    ("1a", "Study goals", "The population or setting the claim is about"),
-    ("1b", "Study goals", "Why that population or setting was chosen"),
-    ("1c", "Study goals", "Why a machine-learning method is used at all"),
-    ("2a", "Computational reproducibility", "The datasets used, with a way to identify the exact version"),
-    ("2b", "Computational reproducibility", "The code that produces every result, with its exact version"),
-    ("2c", "Computational reproducibility", "The computing environment: hardware, system, packages and versions"),
-    ("2d", "Computational reproducibility", "A README that says how to produce the results"),
-    ("2e", "Computational reproducibility", "One script that reproduces all reported results"),
-    ("3a", "Data quality", "Where the data come from and when, and how labels were made"),
-    ("3b", "Data quality", "The frame the data are drawn from"),
-    ("3c", "Data quality", "Why the data suit the task"),
-    ("3d", "Data quality", "How the outcome is defined, with its descriptive statistics"),
-    ("3e", "Data quality", "How many records there are"),
-    ("3f", "Data quality", "How much is missing, and where"),
-    ("3g", "Data quality", "Why the data represent the population of the claim"),
-    ("4a", "Data preprocessing", "Which records were excluded, and why"),
-    ("4b", "Data preprocessing", "How impossible or corrupt records were handled"),
-    ("4c", "Data preprocessing", "Every transformation from raw data to the analysed data"),
-    ("5a", "Modelling", "Every model fitted, with its features and loss"),
-    ("5b", "Modelling", "Why these kinds of model were chosen"),
-    ("5c", "Modelling", "How models were evaluated: splits and validation"),
-    ("5d", "Modelling", "How the reported model was selected"),
-    ("5e", "Modelling", "How hyperparameters were tuned"),
-    ("5f", "Modelling", "That comparisons are made against fair baselines"),
-    ("6a", "Data leakage", "That preprocessing and modelling use only training information"),
-    ("6b", "Data leakage", "How duplicates and dependencies between training and test data were handled"),
-    ("6c", "Data leakage", "That every feature is legitimate for the task"),
-    ("7a", "Metrics and uncertainty", "The metrics used, and why they fit the question"),
-    ("7b", "Metrics and uncertainty", "Uncertainty estimates and how they were computed"),
-    ("7c", "Metrics and uncertainty", "Why the statistical tests fit, with their assumptions checked"),
-    ("8a", "Generalisability and limitations", "Evidence that the result holds outside the data"),
-    ("8b", "Generalisability and limitations", "Where the result is not expected to hold"),
-]
+# ---------------------------------------------------------------------------------------------- 2 · the unit's checklist (items adapted from REFORMS)
 
 AREAS = ["question fit", "data", "method", "inference", "communication"]
 
 CHECKLIST_REF = [
-    {"id": "Q1", "area": "question fit", "from": ["1a"], "item": "Does the analysis answer the decision question in the agreement, for the population it names?", "evidence": "the agreement and the headline cell", "min_level": 1},
-    {"id": "Q2", "area": "question fit", "from": [], "item": "Is the decision rule written down before the results, and is the result read against it?", "evidence": "the dated agreement", "min_level": 2},
+    {"id": "Q1", "area": "question fit", "from": ["1a"], "item": "Does the analysis answer the decision question in the analysis plan, for the population it names?", "evidence": "the analysis plan and the headline cell", "min_level": 1},
+    {"id": "Q2", "area": "question fit", "from": [], "item": "Is the decision rule written down before the results, and is the result read against it?", "evidence": "the dated analysis plan", "min_level": 2},
     {"id": "D1", "area": "data", "from": ["2a", "3a"], "item": "Are the data sources and extract dates recorded, so the same files can be found again?", "evidence": "the data manifest", "min_level": 1},
     {"id": "D2", "area": "data", "from": ["4a", "3f"], "item": "Are excluded and missing records counted, with the reason for each exclusion?", "evidence": "a count per exclusion step", "min_level": 1},
     {"id": "D3", "area": "data", "from": ["6b"], "item": "Have duplicates been looked for, and removed or explained?", "evidence": "the duplicate count", "min_level": 2},
@@ -193,8 +159,7 @@ CHECKLIST_REF = [
 ]
 
 
-def write_reforms():
-    wjson(DATA / "reforms_items.json", [{"id": i, "module": m, "item": t} for i, m, t in REFORMS])
+def write_checklist():
     wjson(REF / "checklist.json", CHECKLIST_REF)
 
 
@@ -377,8 +342,6 @@ print(f"MEAN IMPORT DWELL {imports.dwell_days.mean():.2f}")
 
 def write_cargo(rng):
     q3 = make_containers(rng, 13, 540, 1000)
-    calls = sorted(q3.vessel_call.unique())
-    lookup = pd.DataFrame({"vessel_call": calls, "terminal": [TERMINALS[i % 4] for i in range(len(calls))]})
     repo = REPOS / "cargo_dwell"
     if repo.exists():
         shutil.rmtree(repo)
@@ -391,24 +354,6 @@ def write_cargo(rng):
     wtext(repo / "README.md", "# cargo_dwell\n\nMean import dwell for the quarterly note.\n\n1. Put `containers.csv` in `data/`.\n"
           "2. `pip install -r requirements.txt`\n3. `python dwell.py`\n\nThe Q3 result is in `report.md`.\n")
     wtext(repo / "report.md", f"# Cargo dwell, Q3\n\nMean import dwell: **{true_import:.2f} days** ({(q3.move_type == 'import').sum():,} import containers).\n")
-    lookup.to_csv(DATA / "berth_lookup.csv", index=False, lineterminator="\n")   # the file the analyst sends when asked
-    wjson(REF / "rerun.json", {
-        "patches": [
-            ["dwell.py", 'summary = summary.append({"terminal": t, "mean_dwell": round(g.dwell_days.mean(), 2)}, ignore_index=True)',
-             'summary.loc[len(summary)] = [t, round(g.dwell_days.mean(), 2)]'],
-            ["dwell.py", "boxes = boxes.sample(2000)", "# sample removed by the reviewer"],
-        ],
-        "steps": [
-            {"what failed": "absolute path to the analyst's desktop", "kind": "path", "fix": "relative path data/containers.csv"},
-            {"what failed": "the README names containers.csv; the repository holds containers_q3.csv", "kind": "documentation", "fix": "renamed the file in the copy"},
-            {"what failed": "data/berth_lookup.csv is read but not in the repository", "kind": "missing input", "fix": "asked for the file; added it"},
-            {"what failed": "DataFrame.append no longer exists in pandas 2; no version pinned", "kind": "library version", "fix": "the same row added with .loc"},
-            {"what failed": "two runs give two figures: an unseeded sample", "kind": "randomness", "fix": "removed the sample"},
-        ],
-        "gap": {"what failed": "the script keeps transshipment with imports; the report removed it by hand", "kind": "manual step", "fix": "filter move_type == 'import' in the script"},
-        "reported": round(true_import, 2), "with_transshipment": round(with_trans, 2),
-    })
-
     # Q2: the extract behind the released board figure loaded weeks 5 and 6 twice
     q2 = make_containers(rng, 13, 540, 0)
     short = q2.week.isin([5, 6])
@@ -468,37 +413,13 @@ SCENARIOS = [
 ]
 
 
-def write_ai(df):
+def write_ai():
     wjson(DATA / "guidelines_digest.json", GUIDE)
     wjson(DATA / "rules_reference.json", RULES_REF)
     wjson(DATA / "scenarios.json", [{"id": s["id"], "text": s["text"]} for s in SCENARIOS])
     wjson(REF / "rules.json", RULES_REF)
     wjson(REF / "scenarios.json", {s["id"]: {"decision": s["key"], "rules": s["rules"]} for s in SCENARIOS})
 
-    # five assisted analyses from the unit's log; A3's headline can be recomputed from berth_calls.csv
-    d = df[(df.month >= 13) & (df.terminal == "T1")].dropna(subset=["wait_h"])
-    share = float((d.wait_h > 12).mean() * 100)
-    log = [
-        {"id": "A1", "title": "Tug fuel use per call, Q3", "analyst": "Analyst A05", "tool": "approved assistant", "data_class": "public",
-         "disclosure": "Code drafted with the approved assistant; all figures re-run by the analyst; reviewed by analyst A01.",
-         "prompts_kept": True, "verification": [{"number": "fuel per call 412 litres", "rerun": "412 litres", "by": "Analyst A05"}], "reviewer": "Analyst A01"},
-        {"id": "A2", "title": "Fatigue risk in the night pilot roster", "analyst": "Analyst A10", "tool": "approved assistant", "data_class": "restricted (names and shifts of pilots)",
-         "disclosure": "Drafted with the approved assistant; figures re-run.", "prompts_kept": True,
-         "verification": [{"number": "11 shifts above the fatigue limit", "rerun": "11 shifts", "by": "Analyst A10"}], "reviewer": "Analyst A02"},
-        {"id": "A3", "title": "Share of T1 calls waiting more than 12 hours, months 13 to 24", "analyst": "Analyst A02", "tool": "approved assistant", "data_class": "public (aggregated berth data)",
-         "disclosure": "Summary drafted with the approved assistant.", "prompts_kept": True,
-         "verification": [], "headline": "18.4% of calls at T1 waited more than 12 hours", "reviewer": "Analyst A01"},
-        {"id": "A4", "title": "Storage-fee scenarios for the board", "analyst": "Analyst A04", "tool": "approved assistant", "data_class": "public",
-         "disclosure": "", "prompts_kept": True,
-         "verification": [{"number": "revenue +6.2%", "rerun": "+6.2%", "by": "Analyst A04"}], "reviewer": "Analyst A01", "note": "board paper sent without a disclosure line"},
-        {"id": "A5", "title": "Gate no-show patterns", "analyst": "Analyst A06", "tool": "approved assistant", "data_class": "public",
-         "disclosure": "Analysis drafted with the approved assistant; figures re-run.", "prompts_kept": False,
-         "verification": [], "reviewer": "Analyst A02", "note": "the analyst says he checked the numbers; no record kept"},
-    ]
-    wjson(DATA / "assisted_log.json", log)
-    key = {"A1": [], "A2": ["C1"], "A3": ["V1", "K2"], "A4": ["D1"], "A5": ["K1", "K2"]}
-    wjson(REF / "audit.json", {"breaches": key, "a3_recomputed_pct": round(share, 1)})
-    return round(share, 1)
 
 
 # ---------------------------------------------------------------------------------------------- 6 · feedback, capacity
@@ -666,6 +587,27 @@ S-9. Every paper at level 2 or above carries a quality statement: the level, wha
 uncertain with a number, any assisted part, the classification.
 S-10. An error found after release is corrected within five working days by a notice that gives the released and
 corrected values, the cause in the process, the decisions affected, the process change and who is told.
+S-11. A manual step between a source and a recurring figure is automated when automating it pays back within a year.
+The automated step runs beside the manual one until both agree on every month whose figure is known to be right.
+S-12. Assisted drafts are verified within the unit's weekly verification hours: every draft at level 2 or above, and a
+random sample at level 1. A draft that cannot be verified this week waits; it is not released unchecked.
+S-13. Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the
+process. A change gets a new version, and figures computed under an older version keep its label.
+S-14. A method new to the unit is tested on a case with a known answer and reviewed by an expert before its first
+result is used in a decision.
+"""
+
+
+SIGNED_PLAN = """# Analysis plan: slot booking at T2 (signed before the analysis)
+
+Question. Should slot booking be extended from T2 to all four terminals next quarter?
+Options. Extend to all terminals; keep it at T2 and fix the feeder slots; stop slot booking.
+Comparison. Waiting at T2 before and after the change, against the other three terminals over the same months.
+Data. Berth calls, months 1 to 24. Calls during weather closures are left out. A diverted call counts 24 hours.
+Decision rule. Extend if waiting at T2 falls by at least 2.0 hours per call against the other terminals,
+and no vessel type at T2 waits more than 2.0 hours longer.
+Assurance. Level 3: re-run and review by a second analyst; approved by the head of the analytics unit.
+Signed. Director of marine operations (commissioner); head of the analytics unit; before the analysis started.
 """
 
 
@@ -691,7 +633,7 @@ def write_references(df, cargo, pipeline, analysts):
             {"month": 1, "goal": "Choose a comparison group every time", "activity": "Two pair reviews with a senior analyst",
              "evidence": "Two analyses passed on item M1", "support": "A senior analyst, one hour a week"},
             {"month": 2, "goal": "Verify every assisted number before review", "activity": "A verification table in each assisted analysis",
-             "evidence": "Three analyses with complete verification records", "support": "The audit checklist and a monthly check"},
+             "evidence": "Three analyses with complete verification records", "support": "The verification rule and a monthly check"},
             {"month": 3, "goal": "State uncertainty for decision numbers", "activity": "One analysis done unaided, without the assistant",
              "evidence": "An unaided analysis that passes a level 2 review", "support": "A worked example and a senior review"},
         ],
@@ -707,23 +649,7 @@ def write_references(df, cargo, pipeline, analysts):
                    "working_days": 4, "options_offered": ["A", "B"],
                    "after_change": "With four days, option B: it answers the feeder question that was added; diversions move to the next board."},
     })
-    import math
-    rows = []
-    for m in (3, 6, 12):
-        d = df[(df.weather_closure == 0) & (df.month <= 12 + m)].assign(wait_h=df.wait_h.fillna(24.0))
-        after, t2 = d.month >= 13, d.terminal == "T2"
-        cells = [d[a & b].wait_h for a in (after, ~after) for b in (t2, ~t2)]
-        se = math.sqrt(sum(c.var(ddof=1) / len(c) for c in cells))
-        rows.append({"months_after": m, "se_h": round(se, 3), "mdc_h": round(2.8 * se, 2)})
-    wjson(REF / "agreement.json", {
-        "decision": {"question": "Should slot booking be extended from T2 to all four terminals next quarter?",
-                     "options": ["Extend to all terminals", "Keep at T2 only and fix the feeder slots", "Stop slot booking"]},
-        "mdc": rows,
-        "rule": {"decision_rule": "Extend if waiting at T2 falls by at least 2.0 hours per call against the other terminals, and no vessel type waits more than 2.0 hours longer.",
-                 "evidence_threshold_h": 2.0, "data": "Months 1 to 24, weather closures left out, diverted calls at 24 hours"},
-        "roles": {"level": 3, "analyst": "Senior analyst A02", "assurer": "Second reviewer (A01)", "approver": "Head of the analytics unit",
-                  "commissioner": "Director of marine operations", "signed_before": "the analysis starts"},
-    })
+    wtext(DATA / "signed_plan.md", SIGNED_PLAN)
     t2 = df[df.terminal == "T2"]
     finding = {"feeder_h": round(did(df, lambda d: d.vessel_type == "feeder", fill_diverted=24.0), 2),
                "others_h": round(did(df, lambda d: d.vessel_type != "feeder", fill_diverted=24.0), 2),
@@ -738,12 +664,12 @@ def write_references(df, cargo, pipeline, analysts):
                     {"option": "Keep the table, add context and the commercial team's plan", "effect": "The finding stays, with a constructive role for the sponsor."}],
         "record": {"request": "Remove the feeder table", "finding_checked": f"Feeders +{finding['feeder_h']} h at T2",
                    "options": ["Remove", "Keep", "Keep with context"], "decision": "Keep the feeder table, with context",
-                   "reasons": ["The signed agreement includes the vessel-type condition in the decision rule.",
+                   "reasons": ["The signed analysis plan includes the vessel-type condition in the decision rule.",
                                "The result is large and rests on hundreds of calls.",
                                "The local feeder lines bear the cost and would be left out of the paper."],
                    "standard_clauses": ["S-7", "S-8"], "principles": ["Fairness", "Transparency & Explainability", "Accountability & Responsibility"],
                    "who_told": "The requester and the sponsor", "date_recorded": "the day of the request"},
-        "reply": "Thank you for the note. I will keep the feeder table, because the signed agreement makes it part of the decision rule, and I will add the context your team asked for.",
+        "reply": "Thank you for the note. I will keep the feeder table, because the signed analysis plan makes it part of the decision rule, and I will add the context your team asked for.",
     })
     wjson(REF / "quality.json", {
         "statement": {"level": "Level 3", "checked": ["re-run", "comparison", "numbers traced", "no personal data"],
@@ -759,22 +685,385 @@ def write_references(df, cargo, pipeline, analysts):
     return assign, second
 
 
+# ---------------------------------------------------------------------------------------------- 10 · manual steps (Lab 1.2)
+HOUR_SAR = 300  # the unit's costing rate for an analyst hour (invented)
+MANUAL_STEPS = [  # id, output, step, runs a year, minutes a run, cost of one error in SAR, hours to automate, errors last year
+    ("M1", "Monthly cargo-dwell note", "Remove transshipment boxes by hand in a spreadsheet", 12, 20, 6000, 6, 3),
+    ("M2", "Weekly berth occupancy", "Copy the four terminal sheets into one workbook", 52, 25, 900, 10, 5),
+    ("M3", "Quarterly tariff revenue", "Retype the totals into the board paper's table", 4, 30, 12000, 5, 1),
+    ("M4", "Monthly pilot hours", "Convert roster times to local time by hand", 12, 15, 2400, 3, 2),
+    ("M5", "Weekly berth occupancy", "Rename the columns after each export", 52, 5, 300, 2, 0),
+    ("M6", "Annual statistics", "Update chart labels and footnotes by hand", 1, 120, 3000, 16, 1),
+    ("M7", "Monthly crane downtime", "Filter the month's dates by hand", 12, 10, 1500, 3, 4),
+    ("M8", "Quarterly tug usage", "Match two files by vessel name, by eye", 4, 90, 4000, 40, 2),
+]
+OTHER_ERRORS = [  # errors of the year that no manual step caused
+    ("Weekly berth occupancy", "method", "a two-week average reported as weekly"),
+    ("Tariff scenarios", "method", "a scenario used last year's volumes"),
+    ("Pilot fatigue note", "inference", "a difference of two shifts called a trend"),
+    ("Gate no-shows", "data", "a source table loaded before its late records arrived"),
+    ("Monthly crane downtime", "communication", "a chart axis that did not start at zero"),
+    ("Annual statistics", "data", "a duplicated vessel call"),
+]
+
+
+def write_manual_steps(rng):
+    steps = [{"id": i, "output": o, "step": s, "runs_per_year": r, "minutes_per_run": m, "cost_per_error_sar": c,
+              "automate_hours": a} for i, o, s, r, m, c, a, _ in MANUAL_STEPS]
+    wjson(DATA / "manual_steps.json", {"hour_sar": HOUR_SAR, "steps": steps})
+
+    # 12 months of the monthly cargo-dwell extract, and the figures the unit released by hand
+    rows, k = [], 0
+    for month in range(1, 13):
+        for _ in range(int(rng.integers(160, 200))):
+            k += 1
+            mt = rng.choice(["import", "export", "transshipment"], p=[0.55, 0.30, 0.15])
+            mean = {"import": 4.6, "export": 3.0, "transshipment": 7.5}[mt]
+            rows.append({"month": month, "box_id": f"B{k:05d}", "move_type": mt,
+                         "dwell_days": round(float(rng.gamma(4.0, mean / 4.0)), 2)})
+    boxes = pd.DataFrame(rows)
+    boxes.to_csv(DATA / "dwell_monthly.csv", index=False, lineterminator="\n")
+    right = boxes[boxes.move_type == "import"].groupby("month").dwell_days.mean()
+    released = right.round(2).to_dict()
+    slipped = {4: 0.5, 9: 0.35}  # the share of transshipment rows the manual filter left in, in two months
+    for month, share in slipped.items():
+        m = boxes[boxes.month == month]
+        trans = m[m.move_type == "transshipment"]
+        left = trans.iloc[: int(round(len(trans) * share))]
+        released[month] = round(float(pd.concat([m[m.move_type == "import"], left]).dwell_days.mean()), 2)
+    pd.DataFrame({"month": list(released), "released_days": list(released.values())}).to_csv(
+        DATA / "dwell_released.csv", index=False, lineterminator="\n")
+
+    # the error log: every error found last year in review or after release, with its cause
+    log, n = [], 0
+    m1_months = {4: "after release", 6: "in review", 9: "after release"}
+    for i, o, s, r, m, c, a, errs in MANUAL_STEPS:
+        months = sorted(m1_months) if i == "M1" else sorted(rng.choice(range(1, 13), size=errs, replace=False).tolist())
+        for mo in months:
+            n += 1
+            found = m1_months[mo] if i == "M1" else ("after release" if rng.random() < 0.3 else "in review")
+            log.append({"error_id": f"E{n:02d}", "month": int(mo), "output": o, "cause": "manual step", "step_id": i,
+                        "found": found, "what": s.lower()})
+    for o, cause, what in OTHER_ERRORS:
+        n += 1
+        log.append({"error_id": f"E{n:02d}", "month": int(rng.integers(1, 13)), "output": o, "cause": cause, "step_id": "",
+                    "found": "in review", "what": what})
+    log = sorted(log, key=lambda e: (e["month"], e["error_id"]))
+    pd.DataFrame(log).to_csv(DATA / "error_log.csv", index=False, lineterminator="\n")
+
+    table = []
+    for i, o, s, r, m, c, a, errs in MANUAL_STEPS:
+        time_sar = r * m / 60 * HOUR_SAR
+        err_sar = errs * c
+        yearly = time_sar + err_sar
+        table.append({"id": i, "errors": errs, "time_sar": round(time_sar), "error_sar": err_sar, "yearly_sar": round(yearly),
+                      "automate_sar": a * HOUR_SAR, "payback_months": round(a * HOUR_SAR / yearly * 12, 1)})
+    table.sort(key=lambda t: t["payback_months"])
+    auto = right.round(2)
+    differ = [int(mo) for mo in released if abs(released[mo] - auto[mo]) > 0.005]
+    wrong_filter = boxes[boxes.move_type != "export"].groupby("month").dwell_days.mean().round(2)
+    wjson(REF / "manual.json", {
+        "errors_by_step": {i: errs for i, *_, errs in MANUAL_STEPS},
+        "ranking": table,
+        "automate": [t["id"] for t in table if t["payback_months"] <= 12],
+        "parallel": {"months_match": 12 - len(differ), "months_differ": differ,
+                     "released": {str(k): v for k, v in released.items()}, "automated": {str(k): float(v) for k, v in auto.items()},
+                     "wrong_filter_months_match": int(sum(abs(released[mo] - wrong_filter[mo]) <= 0.005 for mo in released))},
+        "decision": {"automate": [t["id"] for t in table if t["payback_months"] <= 12],
+                     "keep_manual": [t["id"] for t in table if t["payback_months"] > 12],
+                     "check": "The automated M1 step runs beside the manual one; it must equal every month the review confirmed, and each month it differs must be an error in the log.",
+                     "owner": "A senior analyst owns the code; the head of unit signs the switch-over."},
+        "record": {"step": "M1: remove transshipment boxes by hand for the monthly cargo-dwell note",
+                   "evidence": f"{dict((i, e) for i, *_, e in MANUAL_STEPS)['M1']} errors last year in the error log, 2 of them found after release",
+                   "yearly_cost_sar": table[0]["yearly_sar"], "automate_cost_sar": table[0]["automate_sar"],
+                   "payback_months": table[0]["payback_months"],
+                   "parallel_run": f"{12 - len(differ)} of 12 months agree; months {', '.join(map(str, differ))} differ, and each is an M1 error in the error log",
+                   "switch_over": "Run both for the next two monthly notes; switch when they agree, then stop the manual step",
+                   "owner": "A senior analyst owns the code; the head of unit signs the switch-over"},
+    })
+    return {"ranking": table, "differ": differ}
+
+
+# ---------------------------------------------------------------------------------------------- 11 · re-run record (Lab 1.3)
+RERUN_KINDS = {  # kind: (failures in the quarter, minutes lost range)
+    "absolute path": (9, (5, 12)),
+    "no lock file": (7, (15, 25)),
+    "README drift": (6, (40, 60)),
+    "missing input": (5, (50, 70)),
+    "no seed": (3, (20, 30)),
+    "manual step": (4, (120, 180)),
+    "undefined column": (4, (15, 25)),
+}
+MECHANISMS = {  # how a rule is enforced: setup hours once, reviewer minutes per re-run, share of the failures it prevents
+    "template repository": {"setup_h": 4, "review_min": 0, "prevents": 0.5,
+                            "note": "a starting repository with the folders, lock file and dictionary in place; covers new repositories only"},
+    "automated check": {"setup_h": 3, "review_min": 0, "prevents": 0.95,
+                        "note": "a script run on every commit; it can only check what a machine can see in the files"},
+    "reviewer checklist item": {"setup_h": 0, "review_min": 5, "prevents": 0.7,
+                                "note": "one more question for the reviewer at every re-run; catches what needs judgement"},
+}
+MACHINE_SEES = {  # can a script detect the failure from the repository's files?
+    "absolute path": "yes: a drive letter or a home folder in the code",
+    "no lock file": "yes: the lock file is missing",
+    "README drift": "yes: a file or number in the README that the repository does not hold",
+    "missing input": "yes: the code reads a file the repository does not hold",
+    "no seed": "yes: a random step with no seed in the code",
+    "manual step": "no: the step is outside the code, so the files do not show it",
+    "undefined column": "partly: a missing dictionary file, but not a vague definition",
+}
+RULES = {
+    "absolute path": ("Paths are relative to the repository root", "automated check", "no drive letter or home folder in any file"),
+    "no lock file": ("A lock file is committed and the README installs from it", "automated check", "the lock file, and the install line that reads it"),
+    "README drift": ("The README names only files the repository holds, and its numbers are written by the code", "automated check", "every file and number in the README found in the repository or its results"),
+    "missing input": ("Every input is in the repository, or listed with its owner and checksum", "automated check", "every file the code reads exists or is listed"),
+    "no seed": ("Every random step has a fixed seed", "automated check", "two runs give the same outputs"),
+    "manual step": ("Every step from source to figure is in the code", "reviewer checklist item", "each reported figure traced to the line of code that makes it"),
+    "undefined column": ("A data dictionary defines every column of every input and output", "template repository", "the dictionary file, with a line for each column the code uses"),
+}
+
+
+def write_reruns(rng):
+    n_reruns = 40
+    failures = [k for k, (n, _) in RERUN_KINDS.items() for _ in range(n)]
+    rng.shuffle(failures)
+    hosts = rng.choice(range(1, n_reruns + 1), size=len(failures), replace=True)
+    rows = []
+    for kind, host in zip(failures, hosts):
+        lo, hi = RERUN_KINDS[kind][1]
+        rows.append({"rerun_id": f"RR{int(host):02d}", "kind": kind, "minutes_lost": int(rng.integers(lo, hi + 1))})
+    clean = [f"RR{i:02d}" for i in range(1, n_reruns + 1) if f"RR{i:02d}" not in {r["rerun_id"] for r in rows}]
+    rows += [{"rerun_id": r, "kind": "none", "minutes_lost": 0} for r in clean]
+    rec = pd.DataFrame(rows).sort_values(["rerun_id", "kind"]).reset_index(drop=True)
+    levels = {f"RR{i:02d}": int(rng.choice([2, 2, 2, 3, 3, 4])) for i in range(1, n_reruns + 1)}
+    rec.insert(1, "level", rec.rerun_id.map(levels))
+    rec.to_csv(DATA / "rerun_record.csv", index=False, lineterminator="\n")
+    wjson(DATA / "enforcement.json", {"mechanisms": MECHANISMS, "machine_sees": MACHINE_SEES, "reruns_per_quarter": n_reruns})
+
+    lost = rec[rec.kind != "none"].groupby("kind").minutes_lost.sum().sort_values(ascending=False)
+    total = float(lost.sum())
+    cum, top = 0.0, []
+    for k, v in lost.items():
+        if cum / total >= 0.8:
+            break
+        top.append(k)
+        cum += v
+    saved, setup = {}, 0.0
+    for k in lost.index:
+        mech = MECHANISMS[RULES[k][1]]
+        saved[k] = round(lost[k] / 60 * mech["prevents"] - mech["review_min"] * n_reruns / 60, 1)
+        setup += mech["setup_h"]
+    wjson(REF / "reruns.json", {
+        "hours_lost": {k: round(v / 60, 1) for k, v in lost.items()}, "total_hours": round(total / 60, 1),
+        "failures": int((rec.kind != "none").sum()),
+        "reruns_with_failure": int(rec[rec.kind != "none"].rerun_id.nunique()), "reruns": n_reruns,
+        "top_80": top,
+        "rules": [{"kind": k, "rule": RULES[k][0], "by": RULES[k][1], "evidence": RULES[k][2]} for k in lost.index],
+        "saved_hours_per_quarter": saved, "setup_hours": setup,
+        "net_first_quarter_h": round(sum(saved.values()) - setup, 1), "net_later_quarter_h": round(sum(saved.values()), 1),
+        "lint_cargo_dwell": ["absolute path", "no lock file", "README drift", "missing input", "no seed"],
+    })
+    return {"hours_lost": {k: round(v / 60, 1) for k, v in lost.items()}, "top_80": top}
+
+
+# ---------------------------------------------------------------------------------------------- 12 · assisted drafts (Lab 2.2)
+DRAFT_TYPES = {  # type: (level, minutes a full verification needs, share of drafts)
+    "dashboard refresh": (1, 10, 0.34),
+    "ad-hoc count": (1, 15, 0.28),
+    "briefing note": (2, 30, 0.22),
+    "board figure": (3, 60, 0.10),
+    "model code": (3, 90, 0.06),
+}
+CAPACITY_H = 16  # verification hours a week the unit budgets for assisted drafts
+
+
+def write_drafts(rng):
+    rows, k = [], 0
+    analysts = [f"A{i:02d}" for i in range(1, 13)]
+    weekly = [22, 25, 23, 26, 44, 48, 50, 47]
+    types = list(DRAFT_TYPES)
+    for week, n in enumerate(weekly, start=1):
+        ts = rng.choice(types, size=n, p=[DRAFT_TYPES[t][2] for t in types])
+        for t in ts:
+            k += 1
+            level, need, _ = DRAFT_TYPES[t]
+            who = str(rng.choice(analysts))
+            rushed = week >= 6 and (who in ("A07", "A11") or rng.random() < 0.15)
+            if rushed:
+                minutes = int(max(1, round(need * float(rng.uniform(0.1, 0.3)))))
+                findings = 0
+            else:
+                minutes = int(round(need * float(rng.uniform(0.8, 1.3))))
+                findings = int(rng.random() < 0.2) + int(rng.random() < 0.05)
+            rows.append({"draft_id": f"D{k:03d}", "week": week, "analyst": who, "type": t, "level": level,
+                         "verify_min": minutes, "findings": findings})
+    d = pd.DataFrame(rows)
+    d.to_csv(DATA / "assisted_drafts.csv", index=False, lineterminator="\n")
+    wjson(DATA / "verification.json", {"capacity_hours_per_week": CAPACITY_H,
+                                        "minutes_needed": {t: v[1] for t, v in DRAFT_TYPES.items()},
+                                        "level": {t: v[0] for t, v in DRAFT_TYPES.items()},
+                                        "rushed_below_share": 0.4})
+
+    need = d.type.map({t: v[1] for t, v in DRAFT_TYPES.items()})
+    demand = (need.groupby(d.week).sum() / 60).round(1)
+    backlog, open_h = {}, 0.0
+    for w, h in demand.items():
+        open_h = max(0.0, open_h + h - CAPACITY_H)
+        backlog[int(w)] = round(open_h, 1)
+    rushed = d[(d.verify_min < 0.4 * need) & (d.findings == 0)]
+    full = d[d.verify_min >= 0.8 * need]
+
+    def rule_demand(sample_every: int, cap_model_code: int | None = None):
+        out = {}
+        for w, g in d.groupby("week"):
+            mins = 0.0
+            for t, gg in g.groupby("type"):
+                cnt = len(gg)
+                if t == "model code" and cap_model_code is not None:
+                    cnt = min(cnt, cap_model_code)
+                lvl, m, _ = DRAFT_TYPES[t]
+                mins += cnt * m if lvl >= 2 else (cnt / sample_every) * m + (cnt - cnt / sample_every) * 2
+            out[int(w)] = round(mins / 60, 1)
+        return out
+
+    wjson(REF / "drafts.json", {
+        "demand_h": {int(w): float(h) for w, h in demand.items()}, "capacity_h": CAPACITY_H, "backlog_h": backlog,
+        "weeks_over": [int(w) for w, h in demand.items() if h > CAPACITY_H],
+        "rushed": {"n": len(rushed), "by_week": {int(w): int(n) for w, n in rushed.groupby("week").size().items()},
+                   "by_analyst": {a: int(n) for a, n in rushed.groupby("analyst").size().sort_values(ascending=False).head(4).items()}},
+        "finding_rate_full": round(float((full.findings > 0).mean()), 3),
+        "finding_rate_rushed": round(float((rushed.findings > 0).mean()), 3) if len(rushed) else 0.0,
+        "rule": {"sample_every": 4, "quick_check_min": 2, "cap_model_code": 2},
+        "rule_demand_h": rule_demand(4, 2),
+        "rule_demand_no_cap_h": rule_demand(4),
+    })
+    return {"demand": demand.to_dict(), "rushed": len(rushed), "rule": rule_demand(4, 2)}
+
+
+# ---------------------------------------------------------------------------------------------- 13 · KPI and new method (Lab 3.2)
+KPI_DEFS = {
+    "marine operations": {"text": "Mean waiting per call: every call in the period; a diverted call counts 24 hours; weather closures count.",
+                          "exclude_weather": False, "diverted_h": 24.0},
+    "commercial affairs": {"text": "Mean waiting per call: calls with a recorded wait only; calls during weather closures left out.",
+                           "exclude_weather": True, "diverted_h": None},
+}
+METHOD = {"request": "Estimate waiting at T2 if a fifth berth opens, for next year's capital plan.",
+          "method": "M/M/c queue (Erlang C): random arrivals, random service times, c identical berths, first come first served.",
+          "source": "Adan and Resing (2015), Queueing Systems, lecture notes, chapter on the M/M/c queue",
+          "arrivals_per_h": 0.15, "service_h": 20.0, "berths": 4,
+          "expert_reply": "At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its "
+                          "slot and comes when it can. Berth times vary about half as much as your model assumes."}
+
+
+def write_kpi(df):
+    out = {}
+    year1 = df[df.month <= 12]
+    for team, spec in KPI_DEFS.items():
+        d = year1
+        if spec["exclude_weather"]:
+            d = d[d.weather_closure == 0]
+        w = d.wait_h.fillna(spec["diverted_h"]) if spec["diverted_h"] is not None else d.wait_h.dropna()
+        out[team] = round(float(w.mean()), 2)
+    # one choice at a time, from the marine operations definition
+    only_weather = round(float(year1[year1.weather_closure == 0].wait_h.fillna(24.0).mean()), 2)
+    wjson(DATA / "kpi_definitions.json", {"kpi": "Berth waiting per call", "period": "months 1 to 12",
+                                          "definitions": {k: v["text"] for k, v in KPI_DEFS.items()},
+                                          "card_fields": ["name", "purpose", "population", "start_event", "end_event", "exclusions",
+                                                          "diverted_calls", "unit_and_aggregation", "owner", "signed_by", "version", "change_control"]})
+    wjson(DATA / "new_method.json", METHOD)
+    marine = year1.assign(w=year1.wait_h.fillna(24.0)).groupby("month").w.mean()
+    commercial = year1[year1.weather_closure == 0].groupby("month").wait_h.mean()
+    gap = (marine - commercial).round(2)
+    out_month = {int(m): {"marine operations": round(float(marine[m]), 2), "commercial affairs": round(float(commercial[m]), 2)} for m in marine.index}
+    wjson(REF / "kpi.json", {"values": out, "weather_only": only_weather, "by_month": out_month,
+                             "largest_gap": {"month": int(gap.idxmax()), "hours": float(gap.max())},
+                             "gap_other_months_max": float(gap.drop([3, 4]).max()),
+                             "card": {"name": "Berth waiting per call", "purpose": "How long vessels wait for a berth, for the board's berth and tariff decisions",
+                                      "population": "Every call at the four terminals in the period, including weather closures",
+                                      "start_event": "Arrival at the anchorage", "end_event": "First line ashore at the berth",
+                                      "exclusions": "None; weather closures are reported as well in a second line",
+                                      "diverted_calls": "Counted at 24 hours, the shortest wait that makes a vessel divert, and counted separately",
+                                      "unit_and_aggregation": "Hours, mean per call, by month and terminal",
+                                      "owner": "Director of marine operations", "signed_by": ["Director of marine operations", "Deputy chief executive for commercial affairs", "Head of the analytics unit"],
+                                      "version": "1.0", "change_control": "A change gets a new version, signed by the owner; figures under an older version keep its label"}})
+    return {**out, "weather_only": only_weather}
+
+
+def erlang_wait(c, lam, s):
+    """Mean wait of an M/M/c queue (Erlang C), as rassahil.erlang_wait."""
+    import math
+    a = lam * s
+    top = a ** c / math.factorial(c) * c / (c - a)
+    return top / (sum(a ** k / math.factorial(k) for k in range(c)) + top) / (c / s - lam)
+
+
+def simulate_wait(c, lam, s, booked, reps=5, n=100_000):
+    """As rassahil.simulate_wait, with the same random streams ([SEED, 8, booked, replication])."""
+    out = []
+    for r in range(reps):
+        rng = np.random.default_rng([SEED, 8, int(booked), r])
+        if booked:
+            t = np.arange(n) / lam + rng.normal(0.0, 4.0, n)
+            miss = rng.random(n) < 0.2
+            t[miss] = rng.uniform(0.0, n / lam, int(miss.sum()))
+            t = np.sort(t)
+            sv = rng.gamma(4.0, s / 4.0, n)
+        else:
+            t = np.cumsum(rng.exponential(1 / lam, n))
+            sv = rng.exponential(s, n)
+        free, total = [0.0] * c, 0.0
+        for ti, si in zip(t.tolist(), sv.tolist()):
+            j = min(range(c), key=free.__getitem__)
+            start = ti if ti > free[j] else free[j]
+            total += start - ti
+            free[j] = start + si
+        out.append(round(total / n, 2))
+    return out
+
+
+def write_method():
+    lam, s = METHOD["arrivals_per_h"], METHOD["service_h"]
+    out = {f"formula_c{c}": round(erlang_wait(c, lam, s), 2) for c in (4, 5)}
+    rand = simulate_wait(4, lam, s, False)
+    mean = float(np.mean(rand))
+    se = float(np.std(rand, ddof=1) / np.sqrt(len(rand)))
+    out.update({"simulated_random_c4": rand, "random_mean": round(mean, 2), "random_interval": [round(mean - 2 * se, 2), round(mean + 2 * se, 2)],
+                "simulated_booked_c4": simulate_wait(4, lam, s, True), "simulated_booked_c5": simulate_wait(5, lam, s, True)})
+    out["booked_mean_c4"] = round(float(np.mean(out["simulated_booked_c4"])), 2)
+    out["booked_mean_c5"] = round(float(np.mean(out["simulated_booked_c5"])), 2)
+    wjson(REF / "method.json", {**out,
+                                "review": {"expert": "the berth planning lead in marine operations",
+                                           "when": "after the known-answer test, before any figure goes to the capital plan",
+                                           "assumptions": ["vessels arrive at random", "berth times vary at random (exponential)",
+                                                           "first come, first served", "four identical berths"],
+                                           "questions": ["Do vessels at T2 arrive at random, or at booked slots?",
+                                                         "How much do berth times vary between calls?",
+                                                         "Is first come, first served the real berth rule?"],
+                                           "flag": "Slot booking makes arrivals scheduled, not random, so the formula overstates waiting at T2.",
+                                           "decision": "Use the formula only where arrivals are random; for T2, simulate the booking schedule."}})
+    return {k: v for k, v in out.items() if not isinstance(v, list) or k == "random_interval"}
+
+
 # ---------------------------------------------------------------------------------------------- main
 def main():
     DATA.mkdir(exist_ok=True)
     REF.mkdir(parents=True, exist_ok=True)
     log, under = write_requests()
-    write_reforms()
+    write_checklist()
     df = write_berth(np.random.default_rng([SEED, 1]))
     seeded = write_berth_repo(df)
     wjson(REF / "flaws.json", {k: {"title": v["title"], "severity": v["severity_ref"]} for k, v in FLAWS.items()})
     wjson(DATA / "second_reviewer_ratings.json", {k: v["reviewer"] for k, v in FLAWS.items()})
     cargo = write_cargo(np.random.default_rng([SEED, 2]))
-    a3 = write_ai(df)
+    write_ai()
     people = write_people(np.random.default_rng([SEED, 3]))
     write_sponsors()
     cap = write_capstone(np.random.default_rng([SEED, 4]))
     write_references(df, cargo, people.pop("pipeline"), people.pop("analysts"))
+    manual = write_manual_steps(np.random.default_rng([SEED, 5]))
+    reruns = write_reruns(np.random.default_rng([SEED, 6]))
+    drafts = write_drafts(np.random.default_rng([SEED, 7]))
+    kpi = write_kpi(df)
+    method = write_method()
 
     est = {
         "did_clean": round(did(df), 2),
@@ -784,7 +1073,7 @@ def main():
         "diverted_t2_after": int(df[(df.terminal == "T2") & (df.month >= 13)].diverted.sum()),
         "diverted_t2_feeder_after": int(df[(df.terminal == "T2") & (df.month >= 13) & (df.vessel_type == "feeder")].diverted.sum()),
     }
-    summary = {"seeded": seeded, "estimates": est, "cargo": cargo, "a3_recomputed_pct": a3, "people": people, "capstone": cap,
+    summary = {"seeded": seeded, "estimates": est, "cargo": cargo, "people": people, "capstone": cap, "manual": manual, "reruns": reruns, "drafts": drafts, "kpi": kpi, "method": method,
                "under_assured": [r["id"] for r in under],
                "errors_under": sum(r["error_after_release"] for r in under),
                "errors_other": sum(r["error_after_release"] for r in log if r not in under)}

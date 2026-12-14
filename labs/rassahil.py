@@ -122,73 +122,84 @@ def log_table(standard: dict) -> pd.DataFrame:
     return log
 
 
-# ------------------------------------------------------------------ Lab 1.2: the checklist
-def checklist_problems(items: list[dict]) -> list[str]:
-    """What a team would trip over when using this checklist."""
+# ------------------------------------------------------------------ Lab 1.2: automating manual steps
+def released_dwell() -> dict:
+    """The monthly mean import dwell the unit released, made by hand: {month: days}."""
+    r = csv("dwell_released")
+    return dict(zip(r.month.astype(int), r.released_days))
+
+
+def parallel_run(automated: dict, released: dict) -> pd.DataFrame:
+    """Month by month: the automated figure beside the released one, and whether they agree to the second decimal."""
+    rows = [{"month": int(m), "released": released[m], "automated": round(float(automated[m]), 2)} for m in sorted(released)]
+    t = pd.DataFrame(rows)
+    t["agree"] = (t.released - t.automated).abs() <= 0.005
+    return t
+
+
+def decision_problems(rec: dict) -> list[str]:
+    """What a head of unit would send back in an automation decision record."""
     probs = []
-    if len(items) > 18:
-        probs.append(f"{len(items)} items: a checklist a team uses on every analysis has at most 18")
-    for a in AREAS:
-        n = sum(1 for i in items if i.get("area") == a)
-        if n < 2 and a != "communication":
-            probs.append(f"area '{a}' has {n} item(s); it needs at least two")
-    if not any(i.get("privacy") and int(i.get("min_level", 9)) == 1 for i in items):
-        probs.append("no privacy and classification item that applies from level 1")
-    if not any(re.search(r"re-?run", i.get("item", ""), re.I) for i in items):
-        probs.append("no item asks for a re-run")
-    for i in items:
-        if not i.get("item", "").strip().endswith("?"):
-            probs.append(f"{i.get('id')}: write the item as a question")
-        if not str(i.get("evidence", "")).strip():
-            probs.append(f"{i.get('id')}: name the evidence that answers it")
-        if int(i.get("min_level", 0)) not in (1, 2, 3, 4):
-            probs.append(f"{i.get('id')}: set min_level to 1, 2, 3 or 4")
-    if sum(1 for i in items if i.get("from")) < 5:
-        probs.append("fewer than five items adapted from REFORMS: say which items each one comes from")
+    for f in ("step", "evidence", "yearly_cost_sar", "automate_cost_sar", "payback_months", "parallel_run", "switch_over", "owner"):
+        if rec.get(f) in (None, "", []):
+            probs.append(f"missing: {f}")
+    if rec.get("payback_months") not in (None, "") and float(rec["payback_months"]) > 12:
+        probs.append("the step does not pay back within a year (standard S-11): automate another one first")
+    if not re.search(r"\d", str(rec.get("parallel_run", ""))):
+        probs.append("say how many months the parallel run compared and how many agreed")
+    if not re.search(r"error log|E\d\d|explain", str(rec.get("parallel_run", "")), re.I):
+        probs.append("say why each month that differs is explained by an error in the log")
     return probs
 
 
-def items_at_level(items: list[dict], level: int) -> list[str]:
-    return [i["id"] for i in items if int(i["min_level"]) <= level]
+# ------------------------------------------------------------------ Lab 1.3: repository rules from re-runs
+def repo_lint(path) -> list[dict]:
+    """A small automated check of an analysis repository: what a machine can see in its files.
+    Returns one finding per problem: kind, file, what."""
+    root = Path(path)
+    files = [p for p in root.rglob("*") if p.is_file()]
+    code = [p for p in files if p.suffix == ".py"]
+    found = []
+    for p in code:
+        src = p.read_text(encoding="utf-8")
+        rel = p.relative_to(root).as_posix()
+        for i, line in enumerate(src.splitlines(), start=1):
+            if re.search(r"(?<![A-Za-z])[A-Za-z]:[\\/]|/home/|/Users/|~/", line):
+                found.append({"kind": "absolute path", "file": rel, "what": f"line {i}: a drive letter or a home folder"})
+        for name in re.findall(r"read_(?:csv|json|excel|parquet)\(\s*r?[\"']([^\"']+)[\"']", src):
+            if not re.search(r"^[A-Za-z]:|^/|^~", name) and not (root / name).exists():
+                found.append({"kind": "missing input", "file": rel, "what": f"reads {name}, which the repository does not hold"})
+        if re.search(r"\.sample\(|random\.|np\.random\.(?!default_rng\(\d)", src) and not re.search(r"random_state\s*=|seed\s*\(|default_rng\(\d", src):
+            found.append({"kind": "no seed", "file": rel, "what": "a random step with no seed"})
+    if not any(p.name in ("uv.lock", "poetry.lock", "requirements.lock") for p in files) and not any(
+            p.name == "requirements.txt" and "==" in p.read_text(encoding="utf-8") for p in files):
+        found.append({"kind": "no lock file", "file": "", "what": "no lock file, and no pinned versions"})
+    readme = root / "README.md"
+    if readme.exists():
+        names = {p.name for p in files}
+        for name in re.findall(r"`([\w.-]+\.(?:csv|json|xlsx|parquet))`", readme.read_text(encoding="utf-8")):
+            if name not in names:
+                found.append({"kind": "README drift", "file": "README.md", "what": f"names {name}, which the repository does not hold"})
+    return found
 
 
-# ------------------------------------------------------------------ Lab 1.3: re-running a repository
-def copy_repo(name: str) -> Path:
-    """A fresh working copy of a repository from data/repos/, in out/rerun/."""
-    src, dst = DATA / "repos" / name, OUT / "rerun" / name
-    if dst.exists():
-        shutil.rmtree(dst)
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(src, dst)
-    return dst
-
-
-def patch(repo: Path, file: str, old: str, new: str):
-    p = repo / file
-    s = p.read_text(encoding="utf-8")
-    if old not in s:
-        raise ValueError(f"'{old}' is not in {file}")
-    p.write_text(s.replace(old, new, 1), encoding="utf-8", newline="\n")
-
-
-def rerun(repo: Path, script: str, full: bool = False) -> tuple[bool, str]:
-    """Run a script of the repository as its README says, in its own folder. Returns (ran, last lines of output),
-    or the whole output with full=True."""
-    env = dict(os.environ, PYTHONUTF8="1")
-    r = subprocess.run([sys.executable, script], cwd=repo, capture_output=True, text=True, env=env, timeout=120)
-    out = (r.stdout + r.stderr).strip().splitlines()
-    if full:
-        return r.returncode == 0, "\n".join(out)
-    tail = "\n".join(out[-3:]) if r.returncode else "\n".join(out[-6:])
-    return r.returncode == 0, tail
-
-
-def headline(output: str, label: str) -> float | None:
-    m = re.search(label + r"\s+([0-9.]+)", output)
-    return float(m.group(1)) if m else None
-
-
-FAILURE_KINDS = ["path", "documentation", "missing input", "library version", "randomness", "manual step"]
+def policy_problems(policy: list[dict]) -> list[str]:
+    """What a team would trip over in a repository policy: one rule per kind of failure."""
+    probs = []
+    mech = set(js("enforcement")["mechanisms"])
+    for r in policy:
+        k = r.get("kind", "?")
+        if not str(r.get("rule", "")).strip():
+            probs.append(f"{k}: write the rule")
+        if not str(r.get("evidence", "")).strip():
+            probs.append(f"{k}: name the evidence a reviewer checks")
+        if r.get("by") not in mech:
+            probs.append(f"{k}: choose how it is enforced, one of {sorted(mech)}")
+        if r.get("kind") == "manual step" and r.get("by") == "automated check":
+            probs.append("manual step: a script cannot see a step that happens outside the code")
+        if vague_words(str(r.get("rule", ""))):
+            probs.append(f"{k}: vague words {vague_words(str(r.get('rule', '')))}")
+    return probs
 
 
 # ------------------------------------------------------------------ Lab 1.4: rules for assisted work
@@ -221,6 +232,28 @@ def score_scenarios(decisions: dict) -> tuple[int, list[str]]:
 
 
 # ------------------------------------------------------------------ Lab 2.1: the berth-delay review
+def copy_repo(name: str) -> Path:
+    """A fresh working copy of a repository from data/repos/, in out/rerun/."""
+    src, dst = DATA / "repos" / name, OUT / "rerun" / name
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src, dst)
+    return dst
+
+
+def rerun(repo: Path, script: str, full: bool = False) -> tuple[bool, str]:
+    """Run a script of the repository as its README says, in its own folder. Returns (ran, last lines of output),
+    or the whole output with full=True."""
+    env = dict(os.environ, PYTHONUTF8="1")
+    r = subprocess.run([sys.executable, script], cwd=repo, capture_output=True, text=True, env=env, timeout=120)
+    out = (r.stdout + r.stderr).strip().splitlines()
+    if full:
+        return r.returncode == 0, "\n".join(out)
+    tail = "\n".join(out[-3:]) if r.returncode else "\n".join(out[-6:])
+    return r.returncode == 0, tail
+
+
 def berth_run(fix: set[str] | None = None) -> dict:
     """The seeded analysis's headline with some flaws fixed. 'C1': a difference in differences in place of a
     comparison after the change only; 'C2': diverted calls kept, with 24 hours as a lower bound of their wait;
@@ -261,6 +294,45 @@ def agreement_table(mine: dict, theirs: dict) -> pd.DataFrame:
     t = pd.DataFrame({"finding": keys, "me": [mine.get(k) for k in keys], "second reviewer": [theirs.get(k) for k in keys]})
     t["gap"] = (t["me"] - t["second reviewer"]).abs()
     return t
+
+
+# ------------------------------------------------------------------ Lab 2.2: verification capacity
+def drafts() -> pd.DataFrame:
+    """Eight weeks of assisted drafts, with the minutes a full verification of each type needs."""
+    d = csv("assisted_drafts")
+    v = js("verification")
+    d["need_min"] = d.type.map(v["minutes_needed"])
+    return d
+
+
+def rule_hours(d: pd.DataFrame, sample_every: int, quick_check_min: int, cap_model_code: int | None = None) -> pd.Series:
+    """Verification hours a week under a rule: every draft at level 2 or above verified in full (model code capped at
+    cap_model_code a week, the rest wait); at level 1, one draft in sample_every verified in full and the others
+    given a quick check of quick_check_min minutes."""
+    hours = {}
+    for w, g in d.groupby("week"):
+        mins = 0.0
+        for t, gg in g.groupby("type"):
+            n, need, level = len(gg), float(gg.need_min.iloc[0]), int(gg.level.iloc[0])
+            if t == "model code" and cap_model_code is not None:
+                n = min(n, cap_model_code)
+            mins += n * need if level >= 2 else (n / sample_every) * need + (n - n / sample_every) * quick_check_min
+        hours[int(w)] = round(mins / 60, 1)
+    return pd.Series(hours, name="hours")
+
+
+def vrule_problems(rule: dict) -> list[str]:
+    """What the unit would trip over in a verification rule for assisted drafts."""
+    probs = []
+    for f in ("scope", "level_2_up", "level_1", "cap", "when_over_capacity", "monitor", "owner"):
+        if not str(rule.get(f, "")).strip():
+            probs.append(f"missing: {f}")
+    over = str(rule.get("when_over_capacity", ""))
+    if over and (not re.search(r"wait|queue|hold", over, re.I) or re.search(r"\bskip|lighter check|released? (anyway|without)", over, re.I)):
+        probs.append("over capacity, drafts wait; they are not released unchecked (standard S-12)")
+    if not re.search(r"\d", str(rule.get("monitor", ""))):
+        probs.append("give the monitor a number that triggers action, such as a share of short checks")
+    return probs
 
 
 # ------------------------------------------------------------------ Lab 2.3: feedback and plans
@@ -408,7 +480,7 @@ def observer_score(record: dict, coverage: tuple[int, int, list[str]]) -> dict:
     return s
 
 
-# ------------------------------------------------------------------ Lab 3.2: evidence threshold
+# ------------------------------------------------------------------ Lab 3.4: the slot-booking estimate
 def did_by_month(data: pd.DataFrame, months_after: int) -> dict:
     """The difference-in-differences estimate and its standard error, with months_after months of data after the
     change (months 13 onwards), weather-closure calls left out, diverted calls counted at 24 hours."""
@@ -420,17 +492,92 @@ def did_by_month(data: pd.DataFrame, months_after: int) -> dict:
     return {"months_after": months_after, "estimate_h": round(float(est), 2), "se_h": round(se, 3), "mdc_h": round(2.8 * se, 2)}
 
 
-def agreement_problems(agr: dict) -> list[str]:
+# ------------------------------------------------------------------ Lab 3.2: KPI definitions and a new method
+def kpi_by_month(exclude_weather: bool, diverted_h: float | None) -> pd.Series:
+    """Mean berth waiting per call by month, months 1 to 12, under one definition: whether calls during weather
+    closures are left out, and the hours a diverted call counts (None leaves diverted calls out)."""
+    d = csv("berth_calls")
+    d = d[d.month <= 12]
+    if exclude_weather:
+        d = d[d.weather_closure == 0]
+    w = d.wait_h.fillna(diverted_h) if diverted_h is not None else d.wait_h
+    return w.groupby(d.month).mean().round(2)
+
+
+def card_problems(card: dict) -> list[str]:
+    """What the domain teams would argue about later if this KPI card were signed as it is."""
     probs = []
-    for f in ("question", "decision", "options", "decision_rule", "evidence_threshold_h", "data", "level", "analyst", "assurer", "approver", "signed_before"):
-        if f not in agr or agr[f] in (None, "", []):
+    for f in js("kpi_definitions")["card_fields"]:
+        if card.get(f) in (None, "", []):
             probs.append(f"missing: {f}")
-    if agr.get("analyst") and agr.get("analyst") in (agr.get("assurer"), agr.get("approver")):
-        probs.append("the analyst cannot also be the assurer or the approver")
-    if not re.search(r"\d", str(agr.get("decision_rule", ""))):
-        probs.append("the decision rule has no number")
-    if len(agr.get("options", [])) < 2:
-        probs.append("at least two options, one of them not to extend")
+    if card.get("owner") and "analytics" in str(card.get("owner")).lower():
+        probs.append("the owner is the domain team that runs the process, not the analytics unit")
+    if len(card.get("signed_by", [])) < 2:
+        probs.append("both domain teams sign, or the other one keeps its own figure")
+    if not re.search(r"weather", str(card.get("exclusions", "")) + str(card.get("population", "")), re.I):
+        probs.append("say what happens to calls during weather closures: that is where the two figures part")
+    if not re.search(r"\d", str(card.get("diverted_calls", ""))):
+        probs.append("say how many hours a diverted call counts, or that it is left out")
+    if not re.search(r"version", str(card.get("change_control", "")), re.I):
+        probs.append("change control: a change gets a new version, and old figures keep their label")
+    return probs
+
+
+def erlang_wait(c: int, arrivals_per_h: float, service_h: float) -> float:
+    """Mean wait in hours of an M/M/c queue (Erlang C): random arrivals, random service, c identical berths."""
+    a = arrivals_per_h * service_h
+    if a >= c:
+        return float("inf")
+    top = a ** c / math.factorial(c) * c / (c - a)
+    p_wait = top / (sum(a ** k / math.factorial(k) for k in range(c)) + top)
+    return p_wait / (c / service_h - arrivals_per_h)
+
+
+def _queue(arrivals: list[float], service: list[float], c: int) -> float:
+    free = [0.0] * c
+    total = 0.0
+    for t, s in zip(arrivals, service):
+        j = min(range(c), key=free.__getitem__)
+        start = t if t > free[j] else free[j]
+        total += start - t
+        free[j] = start + s
+    return total / len(arrivals)
+
+
+def simulate_wait(c: int, arrivals_per_h: float, service_h: float, booked: bool = False, reps: int = 5,
+                  n: int = 100_000, seed: int = 407) -> list[float]:
+    """Mean wait in hours of each of `reps` simulated runs of n vessels. booked=False: random arrivals and random
+    berth times, the case the formula is exact for. booked=True: vessels booked into slots, most arriving within a few
+    hours of their slot and one in five missing it, with berth times that vary half as much."""
+    import numpy as np
+    out = []
+    for r in range(reps):
+        rng = np.random.default_rng([seed, 8, int(booked), r])
+        if booked:
+            t = np.arange(n) / arrivals_per_h + rng.normal(0.0, 4.0, n)
+            miss = rng.random(n) < 0.2
+            t[miss] = rng.uniform(0.0, n / arrivals_per_h, int(miss.sum()))
+            t = np.sort(t)
+            s = rng.gamma(4.0, service_h / 4.0, n)
+        else:
+            t = np.cumsum(rng.exponential(1 / arrivals_per_h, n))
+            s = rng.exponential(service_h, n)
+        out.append(round(_queue(t.tolist(), s.tolist(), c), 2))
+    return out
+
+
+def review_problems(rev: dict) -> list[str]:
+    """What is missing from an early expert review of a method new to the unit."""
+    probs = []
+    for f in ("expert", "when", "assumptions", "questions", "known_answer_test", "flag", "decision"):
+        if rev.get(f) in (None, "", []):
+            probs.append(f"missing: {f}")
+    if rev.get("when") and re.search(r"after (the )?(result|board|release)", str(rev["when"]), re.I):
+        probs.append("the review comes before the first result is used, not after")
+    if len(rev.get("assumptions", [])) < 3:
+        probs.append("list at least three assumptions of the method for the expert to test")
+    if rev.get("expert") and re.search(r"analyst|assistant|musawwada", str(rev["expert"]), re.I):
+        probs.append("the expert knows the process the method describes: someone outside the unit")
     return probs
 
 

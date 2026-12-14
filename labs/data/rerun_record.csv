@@ -1,0 +1,56 @@
+rerun_id,level,kind,minutes_lost
+RR01,2,no lock file,20
+RR02,3,none,0
+RR03,2,none,0
+RR04,2,README drift,49
+RR04,2,absolute path,9
+RR04,2,absolute path,12
+RR05,3,no seed,20
+RR06,2,none,0
+RR07,2,none,0
+RR08,3,absolute path,5
+RR08,3,manual step,148
+RR09,2,undefined column,22
+RR10,3,none,0
+RR11,2,no lock file,20
+RR12,2,absolute path,8
+RR12,2,absolute path,12
+RR13,3,README drift,45
+RR14,3,absolute path,6
+RR15,2,none,0
+RR16,3,manual step,150
+RR16,3,no lock file,23
+RR16,3,no seed,21
+RR16,3,undefined column,22
+RR17,2,none,0
+RR18,4,none,0
+RR19,4,none,0
+RR20,3,manual step,127
+RR21,2,none,0
+RR22,2,manual step,164
+RR22,2,missing input,50
+RR23,2,README drift,56
+RR24,2,none,0
+RR25,2,none,0
+RR26,2,no seed,22
+RR27,3,none,0
+RR28,3,none,0
+RR29,2,none,0
+RR30,2,missing input,67
+RR31,3,absolute path,10
+RR31,3,missing input,51
+RR31,3,no lock file,23
+RR32,2,no lock file,21
+RR33,4,absolute path,7
+RR33,4,no lock file,19
+RR33,4,undefined column,15
+RR34,4,none,0
+RR35,2,README drift,49
+RR36,3,absolute path,8
+RR37,4,missing input,66
+RR37,4,no lock file,24
+RR38,2,none,0
+RR39,2,README drift,53
+RR40,2,README drift,55
+RR40,2,missing input,66
+RR40,2,undefined column,15

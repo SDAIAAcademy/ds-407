@@ -1,0 +1,32 @@
+{
+  "mechanisms": {
+    "template repository": {
+      "setup_h": 4,
+      "review_min": 0,
+      "prevents": 0.5,
+      "note": "a starting repository with the folders, lock file and dictionary in place; covers new repositories only"
+    },
+    "automated check": {
+      "setup_h": 3,
+      "review_min": 0,
+      "prevents": 0.95,
+      "note": "a script run on every commit; it can only check what a machine can see in the files"
+    },
+    "reviewer checklist item": {
+      "setup_h": 0,
+      "review_min": 5,
+      "prevents": 0.7,
+      "note": "one more question for the reviewer at every re-run; catches what needs judgement"
+    }
+  },
+  "machine_sees": {
+    "absolute path": "yes: a drive letter or a home folder in the code",
+    "no lock file": "yes: the lock file is missing",
+    "README drift": "yes: a file or number in the README that the repository does not hold",
+    "missing input": "yes: the code reads a file the repository does not hold",
+    "no seed": "yes: a random step with no seed in the code",
+    "manual step": "no: the step is outside the code, so the files do not show it",
+    "undefined column": "partly: a missing dictionary file, but not a vague definition"
+  },
+  "reruns_per_quarter": 40
+}

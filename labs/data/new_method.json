@@ -1,0 +1,9 @@
+{
+  "request": "Estimate waiting at T2 if a fifth berth opens, for next year's capital plan.",
+  "method": "M/M/c queue (Erlang C): random arrivals, random service times, c identical berths, first come first served.",
+  "source": "Adan and Resing (2015), Queueing Systems, lecture notes, chapter on the M/M/c queue",
+  "arrivals_per_h": 0.15,
+  "service_h": 20.0,
+  "berths": 4,
+  "expert_reply": "At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot and comes when it can. Berth times vary about half as much as your model assumes."
+}

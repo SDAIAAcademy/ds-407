@@ -1,0 +1,84 @@
+{
+  "hours_lost": {
+    "manual step": 9.8,
+    "README drift": 5.1,
+    "missing input": 5.0,
+    "no lock file": 2.5,
+    "absolute path": 1.3,
+    "undefined column": 1.2,
+    "no seed": 1.1
+  },
+  "total_hours": 26.0,
+  "failures": 38,
+  "reruns_with_failure": 23,
+  "reruns": 40,
+  "top_80": [
+    "manual step",
+    "README drift",
+    "missing input",
+    "no lock file"
+  ],
+  "rules": [
+    {
+      "kind": "manual step",
+      "rule": "Every step from source to figure is in the code",
+      "by": "reviewer checklist item",
+      "evidence": "each reported figure traced to the line of code that makes it"
+    },
+    {
+      "kind": "README drift",
+      "rule": "The README names only files the repository holds, and its numbers are written by the code",
+      "by": "automated check",
+      "evidence": "every file and number in the README found in the repository or its results"
+    },
+    {
+      "kind": "missing input",
+      "rule": "Every input is in the repository, or listed with its owner and checksum",
+      "by": "automated check",
+      "evidence": "every file the code reads exists or is listed"
+    },
+    {
+      "kind": "no lock file",
+      "rule": "A lock file is committed and the README installs from it",
+      "by": "automated check",
+      "evidence": "the lock file, and the install line that reads it"
+    },
+    {
+      "kind": "absolute path",
+      "rule": "Paths are relative to the repository root",
+      "by": "automated check",
+      "evidence": "no drive letter or home folder in any file"
+    },
+    {
+      "kind": "undefined column",
+      "rule": "A data dictionary defines every column of every input and output",
+      "by": "template repository",
+      "evidence": "the dictionary file, with a line for each column the code uses"
+    },
+    {
+      "kind": "no seed",
+      "rule": "Every random step has a fixed seed",
+      "by": "automated check",
+      "evidence": "two runs give the same outputs"
+    }
+  ],
+  "saved_hours_per_quarter": {
+    "manual step": 3.5,
+    "README drift": 4.9,
+    "missing input": 4.8,
+    "no lock file": 2.4,
+    "absolute path": 1.2,
+    "undefined column": 0.6,
+    "no seed": 1.0
+  },
+  "setup_hours": 19.0,
+  "net_first_quarter_h": -0.6,
+  "net_later_quarter_h": 18.4,
+  "lint_cargo_dwell": [
+    "absolute path",
+    "no lock file",
+    "README drift",
+    "missing input",
+    "no seed"
+  ]
+}
