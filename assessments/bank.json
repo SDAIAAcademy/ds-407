@@ -272,7 +272,7 @@
     {
       "id": "q-rerun-04",
       "type": "single",
-      "prompt": "Last quarter's re-runs, and two ways to enforce a rule.\nMissing input file: 6 failures, 4.5 hours lost;\nUndefined column: 5 failures, 1.0 hour lost;\nReviewer item: no setup; 5 minutes on each of about 40 re-runs a quarter; prevents 70%;\nAutomated check: 3 hours to set up; prevents 95% of what a script can see;\nScript: sees a missing file, not what a column means.\nWhich plan saves the most reviewer time next quarter?",
+      "prompt": "Last quarter's re-runs, and two ways to enforce a rule.\nMissing input file: 6 failures, 4.5 hours lost;\nUndefined column: 5 failures, 1.0 hour lost;\nReviewer item: no setup; 5 minutes on each of about 40 re-runs a quarter; prevents 70%;\nAutomated check: 3 hours to set up; prevents 95% of what a script can see;\nScript: sees a missing file, not what a column means.\nCounting setup and reviewing time against the hours lost, which plan saves the most time next quarter?",
       "options": [
         "A reviewer item for each kind, since a person can judge both a missing file and an undefined column",
         "An automated check for missing inputs, and no new rule for undefined columns this quarter",
@@ -423,7 +423,7 @@
     {
       "id": "q-rules-04",
       "type": "single",
-      "prompt": "A level 3 board paper reaches you for sign-off. It has 14 numbers, and the approved assistant drafted 5 of them. The verification record shows that the analyst re-ran 4 of the 5 in their own code. The disclosure line names the tool and the parts, but no verifier. Only the public annual statistics went to the assistant, and the prompts are kept in the repository. Under the unit's rules, what must happen before the paper leaves?",
+      "prompt": "A level 3 board paper reaches you for sign-off. It has 14 numbers, and the approved assistant drafted 5 of them. The verification record shows that the analyst re-ran 4 of the 5 in their own code. The disclosure line names the tool and the parts, but no verifier. Only the public annual statistics went to the assistant, and the prompts are kept in the repository. The unit's rules: every assisted number is re-run before it enters a draft, and the disclosure line names the tool, the parts and the verifier. What must happen before the paper leaves?",
       "options": [
         "Nothing, since four of five verified numbers meets a sample rule for level 3 papers",
         "Remove the disclosure line, since only public data was sent to the assistant",
