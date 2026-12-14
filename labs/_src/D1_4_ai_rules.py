@@ -177,4 +177,4 @@ print(U.rules_problems(rules) or "still passes", "| S7 now decided by U1")
 #    <details><summary>Answer</summary>They are the process evidence: a reviewer or an auditor can see what was asked,
 #    what came back and what the analyst changed.</details>
 #
-# **Carry forward.** `out/ai_rules.md`. Lab 2.2 starts from `data/rules_reference.json`.
+# **Carry forward.** `out/ai_rules.md`. Lab 2.2 starts from `data/assisted_drafts.csv`.

@@ -193,4 +193,4 @@ print(pd.DataFrame(rows).to_string(index=False))
 #    <details><summary>Answer</summary>A second opinion formed after seeing the first is not a second opinion; the
 #    disagreements are the information.</details>
 #
-# **Carry forward.** `out/calibration.md`. Lab 2.2 starts from `data/assisted_log.json` and `data/rules_reference.json`.
+# **Carry forward.** `out/calibration.md`. Lab 2.2 starts from `data/assisted_drafts.csv`.

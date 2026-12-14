@@ -210,4 +210,4 @@ print(signoff)
 #    <details><summary>Answer</summary>The author reads intentions into the words; a peer applies only the words. Where
 #    the levels differ, a definition is ambiguous.</details>
 #
-# **Carry forward.** `out/standard.md`. Lab 1.2 starts from `data/reforms_items.json`.
+# **Carry forward.** `out/standard.md`. Lab 1.2 starts from `data/manual_steps.json`.

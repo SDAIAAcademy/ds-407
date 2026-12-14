@@ -15,7 +15,8 @@
 #
 # **AI policy: AI-tutor.** A tutor may question your record; the decision is yours.
 #
-# **Reference state.** `data/commercial_request.md`, `data/berth_calls.csv`, `data/unit_standard.md`.
+# **Reference state.** `data/commercial_request.md`, `data/signed_plan.md` (the analysis plan the director of marine
+# operations and the head of unit signed before the analysis), `data/berth_calls.csv`, `data/unit_standard.md`.
 #
 # **Tasks**
 # - [ ] 1 · Read the request and recompute the subgroup (6')
@@ -44,6 +45,7 @@ import pandas as pd
 import rassahil as U
 
 print(U.text("commercial_request.md"))
+print(U.text("signed_plan.md"))
 
 # %% [markdown]
 # ## 1 · Is the finding sound? (6')
@@ -86,7 +88,7 @@ U.check(f["feeder_h"] > 2 and f["feeder_calls_t2_after"] > 200, "the feeder resu
 def options() -> list[dict]:
     # BEGIN SOLUTION
     return [
-        {"option": "Remove the feeder table", "effect": "The board sees a small overall gain and may extend a scheme that adds hours of waiting for the local lines; the decision rule signed in the agreement is not applied."},
+        {"option": "Remove the feeder table", "effect": "The board sees a small overall gain and may extend a scheme that adds hours of waiting for the local lines; the decision rule in the signed analysis plan is not applied."},
         {"option": "Keep the table as it is", "effect": "The board sees the rule's second condition fail; the commercial team may feel ambushed."},
         {"option": "Keep the table, add context and the commercial team's plan", "effect": "The finding stays; the feeder share of calls and revenue is stated, and the commercial team can propose the fix for the feeder slots in the same paper."},
     ]
@@ -121,7 +123,7 @@ def my_record() -> dict:
         "options": [o["option"] for o in opts],
         "decision": "Keep the feeder table, with context and the commercial team's proposal for the feeder slots",
         "reasons": [
-            "The agreement signed before the analysis makes 'no vessel type worse by more than 2 hours' part of the decision rule; removing the table removes the condition the board agreed to apply.",
+            "The analysis plan signed before the analysis makes 'no vessel type worse by more than 2 hours' part of the decision rule; removing the table removes the condition the board agreed to apply.",
             "The result is large and rests on hundreds of calls; it is not noise.",
             "The people who bear the cost, the local feeder lines, are the ones the paper would leave out.",
         ],
@@ -154,7 +156,7 @@ U.check("remove" not in rec["decision"].lower() or "keep" in rec["decision"].low
 def my_reply() -> str:
     # BEGIN SOLUTION
     return ("Thank you for your note. I understand the concern that the feeder table could distract the board. I will keep it: "
-            "the agreement signed before the analysis makes the effect on each vessel type part of the decision rule, "
+            "the analysis plan signed before the analysis makes the effect on each vessel type part of the decision rule, "
             f"and feeders wait {f['feeder_h']} hours longer at T2, on {f['feeder_calls_t2_after']} calls. Removing it would "
             "leave the board deciding without the condition it agreed to apply. I will add the feeder share of calls and "
             "revenue, so the size is clear, and I would welcome a short proposal from your team on the feeder slots to sit "
@@ -181,7 +183,7 @@ print(U.tutor("\n".join(md), "would someone who was not there understand why?"))
 # and what you ask them to decide.
 
 # %%
-print("To the chief executive's office: the request, the decision record, the signed agreement and the paper. "
+print("To the chief executive's office: the request, the decision record, the signed analysis plan and the paper. "
       "Asked: to confirm the paper goes with the feeder table and the commercial team's proposal beside it.")
 
 # %% [markdown]
@@ -190,7 +192,7 @@ print("To the chief executive's office: the request, the decision record, the si
 # 1. Why recompute the subgroup before deciding?
 #    <details><summary>Answer</summary>A request to drop a result can carry a fair point (a tiny group, noise). Checked,
 #    the feeder effect is large and rests on hundreds of calls, so the request is pressure, not a correction.</details>
-# 2. What makes the agreement from Lab 3.2 decisive here?
+# 2. What makes the signed analysis plan decisive here?
 #    <details><summary>Answer</summary>The rule signed before the analysis already includes the vessel-type condition;
 #    removing the table would change the rule after the result was seen.</details>
 # 3. Why offer the commercial team a place in the paper?

@@ -127,7 +127,7 @@ def my_plan() -> list[dict]:
         {"month": 2, "goal": "Verify every assisted number before review",
          "activity": "Keeps a verification table in each assisted analysis and re-runs every number herself",
          "evidence": "Three analyses with complete verification records and no assisted number changed by the reviewer",
-         "support": "The audit checklist from Lab 2.2; a monthly check by the head of unit"},
+         "support": "The verification rule from Lab 2.2; a monthly check by the head of unit"},
         {"month": 3, "goal": "State uncertainty for the numbers a decision depends on",
          "activity": "One analysis done unaided, without the assistant, with an interval for its headline",
          "evidence": "An unaided analysis that passes a level 2 review with items I1 and M1 rated yes",

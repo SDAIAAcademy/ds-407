@@ -185,4 +185,4 @@ print(U.js("roles")["director"]["change"])
 #    <details><summary>Answer</summary>So nobody reads the board paper as having answered it, and so the next board
 #    knows what is still owed.</details>
 #
-# **Carry forward.** `out/scope_agreement.md`. Lab 3.2 starts from `data/berth_calls.csv`.
+# **Carry forward.** `out/scope_agreement.md`. Lab 3.2 starts from `data/kpi_definitions.json`.
