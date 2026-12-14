@@ -3,7 +3,7 @@
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Four sessions, four artefacts of the unit's quality system: an assurance standard, a checklist, repository rules from a re-run, and rules for assisted work. Every lab starts from supplied files: nobody needs a result from an earlier lab today.</p></aside>
+  <aside class="notes"><p>Four sessions, four artefacts of the unit's quality system: an assurance standard, a decision on which manual step to automate first, a repository policy from a quarter of re-runs, and rules for assisted work. Every lab starts from supplied files: nobody needs a result from an earlier lab today.</p></aside>
 </section>
 
 <section class="slide" id="the-unit" data-lo="LO1">
@@ -89,7 +89,7 @@
     <div class="card c-amber"><h4>Safety use</h4><p class="small mb0">The result sets safety staffing (pilots on duty), a navigation limit or a safety rule. The effect of an error falls on people, not on a budget.</p></div>
   </div>
   <div class="callout tip mt"><b>Personal data</b> does not raise the level. It adds a check by the data protection officer before the output leaves the unit.</div>
-  <aside class="notes"><p>Why not raise the level for personal data? The level is about whether the answer is right; personal data is about whether it may leave at all. Mixing the two makes every HR count a level 3. Keep them separate: Lab 1.2 puts the privacy check in every level.</p><p>Safety use means the result sets who or what keeps people safe: pilots on duty, a navigation limit, a safety rule. A berth count used to set the coming month's berth windows (N1) is not a safety use.</p></aside>
+  <aside class="notes"><p>Why not raise the level for personal data? The level is about whether the answer is right; personal data is about whether it may leave at all. Mixing the two makes every HR count a level 3. Keep them separate: the unit's checklist has a privacy and classification item at every level (standard S-4).</p><p>Safety use means the result sets who or what keeps people safe: pilots on duty, a navigation limit, a safety rule. A berth count used to set the coming month's berth windows (N1) is not a safety use.</p></aside>
 </section>
 
 <section class="slide" id="definitions-matter" data-lo="LO1">
@@ -145,103 +145,136 @@
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="personal-to-team" data-lo="LO1 LO2">
-  <div class="kicker">From DS-310</div>
-  <h2>Your personal checklist becomes the unit's, tied to the levels</h2>
+<section class="slide" id="manual-step-errors" data-lo="LO1">
+  <div class="kicker">Last year's error log</div>
+  <h2>Three errors in four came from a step done by hand</h2>
   <div class="cols cols-2">
-    <div class="card c-cyan"><h4>In DS-310</h4><p class="small mb0">Five areas, question fit to communication, scored 0 to 2 by one reviewer on one analysis.</p></div>
-    <div class="card c-teal"><h4>Here</h4><p class="small mb0">The same five areas as yes-or-no items with named evidence, each required from a level, used by twelve people the same way.</p></div>
-  </div>
-  <div class="callout note mt"><b>Recap only.</b> How to score one analysis is DS-310's; this session decides what the whole unit checks, and when.</div>
-  <aside class="notes"><p>One slide of recap. If someone has not taken DS-310, the five areas are: does it answer the question, are the data handled right, does the method fit, do the claims match the evidence, will the reader act correctly.</p></aside>
-</section>
-
-<section class="slide" id="adapt-not-adopt" data-lo="LO1">
-  <div class="kicker">Start from a published checklist</div>
-  <h2>REFORMS: 32 items in 8 modules, written for others' work</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Reporting standards for machine-learning-based science, by a consensus of 19 researchers</li>
-      <li>Modules from study goals and reproducibility to leakage and generalisability</li>
-      <li>Its authors say not every item fits every study: decide which are relevant</li>
-    </ul>
-    <div class="card c-amber"><h4>Adapt, do not adopt</h4><p class="small mb0">Most of the unit's work is counts and comparisons. A checklist of 32 machine-learning items gets skipped on every dashboard request.</p></div>
-  </div>
-  <aside class="notes"><p>Show the REFORMS page and the checklist template briefly. Point out the template's own advice: authors and referees decide which items are relevant. That is permission to adapt. The lab gives our short paraphrase of each item, with its REFORMS id.</p><p>Sources: Kapoor et al. (2024), Science Advances; reforms.cs.princeton.edu, checklist template.</p></aside>
-</section>
-
-<section class="slide" id="modules-to-areas" data-lo="LO1">
-  <div class="kicker">Mapping</div>
-  <h2>No REFORMS module covers communication: the unit writes those items</h2>
-  <div class="bars">
-    <div class="row"><span>Data</span><div class="bar c-teal" style="--w:100%"></div><span class="val">15 items</span></div>
-    <div class="row"><span>Method</span><div class="bar c-cyan" style="--w:60%"></div><span class="val">9</span></div>
-    <div class="row"><span>Inference</span><div class="bar c-purple" style="--w:33%"></div><span class="val">5</span></div>
-    <div class="row"><span>Question fit</span><div class="bar c-amber" style="--w:20%"></div><span class="val">3</span></div>
-    <div class="row"><span>Communication</span><div class="bar c-coral" style="--w:1%"></div><span class="val">0</span></div>
-  </div>
-  <p class="caption">The 32 REFORMS items by the review area of their module (Lab 1.2, task 1).</p>
-  <aside class="notes"><p>A reporting checklist assumes the paper is read by experts. The unit's readers are directors and a board: "does every number in the text match its output?" is the most common failure in the unit's log and no REFORMS item asks it.</p></aside>
-</section>
-
-<section class="slide" id="item-shape" data-lo="LO1 LO2">
-  <div class="kicker">One item</div>
-  <h2>An item is a yes-or-no question with the evidence that answers it</h2>
-  <table class="t small">
-    <tr><th>Weak</th><th>Usable</th></tr>
-    <tr><td>Is the work reproducible?</td><td>Does it re-run from the repository, with the lock file and README alone, to the reported numbers? <b>Evidence:</b> the re-run log</td></tr>
-    <tr><td>Are the data good?</td><td>Are excluded and missing records counted, with the reason for each exclusion? <b>Evidence:</b> a count per step</td></tr>
-    <tr><td>Is the comparison valid?</td><td>Is the comparison fair: a baseline, a control group, the same period? <b>Evidence:</b> the comparison cell</td></tr>
-  </table>
-  <aside class="notes"><p>The evidence column is what makes two reviewers agree: it tells them where to look. Item R1 merges REFORMS 2b to 2e into one check a reviewer actually does.</p></aside>
-</section>
-
-<section class="slide" id="levels-per-item" data-lo="LO1">
-  <div class="kicker">Proportionate again</div>
-  <h2>Six items at level 1, eleven from level 2</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li><b>Level 1</b>: question, sources, exclusions, fair comparison, numbers match, privacy</li>
-      <li><b>Level 2</b> adds: decision rule first, duplicates, re-run, uncertainty, where it does not hold</li>
-      <li><b>Level 3</b> adds the model item, when there is a model</li>
-    </ul>
-    <div class="stat"><div class="big">12</div><div class="lbl">items in the Lab 1.2 checklist, drawing on 18 of the 32 REFORMS items</div></div>
-  </div>
-  <aside class="notes"><p>From the Lab 1.2 solution run. The lab's check stops at 18 items: beyond that, reviewers skip. Higher levels mostly change who checks and how deeply, not the number of items.</p></aside>
-</section>
-
-<section class="slide" id="privacy-item" data-lo="LO1 LO2">
-  <div class="kicker">Every level</div>
-  <h2>Nothing leaves the unit before the privacy and classification check</h2>
-  <div class="cols cols-2">
-    <div class="card c-coral"><h4>The item</h4><p class="small mb0">Before anything leaves the unit: is it free of personal data, and is its classification marked and respected?</p></div>
-    <ul class="bullets">
-      <li>Required from <b>level 1</b>: a dashboard leaks as easily as a board paper</li>
-      <li>Classification under the NDMO Data Classification Policy</li>
-      <li>Personal data under the Personal Data Protection Law</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The catalog requires this item in every checklist. On Day 2 it causes the biggest disagreement between two reviewers: one rates a table of vessel masters' mobile numbers "minor" because it does not change the decision. The standard says it blocks release.</p></aside>
-</section>
-
-<section class="slide" id="check-every-level" data-lo="LO1">
-  <div class="kicker">Checkpoint</div>
-  <h2>Which item belongs in every level?</h2>
-  <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Your checklist must stay short at level 1, the self-check that most dashboard requests get. Which of these items is required from level 1?</p>
-    <div class="opts">
-      <div class="opt" data-ok>The output is free of personal data and its classification is marked</div>
-      <div class="opt" data-why="Assumes every analysis is a model: the model item matters only where there is a model, at level 3">The model is tested on data it never saw</div>
-      <div class="opt" data-why="Confuses importance with risk of leakage: an independent re-run is the cost that level 2 and above pay">A reviewer re-runs it from the repository</div>
-      <div class="opt" data-why="Treats every count as an estimate: an interval matters where the decision depends on a number, from level 2">Every number has an interval</div>
+    <div class="bars">
+      <div class="row"><span>M2 copy sheets</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5</span></div>
+      <div class="row"><span>M7 filter dates</span><div class="bar c-teal" style="--w:80%"></div><span class="val">4</span></div>
+      <div class="row"><span>M1 drop transshipment</span><div class="bar c-coral" style="--w:60%"></div><span class="val">3</span></div>
+      <div class="row"><span>M4, M8</span><div class="bar c-cyan" style="--w:40%"></div><span class="val">2 each</span></div>
+      <div class="row"><span>M3, M6</span><div class="bar c-cyan" style="--w:20%"></div><span class="val">1 each</span></div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The harm of personal data leaving the unit does not depend on how important the analysis is, so the check cannot wait for a higher level.</div>
+    <div class="stat"><div class="big">18 of 24</div><div class="lbl">errors last year came from eight manual steps between a source and a recurring figure</div></div>
   </div>
-  <aside class="notes"><p>Answer: the privacy item. Some will argue for the re-run at level 1: the analyst's own re-run is part of the self-check, but the independent re-run is level 2.</p></aside>
+  <aside class="notes"><p>Synthetic error log of Lab 1.2. The other six errors were method, data, inference and communication errors: review catches those. A manual step repeats its risk every run, for as long as the figure is produced.</p><p>DS-206 teaches each analyst to keep steps in code. This session is the head of unit's question: which of the unit's recurring steps to automate first, and how to switch safely.</p></aside>
+</section>
+
+<section class="slide" id="two-costs" data-lo="LO1">
+  <div class="kicker">What a manual step costs</div>
+  <h2>A manual step costs time every run, and errors now and then</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Time</h4><p class="small mb0">Runs a year × minutes a run, at the unit's rate of 300 SAR an hour</p></div>
+    <div class="card c-coral"><h4>Errors</h4><p class="small mb0">Errors last year × the cost of one: rework, a correction, a wrong decision</p></div>
+    <div class="card c-purple"><h4>Payback</h4><p class="small mb0">Cost to automate ÷ yearly cost, in months</p></div>
+  </div>
+  <div class="callout note mt"><b>The guidance.</b> The government Analysis Function's strategy for reproducible pipelines names removing manual steps as a way to make analysis cheaper and more reliable.</div>
+  <aside class="notes"><p>The hour rate and the costs per error are invented for the case. In a real unit the cost of an error is the hardest number: use the rework hours recorded in the error log, and a judgement for errors that reached a decision.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
+</section>
+
+<section class="slide" id="rank-by-payback" data-lo="LO1">
+  <div class="kicker">The ranking</div>
+  <h2>M2 takes the most time; M1 pays back first</h2>
+  <table class="t small">
+    <tr><th>Step</th><th>Time (SAR)</th><th>Errors (SAR)</th><th>To automate (SAR)</th><th>Payback</th></tr>
+    <tr class="hl"><td>M1 drop transshipment by hand</td><td>1,200</td><td>18,000</td><td>1,800</td><td>1.1 months</td></tr>
+    <tr><td>M3 retype tariff totals</td><td>600</td><td>12,000</td><td>1,500</td><td>1.4</td></tr>
+    <tr><td>M7 filter dates by hand</td><td>600</td><td>6,000</td><td>900</td><td>1.6</td></tr>
+    <tr><td>M2 copy four terminal sheets</td><td>6,500</td><td>4,500</td><td>3,000</td><td>3.3</td></tr>
+    <tr><td>M8 match files by vessel name</td><td>1,800</td><td>8,000</td><td>12,000</td><td>14.7</td></tr>
+  </table>
+  <aside class="notes"><p>Five of the eight steps, from the Lab 1.2 solution run. M2 runs every week and takes 22 hours a year, but its errors are cheap. M1 runs monthly, and its errors reached released figures.</p></aside>
+</section>
+
+<section class="slide" id="not-every-step" data-lo="LO1">
+  <div class="kicker">Proportionate again</div>
+  <h2>Two steps do not pay back within a year: they stay manual, with a check</h2>
+  <div class="cols cols-2">
+    <div class="card c-amber"><h4>M8 · match files by vessel name</h4><p class="small mb0">40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.</p></div>
+    <div class="card c-amber"><h4>M6 · annual chart labels</h4><p class="small mb0">Once a year, two hours. Payback 16 months.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The rule.</b> A step stays manual only with a written check: a second person compares the matched count, or the labels, before release.</div>
+  <aside class="notes"><p>The threshold of one year is the unit's standard (S-11 in the reference standard). Some units choose six months; the point is that the threshold is written down, so the choice is the same next year. The Analysis Function's minimum pipeline also allows a manual step only when it is documented.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
+</section>
+
+<section class="slide" id="one-filter" data-lo="LO1">
+  <div class="kicker">Automating M1</div>
+  <h2>In code, the hand edit becomes one line that runs the same every month</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="monthly dwell"><code class="language-python">imports = boxes[boxes.move_type == "import"]
+dwell = (imports.groupby("month")
+         .dwell_days.mean().round(2))</code></pre>
+    <ul class="bullets">
+      <li>Before: an analyst deleted transshipment rows in a spreadsheet</li>
+      <li>Three times last year some were left in; twice the figure was released</li>
+      <li>After: the definition of the figure is in the code, where a reviewer can read it</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The monthly extract has about 2,100 boxes a year. Ask: what would a reviewer have seen before? A spreadsheet with fewer rows and no record of which rows went.</p></aside>
+</section>
+
+<section class="slide" id="parallel-run" data-lo="LO1">
+  <div class="kicker">Before switching</div>
+  <h2>Ten months agree; the two that differ are errors already in the log</h2>
+  <table class="t small">
+    <tr><th>Month</th><th>Released by hand</th><th>Automated</th><th>Explained by</th></tr>
+    <tr><td>1 to 3, 5 to 8, 10 to 12</td><td colspan="2">equal to the second decimal</td><td></td></tr>
+    <tr class="hl"><td>4</td><td>4.97 days</td><td>4.42 days</td><td>an M1 error found after release</td></tr>
+    <tr class="hl"><td>9</td><td>4.63 days</td><td>4.48 days</td><td>an M1 error found after release</td></tr>
+  </table>
+  <div class="callout note mt"><b>A parallel run.</b> The new step runs beside the old one on every month whose figure is known; each difference is explained before the old step stops.</div>
+  <aside class="notes"><p>From the Lab 1.2 solution run. The month 6 error was caught in review, so the released figure for month 6 was right and agrees. An unexplained difference would stop the switch until you know which side is wrong.</p></aside>
+</section>
+
+<section class="slide" id="wrong-automation" data-lo="LO1">
+  <div class="kicker">What the parallel run catches</div>
+  <h2>A plausible wrong filter agrees with none of the twelve months</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="first attempt"><code class="language-python">imports = boxes[boxes.move_type != "export"]
+# keeps transshipment: 0 of 12 months agree</code></pre>
+    <ul class="bullets">
+      <li>It runs, with no error, and gives figures that look right</li>
+      <li>Only the comparison with known months shows it</li>
+      <li>Automation moves the risk into code: the parallel run tests the code</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is the same silent failure a manual step causes, now in code. The difference is that code can be tested once and then runs the same way; a hand edit has to be right every month.</p></aside>
+</section>
+
+<section class="slide" id="switch-over" data-lo="LO1">
+  <div class="kicker">The decision record</div>
+  <h2>The switch-over is a decision with an owner, not a quiet change</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>The step, its errors and its payback</li>
+      <li>What the parallel run compared and how many months agreed</li>
+      <li>How long both run together, and when the manual step stops</li>
+      <li>Who owns the code, and who signs the switch</li>
+    </ul>
+    <div class="card c-teal"><h4>Owners</h4><p class="small mb0">A senior analyst owns the code. The head of unit signs the switch-over after two more months of agreement.</p></div>
+  </div>
+  <aside class="notes"><p>The record is what the next head of unit reads when the figure changes. Without it, a change of method looks like a change in the port.</p></aside>
+</section>
+
+<section class="slide" id="check-automate-first" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which step first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">A weekly copy step takes 22 hours a year and caused five cheap errors. A monthly filter takes four hours a year, but its three errors cost 18,000 SAR. Automating the filter costs 1,800 SAR. Which do you automate first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Ranks by time alone: the copy step's errors are cheap, so it pays back more slowly">The weekly copy step, because it takes the most time</div>
+      <div class="opt" data-ok>The monthly filter, because it pays back in about one month</div>
+      <div class="opt" data-why="Counts errors without their cost: five cheap errors cost less than three that reached released figures">The weekly copy step, because it caused the most errors</div>
+      <div class="opt" data-why="Avoids the decision: a step that pays back in a month is worth automating now">Neither, until every step can be automated together</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The filter costs 19,200 SAR a year; 1,800 ÷ 19,200 × 12 is about 1.1 months, against 3.3 for the copy step.</div>
+  </div>
+  <aside class="notes"><p>Answer: the monthly filter (M1). If someone argues for the copy step, ask what each of its errors cost: 900 SAR of rework, against 6,000 for a wrong released figure.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
-  <aside class="notes"><p>Task 2 is the long one: insist on reasons for what is dropped. The problems check fails a checklist without a re-run item, without a privacy item at level 1, or with fewer than five items traced to REFORMS. Stretch: the assisted-work item, which Lab 1.4 fills with rules.</p></aside>
+  <aside class="notes"><p>Task 2 is the long one: insist that payback uses both costs. The check of task 3 fails if a participant filters on "not export"; that is the point of the parallel run. Stretch: the second step and why not M2.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -249,113 +282,117 @@
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="rerun-rule" data-lo="LO1 LO2">
-  <div class="kicker">A team rule</div>
-  <h2>From level 2, the reviewer re-runs the analysis before reading it</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · Clone</b>the repository, nothing else</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Follow the README</b>exactly as written</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Log</b>each failure, its kind, the fix</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Compare</b>the figure with the report</div>
+  <div class="kicker">Recall DS-206 and DS-310</div>
+  <h2>Each analyst knows how to keep a repository that re-runs; the unit needs a rule</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Already learned</h4><p class="small mb0">DS-206: frozen inputs, a run log, relative paths, a README and a data dictionary. DS-310: re-run before you read.</p></div>
+    <div class="card c-teal"><h4>This session</h4><p class="small mb0">From level 2 the reviewer re-runs every analysis (standard S-3). The re-run log shows which habits fail, and the policy follows from it.</p></div>
   </div>
-  <div class="callout note mt"><b>Recap from DS-310.</b> Re-run first, so the prose does not set your expectations. Here it becomes a rule with a log as its evidence.</div>
-  <aside class="notes"><p>The new idea is the log: one re-run catches one analysis; a year of logs shows which failures recur in the unit, and the repository rules follow from them.</p></aside>
+  <aside class="notes"><p>One slide of recall. If someone has not taken DS-206, the habits are listed on the card; the lab does not ask anyone to fix a repository.</p></aside>
 </section>
 
-<section class="slide" id="dwell-repo" data-lo="LO2">
-  <div class="kicker">Lab 1.3</div>
-  <h2>A senior analyst's repository, as he sent it</h2>
+<section class="slide" id="quarter-of-reruns" data-lo="LO1">
+  <div class="kicker">Last quarter</div>
+  <h2>23 of 40 re-runs failed at least once, and the failures cost 26 hours</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="cargo_dwell/"><code class="language-text">README.md
-dwell.py
-requirements.txt     pandas
-report.md            4.60 days
-data/
-  containers_q3.csv</code></pre>
+    <div class="stat"><div class="big">38</div><div class="lbl">failures logged by reviewers, each with its kind and the minutes it cost</div></div>
     <ul class="bullets">
-      <li>The author is a senior analyst; the figure goes in the quarterly note</li>
-      <li>The README says: put <code>containers.csv</code> in <code>data/</code>, install, run</li>
-      <li>Nothing is wrong that the author would notice: it runs on his laptop</li>
+      <li>Every re-run is logged, as the standard asks</li>
+      <li>The log names seven kinds of failure</li>
+      <li>Twenty-six hours is three days of a senior reviewer, every quarter</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the room to predict how many steps will fail before the script runs. Most guess one or two. It is five, and then the figure is still wrong.</p></aside>
+  <aside class="notes"><p>Synthetic re-run record of Lab 1.3. The log is the evidence base for the policy: without it, the policy is a list of good intentions.</p></aside>
 </section>
 
-<section class="slide" id="five-failures" data-lo="LO1 LO2">
-  <div class="kicker">The re-run log</div>
-  <h2>Five failures before the script ran to the end</h2>
+<section class="slide" id="hours-not-counts" data-lo="LO1">
+  <div class="kicker">The Pareto</div>
+  <h2>The most frequent failure costs the least: rules follow the hours</h2>
+  <div class="bars">
+    <div class="row"><span>Manual step (4)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">9.8 h</span></div>
+    <div class="row"><span>README drift (6)</span><div class="bar c-amber" style="--w:52%"></div><span class="val">5.1 h</span></div>
+    <div class="row"><span>Missing input (5)</span><div class="bar c-amber" style="--w:51%"></div><span class="val">5.0 h</span></div>
+    <div class="row"><span>No lock file (7)</span><div class="bar c-cyan" style="--w:26%"></div><span class="val">2.5 h</span></div>
+    <div class="row"><span>Absolute path (9)</span><div class="bar c-teal" style="--w:13%"></div><span class="val">1.3 h</span></div>
+    <div class="row"><span>Undefined column, no seed</span><div class="bar c-teal" style="--w:12%"></div><span class="val">1.2, 1.1 h</span></div>
+  </div>
+  <p class="caption">Hours lost by kind of failure, with the count of failures in brackets (Lab 1.3, task 1).</p>
+  <aside class="notes"><p>Absolute paths failed nine times but each cost a few minutes. The four manual steps cost two to three hours each, because the reviewer had to find a hand edit that no file records.</p></aside>
+</section>
+
+<section class="slide" id="rule-shape" data-lo="LO1">
+  <div class="kicker">One rule</div>
+  <h2>A rule names what the repository holds, and the evidence a reviewer checks</h2>
   <table class="t small">
-    <tr><th>#</th><th>What failed</th><th>Kind</th></tr>
-    <tr><td>1</td><td>A path to a folder on the author's own computer</td><td>path</td></tr>
-    <tr><td>2</td><td>README names <code>containers.csv</code>; the file is <code>containers_q3.csv</code></td><td>documentation</td></tr>
-    <tr><td>3</td><td><code>berth_lookup.csv</code> is read but not in the repository</td><td>missing input</td></tr>
-    <tr><td>4</td><td><code>DataFrame.append</code> is gone in pandas 2; no version pinned</td><td>library version</td></tr>
-    <tr><td>5</td><td>Two runs, two figures: an unseeded sample of 2,000</td><td>randomness</td></tr>
+    <tr><th>Weak</th><th>Checkable</th><th>Evidence</th></tr>
+    <tr><td>Keep the README up to date</td><td>The README names only files the repository holds; its numbers are written by the code</td><td>Each file and number found</td></tr>
+    <tr><td>Document your data</td><td>A data dictionary defines every column of every input and output</td><td>The dictionary file</td></tr>
+    <tr><td>Avoid manual work</td><td>Every step from source to figure is in the code</td><td>Each figure traced to its line</td></tr>
   </table>
-  <aside class="notes"><p>From the Lab 1.3 solution run. Each failure announced itself with an error, except the fifth, which only shows when you run twice. Each has a cheap rule that prevents it (the stretch of the lab).</p></aside>
+  <aside class="notes"><p>The same test as Lab 1.1's definitions: two reviewers reading the rule must reach the same verdict on the same repository.</p></aside>
 </section>
 
-<section class="slide" id="the-silent-gap" data-lo="LO2">
-  <div class="kicker">The sixth failure</div>
-  <h2>It ran, and gave 5.18 days against the reported 4.60</h2>
+<section class="slide" id="three-mechanisms" data-lo="LO1">
+  <div class="kicker">Enforcement</div>
+  <h2>Three ways to enforce a rule, each with its cost</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Template repository</h4><p class="small mb0">Four hours once. Folders, lock file and dictionary in place; covers new repositories only.</p></div>
+    <div class="card c-cyan"><h4>Automated check</h4><p class="small mb0">About three hours per check, then free on every commit. Sees only what is in the files.</p></div>
+    <div class="card c-purple"><h4>Reviewer item</h4><p class="small mb0">Nothing to set up, five minutes on every re-run. Catches what needs judgement.</p></div>
+  </div>
+  <aside class="notes"><p>The costs are the case's; the shape is general. The Analysis Function's minimum pipeline asks for version control and peer review, and then points teams to continuous integration, dependency management and input validation: the automated checks of this slide.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
+</section>
+
+<section class="slide" id="what-a-script-sees" data-lo="LO1 LO2">
+  <div class="kicker">The automated check</div>
+  <h2>A script finds five kinds in the cargo-dwell repository; it cannot see a manual step</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="dwell.py"><code class="language-python">imports = boxes[boxes.move_type != "export"]</code></pre>
+    <pre class="code" data-file="repo_lint(cargo_dwell)"><code class="language-text">absolute path   dwell.py line 4
+missing input   reads data/berth_lookup.csv
+no seed         a random sample, no seed
+no lock file    no pinned versions
+README drift    names containers.csv</code></pre>
     <ul class="bullets">
-      <li>The filter keeps <b>transshipment</b> with imports</li>
-      <li>The report removed transshipment by hand, in a spreadsheet</li>
-      <li>No file records that step: only the gap shows it</li>
-      <li>Filter on imports in code: 4.60, reproduced</li>
+      <li>A repository a senior analyst sent last quarter</li>
+      <li>Every finding is in the files, so a machine can find it</li>
+      <li>A hand edit leaves no trace in the files: only a reviewer who traces each figure finds it</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The manual step is the dangerous one: no error, a plausible number, and a reviewer who reads before re-running never sees it.</div>
-  <aside class="notes"><p>The gap is 0.58 days. Ask: which figure was right? The report's, by luck: the hand edit was correct, but nobody could have known. A manual step makes a right answer unverifiable.</p></aside>
-</section>
-
-<section class="slide" id="failure-kinds" data-lo="LO1">
-  <div class="kicker">Rules from the log</div>
-  <h2>One repository rule for each kind of failure</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>Paths and inputs</h4><p class="small mb0">Relative paths only; every input in the repository or named with its owner</p></div>
-    <div class="card c-cyan"><h4>Environment</h4><p class="small mb0">A lock file (<code>uv.lock</code>) and the one command that installs from it</p></div>
-    <div class="card c-purple"><h4>Determinism</h4><p class="small mb0">A fixed seed in code; no step outside the code</p></div>
-  </div>
-  <aside class="notes"><p>These become the unit's repository rules, checked by item R1 of the checklist. They are cheap for the analyst and save the reviewer an hour per analysis.</p></aside>
+  <aside class="notes"><p>From the Lab 1.3 solution run of <code>U.repo_lint</code>, a check of about thirty lines. Ask: which rules can it enforce? Five of seven. The manual step and the meaning of a column need a person.</p></aside>
 </section>
 
 <section class="slide" id="rerun-cost" data-lo="LO1">
-  <div class="kicker">The cost</div>
-  <h2>A re-run is the cheapest check that finds the most expensive errors</h2>
+  <div class="kicker">The policy pays</div>
+  <h2>Nineteen hours of setup; about eighteen hours saved every quarter after</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>With the rules followed, a re-run is one command and a comparison</li>
-      <li>Without them, it is the 25 minutes of Lab 1.3</li>
-      <li>The rules move the cost from the reviewer to the analyst, where it is smallest</li>
+      <li>Five automated checks, a template, one reviewer item</li>
+      <li>The first quarter roughly breaks even</li>
+      <li>The policy moves the cost from the reviewer to the analyst, where it is smallest</li>
     </ul>
-    <div class="card c-amber"><h4>Your call as head of unit</h4><p class="small mb0">A repository that does not re-run goes back to its analyst before the review starts. The review clock starts when it runs.</p></div>
+    <div class="card c-amber"><h4>Your call as head of unit</h4><p class="small mb0">A repository that fails the automated check goes back to its analyst before the review starts. The review clock starts when it passes.</p></div>
   </div>
-  <aside class="notes"><p>This is a management decision, not a technical one. Expect pushback ("we do not have time"): the answer is that review time is spent anyway, just later and on the wrong things.</p></aside>
+  <aside class="notes"><p>From the Lab 1.3 solution run: 18.4 hours saved a quarter against 19 hours of setup. Expect pushback ("we do not have time"): the time is spent anyway, by reviewers, on failures that recur.</p></aside>
 </section>
 
-<section class="slide" id="check-dangerous-failure" data-lo="LO2">
+<section class="slide" id="check-enforce-manual" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
-  <h2>Which failure is most dangerous to the unit?</h2>
-  <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">A re-run of a colleague's repository meets four problems. Which one most threatens the quality of what the unit releases?</p>
+  <h2>How is the manual-step rule enforced?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">The policy says every step from source to figure is in the code. Manual steps cost 9.8 hours last quarter. How should the unit enforce this rule?</p>
     <div class="opts">
-      <div class="opt" data-why="Ranks by how alarming the error looks: a crash stops the reviewer and announces itself">The script crashes on a missing file</div>
-      <div class="opt" data-why="An old library call fails loudly too; pinning versions is a cheap fix, not a hidden risk">An old library call fails with an error</div>
-      <div class="opt" data-why="Slows the reviewer but changes no figure: a README that names the wrong file is fixed in a minute">The README names the wrong file</div>
-      <div class="opt" data-ok>A step done by hand that no file records</div>
+      <div class="opt" data-why="Overrates the script: it reads only the files, and a hand edit leaves no trace in them">An automated check that runs on every commit</div>
+      <div class="opt" data-why="A template sets up folders and files; it cannot stop a later edit in a spreadsheet">A template repository for new analyses</div>
+      <div class="opt" data-ok>A reviewer item: trace each reported figure to the line of code that makes it</div>
+      <div class="opt" data-why="A reminder gives no evidence, so no reviewer can tell whether the rule was followed">A sentence in every README reminding analysts of the rule</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Every other failure stops the script and shows itself. A manual step lets the code run to a plausible number that nobody can reproduce or check.</div>
+    <div class="callout tip why"><b>Why.</b> Only a person who traces each figure finds a step outside the code. At five minutes a re-run, 40 re-runs cost 3.3 hours against the 9.8 lost.</div>
   </div>
-  <aside class="notes"><p>Answer: the manual step. Link back to the 5.18 against 4.60 slide.</p></aside>
+  <aside class="notes"><p>Answer: the reviewer item. The arithmetic: 9.8 hours × 0.7 prevented, less 3.3 hours of reviewer time, saves about 3.5 hours a quarter.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
-  <aside class="notes"><p>The script really runs in a copy under <code>labs/out/rerun/</code>. If someone breaks their copy, <code>U.copy_repo("cargo_dwell")</code> gives a fresh one. Insist on fixing one failure at a time and logging it before the next. In Colab the setup cell clones the course first; pandas is already installed there. Stretch: one rule per kind.</p></aside>
+  <aside class="notes"><p>Nobody fixes a repository in this lab: it is a policy lab. Insist on evidence for each rule before the choice of enforcement. Common failure: "automated check" for the manual step; the problems check names it. Stretch: the rule to drop if the policy is too long (undefined columns saves least).</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -464,7 +501,7 @@ data/
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Proportionate</h4><p class="small mb0">The level comes from the effect of an error and the complexity, with written definitions a peer applies the same way.</p></div>
-    <div class="card c-coral"><h4>Re-run first</h4><p class="small mb0">From level 2 the reviewer re-runs from the repository and logs every failure; the log writes the repository rules.</p></div>
+    <div class="card c-coral"><h4>Automate by payback</h4><p class="small mb0">Automate the manual steps that pay back within a year, and run them in parallel before switching. The re-run log writes the repository policy.</p></div>
     <div class="card c-purple"><h4>Checkable rules</h4><p class="small mb0">Assisted work is verified, disclosed and kept, and only public data goes to an assistant.</p></div>
   </div>
   <aside class="notes"><p>Ask each participant to name the definition they would tighten first in their own unit.</p></aside>
@@ -473,6 +510,6 @@ data/
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Review and develop</h2>
-  <p class="lead">Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and checklist; the labs also supply reference versions.</p>
+  <p class="lead">Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and rules; the labs also supply reference versions, and the unit's checklist.</p>
   <aside class="notes"><p>Nothing to install. Unfinished Day 1 labs can be finished at home; Day 2 starts from supplied files.</p></aside>
 </section>

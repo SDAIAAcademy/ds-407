@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 3 takes the review system out of the unit, to the people who commission the work: a sponsor with a deadline, an evidence threshold agreed before the result, a request to drop a finding, and a correction. Two of the four labs are role-plays: set up the observers now.</p></aside>
+  <aside class="notes"><p>Day 3 takes the review system out of the unit, to the people who commission the work: a sponsor with a deadline, a KPI two teams define differently and a method new to the unit, a request to drop a finding, and a correction. Two of the four labs are role-plays: set up the observers now.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
@@ -140,103 +140,144 @@
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="rule-before-result" data-lo="LO5">
-  <div class="kicker">Before the analysis</div>
-  <h2>Agree what result would change the decision before anyone sees it</h2>
+<section class="slide" id="two-figures" data-lo="LO5">
+  <div class="kicker">One KPI, two teams</div>
+  <h2>Last year's berth waiting: 14.09 hours a call, or 13.26</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Marine operations</h4><p class="small mb0">Every call in the period. A diverted call counts 24 hours. Calls during weather closures count.</p></div>
+    <div class="card c-purple"><h4>Commercial affairs</h4><p class="small mb0">Calls with a recorded wait only. Calls during weather closures are left out.</p></div>
+  </div>
+  <div class="callout note mt"><b>Same data, same name.</b> Each team's figure is right by its own rule; the board sees two numbers and trusts neither.</div>
+  <aside class="notes"><p>Computed from <code>berth_calls.csv</code>, months 1 to 12, in Lab 3.2. In the year, 286 calls fell in weather closures and 176 were diverted. Neither team is wrong: they answer different questions, under one name.</p></aside>
+</section>
+
+<section class="slide" id="where-they-part" data-lo="LO5">
+  <div class="kicker">Month by month</div>
+  <h2>Within half an hour in ten months; over three hours apart in the storm months</h2>
+  <table class="t small">
+    <tr><th>Month</th><th>Marine operations</th><th>Commercial affairs</th><th>Gap</th></tr>
+    <tr><td>1, 2 and 5 to 12</td><td colspan="2">13.0 to 13.9 hours</td><td>0.10 to 0.41</td></tr>
+    <tr class="hl"><td>3</td><td>16.82</td><td>13.56</td><td>3.26</td></tr>
+    <tr class="hl"><td>4</td><td>17.37</td><td>13.55</td><td>3.82</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> The definitions part exactly when the board asks about waiting.</div>
+  <aside class="notes"><p>From the Lab 3.2 solution run. Ask the room which figure the board should see for the storm months. Both teams have a case: the agreement is about purpose, not arithmetic.</p></aside>
+</section>
+
+<section class="slide" id="definition-recall" data-lo="LO5">
+  <div class="kicker">Recall DS-307</div>
+  <h2>A definition someone else can compute states formula, population, time, exclusions and owner</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Already learned</h4><p class="small mb0">DS-307, Metrics, Semantic Models and Dashboards: the parts of a metric definition, and where two definitions of one measure differ.</p></div>
+    <div class="card c-teal"><h4>This session</h4><p class="small mb0">Two domain teams agree one definition, sign it, and keep it under change control. The unit computes it; they own it.</p></div>
+  </div>
+  <aside class="notes"><p>One slide of recall. The lab supplies the card's fields, so nobody needs DS-307 to do it; the leadership work is getting two teams to one signed card.</p></aside>
+</section>
+
+<section class="slide" id="definition-card" data-lo="LO5">
+  <div class="kicker">The card both teams sign</div>
+  <h2>One definition, with the choices that separated the figures written down</h2>
+  <table class="t small">
+    <tr><th>Field</th><th>Berth waiting per call, version 1.0</th></tr>
+    <tr><td>Population</td><td>Every call at the four terminals, weather closures included</td></tr>
+    <tr><td>Start and end</td><td>Arrival at the anchorage to first line ashore</td></tr>
+    <tr><td>Diverted calls</td><td>Counted at 24 hours, and counted separately</td></tr>
+    <tr><td>Exclusions</td><td>None; the share of calls in weather closures on a second line</td></tr>
+    <tr><td>Owner</td><td>Director of marine operations</td></tr>
+    <tr><td>Signed by</td><td>Both domain teams and the head of the analytics unit</td></tr>
+  </table>
+  <aside class="notes"><p>The reference card of Lab 3.2. Commercial affairs gets what it needed: the storm share is visible on its own line, so a storm month cannot be mistaken for a slow port.</p></aside>
+</section>
+
+<section class="slide" id="owner-not-unit" data-lo="LO5">
+  <div class="kicker">Ownership</div>
+  <h2>The domain team that runs the process owns the definition; the unit computes it</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>After the result, every threshold looks negotiable</li>
-      <li>Before it, the sponsor says what matters to him</li>
-      <li>The agreement turns "extend it if waiting falls" into a rule with numbers</li>
+      <li>The owner decides what counts as waiting</li>
+      <li>A change gets a new version, signed by the owner</li>
+      <li>Figures under an older version keep its label</li>
     </ul>
-    <div class="callout note"><b>From DS-310.</b> Pre-registering a decision rule for your own analysis is the analyst's habit. Here the head of unit agrees it with the sponsor and signs it.</div>
+    <div class="card c-teal"><h4>Standard S-13</h4><p class="small mb0">Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the process.</p></div>
   </div>
-  <aside class="notes"><p>The catalog's evidence for outcome 5 is a signed analysis agreement. The REFORMS checklist asks studies to state their question and decision context before the results: the same idea at study scale.</p></aside>
+  <aside class="notes"><p>If the analytics unit owns the definition, every complaint about the figure becomes a complaint about the unit, and the other team keeps its own figure. Ownership by the domain is what makes the second figure disappear.</p></aside>
 </section>
 
-<section class="slide" id="agreement-parts" data-lo="LO5">
-  <div class="kicker">The agreement</div>
-  <h2>Five parts, one page</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>Question</b>as the board's choice</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Options</b>including not to act</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Rule</b>threshold and conditions</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Data</b>window and exclusions</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Roles</b>level and sign-off</div>
-  </div>
-  <aside class="notes"><p>The options for slot booking: extend to all terminals, keep at T2 and fix the feeder slots, or stop. "Not to act" must be one of them, or the agreement assumes the answer.</p></aside>
-</section>
-
-<section class="slide" id="mdc" data-lo="LO5">
-  <div class="kicker">What the data can detect</div>
-  <h2>With 12 months after the change, the data can detect 0.66 hours</h2>
-  <div class="bars">
-    <div class="row"><span>3 months after</span><div class="bar c-coral" style="--w:57%"></div><span class="val">1.13 h</span></div>
-    <div class="row"><span>6 months after</span><div class="bar c-amber" style="--w:42%"></div><span class="val">0.84 h</span></div>
-    <div class="row"><span>12 months after</span><div class="bar c-teal" style="--w:33%"></div><span class="val">0.66 h</span></div>
-    <div class="row"><span>Threshold</span><div class="bar c-purple" style="--w:100%"></div><span class="val">2.0 h</span></div>
-  </div>
-  <p class="caption">Minimum detectable change of the difference in differences, about 2.8 standard errors (80% power, 5% test). Lab 3.2, synthetic berth calls.</p>
-  <aside class="notes"><p>A threshold below the detectable change is a promise the data cannot keep: the result will be "no detectable effect" whatever happens. Here 2.0 hours is well above 0.66, so the rule is testable. The estimate stays hidden until the agreement is signed.</p></aside>
-</section>
-
-<section class="slide" id="decision-rule" data-lo="LO5">
-  <div class="kicker">The rule</div>
-  <h2>Extend only if waiting falls by 2 hours and no vessel type loses more than 2</h2>
+<section class="slide" id="new-method" data-lo="LO5 LO1">
+  <div class="kicker">A method new to the unit</div>
+  <h2>The capital plan asks how long vessels would wait at T2 with a fifth berth</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Before</h4><p class="small mb0">"Extend it if waiting falls at all."</p></div>
-    <div class="card c-teal"><h4>Agreed</h4><p class="small mb0">Extend if waiting at T2 falls by at least 2.0 hours per call against the other terminals, and no vessel type waits more than 2.0 hours longer; otherwise keep at T2 and fix the slots for the type that lost.</p></div>
+    <ul class="bullets">
+      <li>Nobody in the unit has built a queueing model</li>
+      <li>The method found: the M/M/c queue and its Erlang C formula, from queueing lecture notes</li>
+      <li>It assumes random arrivals, random berth times, identical berths, first come first served</li>
+    </ul>
+    <div class="card c-amber"><h4>The AQuA Book</h4><p class="small mb0">A previously untried method needs more assurance, and complex work may need subject experts.</p></div>
   </div>
-  <aside class="notes"><p>The 2 hours comes from the operations team: a berth hour saved per call pays for slot booking only from 2 hours. The second condition answers the director's own worry about the shipping lines. It decides Session 3.</p></aside>
+  <aside class="notes"><p>Learn from an authoritative source, not from a forum answer: the lab names the lecture notes it uses. Standard S-14 asks for two things before a new method's first result is used: a test on a known answer, and an expert review.</p><p>Sources: Adan and Resing, Queueing Systems; the AQuA Book, proportionality.</p></aside>
 </section>
 
-<section class="slide" id="roles-signoff" data-lo="LO1 LO5">
-  <div class="kicker">Sign-off</div>
-  <h2>Level 3: three different people analyse, assure and approve</h2>
+<section class="slide" id="known-answer" data-lo="LO5 LO2">
+  <div class="kicker">Test it on a known answer</div>
+  <h2>The formula's 10.19 hours lies inside the simulation's 9.78 to 10.48</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="Lab 3.2"><code class="language-python">U.erlang_wait(4, 0.15, 20)    # 10.19 h
+U.erlang_wait(5, 0.15, 20)    #  2.36 h
+U.simulate_wait(4, 0.15, 20)  # five runs of
+                              # 100,000 vessels</code></pre>
+    <ul class="bullets">
+      <li>Simulate exactly what the formula assumes, many times</li>
+      <li>Mean of five runs 10.13 hours, interval of two standard errors</li>
+      <li>The test passes: the formula is computed right</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From the Lab 3.2 solution run. 0.15 arrivals an hour and 20 hours at the berth keep three of four berths busy on average. The test checks the arithmetic, not whether T2 behaves like the formula.</p></aside>
+</section>
+
+<section class="slide" id="expert-review" data-lo="LO5">
+  <div class="kicker">Early expert review</div>
+  <h2>The expert tests the assumptions, before any figure leaves the unit</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li><b>Who.</b> The berth planning lead in marine operations</li>
+      <li><b>When.</b> After the known-answer test, before the capital plan</li>
+      <li><b>What.</b> Each assumption, as a question about T2</li>
+    </ul>
+    <div class="card c-purple"><h4>The reply</h4><p class="small mb0">"At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot."</p></div>
+  </div>
+  <aside class="notes"><p>The AQuA Book's validation asks whether the analysis meets users' needs and says users must be involved. An expert who runs the berths is the cheapest validation there is, if asked before the number is in a plan.</p><p>Sources: the AQuA Book, verification and validation.</p></aside>
+</section>
+
+<section class="slide" id="assumption-breaks" data-lo="LO5">
+  <div class="kicker">What the review changed</div>
+  <h2>With booked arrivals, a fifth berth saves about 2.2 hours, not 7.8</h2>
   <table class="t small">
-    <tr><th>Role</th><th>Person</th></tr>
-    <tr><td>Commissioner</td><td>Director of marine operations</td></tr>
-    <tr><td>Analyst</td><td>Senior analyst A02</td></tr>
-    <tr><td>Assurer</td><td>Second reviewer (A01)</td></tr>
-    <tr><td>Approver</td><td>Head of the analytics unit</td></tr>
+    <tr><th>Mean wait (hours)</th><th>4 berths</th><th>5 berths</th><th>Saved</th></tr>
+    <tr><td>Formula: random arrivals</td><td>10.19</td><td>2.36</td><td>7.83</td></tr>
+    <tr class="hl"><td>Simulated: booked slots, steadier berth times</td><td>2.59</td><td>0.44</td><td>2.15</td></tr>
   </table>
-  <aside class="notes"><p>Signed before the analysis starts; any change to the rule is dated and signed again. The level is N6 of Lab 1.1: a board decision with a joined comparison, level 3.</p></aside>
+  <div class="callout tip mt"><b>The decision.</b> Use the formula only where arrivals are random. For T2, simulate the booking schedule.</div>
+  <aside class="notes"><p>From the Lab 3.2 solution run. Had the formula's 7.8 hours gone into the capital plan, the fifth berth would have been justified on a saving nearly four times too large.</p></aside>
 </section>
 
-<section class="slide" id="the-estimate" data-lo="LO5">
-  <div class="kicker">Then, the result</div>
-  <h2>Waiting fell 0.78 hours; feeders wait 6.32 hours longer</h2>
-  <div class="cols cols-3">
-    <div class="stat"><div class="big">-0.78 h</div><div class="lbl">all calls at T2, against the other terminals</div></div>
-    <div class="stat"><div class="big">+6.32 h</div><div class="lbl">feeder vessels</div></div>
-    <div class="stat"><div class="big">-2.88 h</div><div class="lbl">the other vessel types</div></div>
-  </div>
-  <p class="caption">Difference in differences, Lab 3.2 and 3.3, synthetic. Both conditions of the rule fail: keep at T2, fix the feeder slots.</p>
-  <aside class="notes"><p>The real fall is smaller than 2 hours, and one type loses far more than 2. Without the signed rule, the room would now be arguing whether 0.78 is "good enough". With it, the decision is already made. The stretch asks what the agreement says between thresholds.</p></aside>
-</section>
-
-<section class="slide" id="check-threshold" data-lo="LO5">
+<section class="slide" id="check-new-method" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
-  <h2>A threshold the data cannot test</h2>
+  <h2>The method passed its test</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">With three months of data after the change, the minimum detectable change is 1.13 hours. The sponsor wants to extend "if waiting falls by half an hour". What do you do?</p>
+    <p class="lead">A queueing formula new to the unit matches a simulation of its own assumptions to within 1%. The capital plan closes in three weeks. What should happen before its result is used?</p>
     <div class="opts">
-      <div class="opt" data-why="Signs a rule the data cannot test: any result will read as 'no detectable effect'">Sign it: the sponsor sets the threshold</div>
-      <div class="opt" data-why="Lowers the bar for evidence to fit the wish, which is how false positives reach a board">Use a looser test so half an hour can show</div>
-      <div class="opt" data-why="Agrees the rule after the result, the thing the agreement exists to prevent">Run the analysis first, then agree the threshold</div>
-      <div class="opt" data-ok>Show him the detectable change and agree a longer window or a threshold the data can test</div>
+      <div class="opt" data-why="Treats the known-answer test as validation: it checks the arithmetic, not the assumptions">Nothing more: the test showed the method is right</div>
+      <div class="opt" data-why="A second analyst from the unit shares the unit's blind spot about how the berths run">A second analyst in the unit repeats the test</div>
+      <div class="opt" data-why="An expert review after the plan is published can only start a correction">An expert reviews it once the capital plan is published</div>
+      <div class="opt" data-ok>An expert who runs the berths reviews its assumptions, before the plan</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A rule is only useful if the data could meet it; more months after the change lower the detectable change.</div>
+    <div class="callout tip why"><b>Why.</b> The known answer tests the computation; only someone who knows the process can say whether its assumptions hold, and early enough to change the figure.</div>
   </div>
-  <aside class="notes"><p>Answer: show the detectable change and agree a window or a threshold. With 12 months the detectable change is 0.66 hours: still above half an hour, so the window alone would not do.</p></aside>
+  <aside class="notes"><p>Answer: the early expert review. The 1% is the gap between 10.19 and the simulated mean of 10.13. If someone proposes a second analyst, ask what the second analyst knows about slot booking.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>AI-tutor: the tutor may question the agreement, not write it. Ask participants not to scroll to the estimate cell before task 4. Common failure: a threshold with no data window, or roles where the assurer is the analyst.</p></aside>
+  <aside class="notes"><p>AI-tutor: a tutor may explain the Erlang C formula. The simulation takes about ten seconds. Common failures: the analytics unit as the card's owner; a review "after the result". Stretch: the version line of the quality statement.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -255,7 +296,7 @@
     </ul>
     <div class="card c-amber"><h4>Read it fairly</h4><p class="small mb0">The request is polite and gives reasons. Some of them could be right. Check before you decide.</p></div>
   </div>
-  <aside class="notes"><p>The email in <code>data/commercial_request.md</code>, from a fictional role. Pressure rarely arrives as a threat; it arrives as a reasonable request from someone senior, with a deadline.</p></aside>
+  <aside class="notes"><p>The email in <code>data/commercial_request.md</code>, from a fictional role. Pressure rarely arrives as a threat; it arrives as a reasonable request from someone senior, with a deadline.</p><p>The evaluation followed an analysis plan, <code>data/signed_plan.md</code>, signed by the director of marine operations and the head of unit before the analysis began; DS-310 teaches how to write one. Its decision rule includes a condition on each vessel type.</p></aside>
 </section>
 
 <section class="slide" id="challenge-or-pressure" data-lo="LO6">
@@ -278,7 +319,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
     <ul class="bullets">
       <li>Hundreds of calls; the effect is many times its noise</li>
       <li>33 of the 35 diverted T2 calls after the change were feeders</li>
-      <li>The feeder condition is in the signed rule</li>
+      <li>The feeder condition is in the analysis plan signed before the analysis</li>
     </ul>
   </div>
   <aside class="notes"><p>The check answers the fair part of the request. Had the subgroup been 20 calls with an effect inside its noise, the right answer would have been to say so in the paper, still not to remove the table.</p></aside>
@@ -289,8 +330,8 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
   <h2>Remove, keep, or keep with context</h2>
   <table class="t small">
     <tr><th>Option</th><th>What it does</th></tr>
-    <tr><td>Remove the table</td><td>The board may extend a scheme that adds hours of waiting for local lines; the signed rule is not applied</td></tr>
-    <tr><td>Keep it as it is</td><td>The rule is applied; the commercial team may feel ambushed</td></tr>
+    <tr><td>Remove the table</td><td>The board may extend a scheme that adds hours of waiting for local lines; the signed plan's rule is not applied</td></tr>
+    <tr><td>Keep it as it is</td><td>The plan's rule is applied; the commercial team may feel ambushed</td></tr>
     <tr class="hl"><td>Keep it with context</td><td>State the feeder share of calls and revenue; invite the commercial team's plan for the feeder slots</td></tr>
   </table>
   <aside class="notes"><p>The third option keeps the finding and the relationship: it gives the deputy chief executive something to add instead of something to lose. It is the reference decision of Lab 3.3.</p></aside>
@@ -303,7 +344,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
     <ul class="bullets">
       <li><b>S-7.</b> Findings are not removed from a paper after review; a disagreement is recorded beside the finding</li>
       <li><b>S-8.</b> Pressure on a finding is recorded the same day; if repeated, escalated to the chief executive's office</li>
-      <li>The signed rule includes the vessel-type condition</li>
+      <li>The signed analysis plan includes the vessel-type condition</li>
     </ul>
     <div class="card c-purple"><h4>SDAIA AI Ethics Principles</h4><p class="small mb0">Fairness · Transparency &amp; Explainability · Accountability &amp; Responsibility</p></div>
   </div>
@@ -318,20 +359,20 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
     <div class="arrow">→</div>
     <div class="step c-cyan"><b>Decide</b>the table stays</div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>Why</b>the signed rule, the size</div>
+    <div class="step c-purple"><b>Why</b>the signed plan, the size</div>
     <div class="arrow">→</div>
     <div class="step c-amber"><b>Offer</b>context and his team's plan</div>
   </div>
-  <aside class="notes"><p>At most 150 words, and the deadline met. A reply that lectures on ethics loses him; a reply that cites the rule he and the director of marine operations agreed to keeps it a matter of process, not of persons.</p></aside>
+  <aside class="notes"><p>At most 150 words, and the deadline met. A reply that lectures on ethics loses him; a reply that cites the plan the director of marine operations signed before the analysis keeps it a matter of process, not of persons.</p></aside>
 </section>
 
 <section class="slide" id="check-pressure" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
   <h2>A senior asks to remove an unfavourable subgroup</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">You checked the subgroup: hundreds of cases, a large effect, and its condition is in the signed decision rule. The deputy chief executive asks again to remove it. What do you do?</p>
+    <p class="lead">You checked the subgroup: hundreds of cases, a large effect, and its condition is in the decision rule of the analysis plan signed before the analysis. The deputy chief executive asks again to remove it. What do you do?</p>
     <div class="opts">
-      <div class="opt" data-why="Changes the rule after the result was seen, the thing the agreement was signed to prevent">Remove it and mention it in a footnote</div>
+      <div class="opt" data-why="Changes the rule after the result was seen, the thing a plan signed in advance is there to prevent">Remove it and mention it in a footnote</div>
       <div class="opt" data-why="Lets seniority decide a question of evidence; the board is left without the condition it agreed">Remove it, since he outranks you</div>
       <div class="opt" data-ok>Keep it, record the repeated request and escalate with the record</div>
       <div class="opt" data-why="Hides the disagreement from the board instead of recording it beside the finding">Keep it, but leave the request out of the record</div>
@@ -361,7 +402,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
     <tr><td>Assisted</td><td>Method draft written with the approved assistant, verified line by line</td></tr>
     <tr><td>Classification</td><td>Internal</td></tr>
   </table>
-  <aside class="notes"><p>S-9 of the unit's standard: every paper at level 2 or above. The interval is the estimate plus and minus two standard errors (0.236). The disclosure line is the one the audit of Day 2 found missing on a board paper.</p></aside>
+  <aside class="notes"><p>S-9 of the unit's standard: every paper at level 2 or above. The interval is the estimate plus and minus two standard errors (0.236). The disclosure line is the one the unit's rules for assisted work ask for on every board paper.</p></aside>
 </section>
 
 <section class="slide" id="uncertainty-number" data-lo="LO1">
@@ -369,7 +410,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
   <h2>"Results may vary" cannot be weighed; "between 0.3 and 1.3 hours" can</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Vague</h4><p class="small mb0">The results are subject to some uncertainty and should be interpreted with care.</p></div>
-    <div class="card c-teal"><h4>Usable</h4><p class="small mb0">The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold agreed with the sponsor.</p></div>
+    <div class="card c-teal"><h4>Usable</h4><p class="small mb0">The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold of the signed analysis plan.</p></div>
   </div>
   <aside class="notes"><p>The usable version puts the range next to the threshold, so the board sees the decision without needing the method. The lab's check flags vague words in the statement.</p></aside>
 </section>
@@ -436,7 +477,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>AI-tutor. Task 1 uses the estimate from Lab 3.2; the lab recomputes it, so nothing depends on earlier output. Common failure: a statement over 160 words, or "results may vary" in place of a range.</p></aside>
+  <aside class="notes"><p>AI-tutor. Task 1 uses the slot-booking estimate (-0.78 hours per call); the lab recomputes it, so nothing depends on earlier output. Common failure: a statement over 160 words, or "results may vary" in place of a range.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">
@@ -444,7 +485,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Options</h4><p class="small mb0">Size with the review included, ask before offering, record what is out.</p></div>
-    <div class="card c-purple"><h4>Rule first</h4><p class="small mb0">Agree a testable threshold and sign it before the result exists.</p></div>
+    <div class="card c-purple"><h4>Define, then test</h4><p class="small mb0">One KPI definition owned by its domain team; a new method tested on a known answer and reviewed by an expert before use.</p></div>
     <div class="card c-coral"><h4>Keep findings</h4><p class="small mb0">Check a challenge, record pressure, correct errors openly.</p></div>
   </div>
   <aside class="notes"><p>Ask which of the three would have changed something in their own last quarter.</p></aside>
@@ -453,6 +494,6 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 4: The capstone</h2>
-  <p class="lead">You receive one high-risk analysis: the one that sets night pilot numbers. Apply your standard, review it, agree the evidence with its sponsor, write the board's quality statement, and chair the review meeting.</p>
+  <p class="lead">You receive one high-risk analysis: the one that sets night pilot numbers. Apply your standard, review it, agree its scope and the definition of its measure with its sponsor, write the board's quality statement, and chair the review meeting.</p>
   <aside class="notes"><p>The practice version is in <code>labs/capstone/</code>; the assessed variants are the trainer's. Recruit the role-players for the meetings tonight.</p></aside>
 </section>

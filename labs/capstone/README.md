@@ -16,8 +16,9 @@ A public GitHub repository holding four documents and the commit history that pr
    grades of effect and complexity, the escalators that apply, and the roles (analyst, assurer, approver).
 2. **The review report** (`review.md`): the re-run log, the findings, each rated by its effect on the decision, and
    what must change before the board sees it.
-3. **The analysis agreement** (`agreement.md`): the question, the options, the decision rule and an evidence
-   threshold the data can detect, with roles and sign-off.
+3. **The scope and definition agreement** (`agreement.md`): the decision the board takes, what is in and out of
+   scope by the board date, and the agreed definition of the measure the decision rests on (a night short of
+   pilots), with its owner, the teams who sign it, and its version.
 4. **The board quality statement** (`quality_statement.md`): what was checked, by whom, what remains uncertain with a
    number, any assisted part, the classification. At most 160 words.
 
@@ -40,7 +41,7 @@ kept), and the close (a decision, actions with owners, the record).
 |---|---|
 | Standard | 20 |
 | Review findings | 30 |
-| Analysis agreement | 20 |
+| Scope and definition agreement | 20 |
 | Quality statement | 20 |
 | Clarity | 10 |
 

@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 2 runs the system Day 1 designed: two reviewers on one analysis, an audit of assisted work, feedback to a new analyst, and a quarter's review rota. The first review is AI-off: say so now, before laptops open.</p></aside>
+  <aside class="notes"><p>Day 2 runs the system Day 1 designed: two reviewers on one analysis, the hours to verify assisted drafts, feedback to a new analyst, and a quarter's review rota. The first review is AI-off: say so now, before laptops open.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
@@ -162,105 +162,133 @@ T2 before 10.7 h, after 7.5 h</code></pre>
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="audit-not-review" data-lo="LO3">
-  <div class="kicker">Audit or review</div>
-  <h2>A review asks if the analysis is right; an audit asks if the rules were followed</h2>
-  <div class="cols cols-2">
-    <div class="card c-cyan"><h4>Review</h4><p class="small mb0">One analysis, all five areas, before release. The reviewer re-runs and rates findings.</p></div>
-    <div class="card c-purple"><h4>Audit</h4><p class="small mb0">A sample of released work, against the rules for assisted analysis. The auditor checks the evidence each rule asks for.</p></div>
+<section class="slide" id="assisted-volume" data-lo="LO3">
+  <div class="kicker">Eight weeks of drafts</div>
+  <h2>In week 5 the assistant opened to every analyst, and drafts nearly doubled</h2>
+  <div class="bars">
+    <div class="row"><span>Weeks 1 to 4</span><div class="bar c-teal" style="--w:48%"></div><span class="val">22 to 26 a week</span></div>
+    <div class="row"><span>Week 5</span><div class="bar c-amber" style="--w:88%"></div><span class="val">44</span></div>
+    <div class="row"><span>Week 6</span><div class="bar c-amber" style="--w:96%"></div><span class="val">48</span></div>
+    <div class="row"><span>Week 7</span><div class="bar c-coral" style="--w:100%"></div><span class="val">50</span></div>
+    <div class="row"><span>Week 8</span><div class="bar c-amber" style="--w:94%"></div><span class="val">47</span></div>
   </div>
-  <div class="callout tip mt"><b>The rule of thumb.</b> No evidence, no compliance. "I checked the numbers" is a claim; a verification record is evidence.</div>
-  <aside class="notes"><p>The audit closes the loop on Day 1's rules: rules nobody audits become optional within a quarter. The catalog's evidence for outcome 3 is a rule set and an audit of five assisted analyses.</p></aside>
+  <p class="caption">Drafts by Musawwada per week, from the unit's log (Lab 2.2).</p>
+  <aside class="notes"><p>Synthetic log of Lab 2.2. The rules of Day 1 say every assisted number is verified before it leaves the unit. The rules did not change in week 5; the volume did. This session asks whether the unit can still keep its own rule.</p></aside>
 </section>
 
-<section class="slide" id="five-records" data-lo="LO3">
-  <div class="kicker">The sample</div>
-  <h2>Five assisted analyses from the unit's log</h2>
+<section class="slide" id="verify-minutes" data-lo="LO3">
+  <div class="kicker">What verification takes</div>
+  <h2>Each kind of draft needs its own verification time</h2>
   <table class="t small">
-    <tr><th>Id</th><th>Analysis</th><th>What the record shows</th></tr>
-    <tr><td>A1</td><td>Tug fuel use per call</td><td>Disclosed, prompts kept, figures re-run</td></tr>
-    <tr><td>A2</td><td>Fatigue risk in the night pilot roster</td><td>Data sent: names and shifts of pilots</td></tr>
-    <tr><td>A3</td><td>Share of T1 calls waiting over 12 hours</td><td>18.4%; no verification record</td></tr>
-    <tr><td>A4</td><td>Storage-fee scenarios for the board</td><td>No disclosure line on the paper</td></tr>
-    <tr><td>A5</td><td>Gate no-show patterns</td><td>No prompts, no record; "I checked"</td></tr>
+    <tr><th>Draft</th><th>Level</th><th>Full check</th><th>Share of drafts</th></tr>
+    <tr><td>Dashboard refresh</td><td>1</td><td>10 minutes</td><td>35%</td></tr>
+    <tr><td>Ad-hoc count</td><td>1</td><td>15 minutes</td><td>30%</td></tr>
+    <tr><td>Briefing note</td><td>2</td><td>30 minutes</td><td>20%</td></tr>
+    <tr><td>Board figure</td><td>3</td><td>60 minutes</td><td>9%</td></tr>
+    <tr><td>Model code</td><td>3</td><td>90 minutes</td><td>6%</td></tr>
   </table>
-  <aside class="notes"><p>Synthetic log of Lab 2.2. Give the room two minutes to guess which rule each breaks before the lab: most get A2 and A4; few say A5 breaks two rules.</p></aside>
+  <aside class="notes"><p>A full check re-runs each number and, for code, reads and runs every line, as the national generative AI guidelines ask for outputs and generated code. The minutes are the unit's own estimates from weeks 1 to 4, when checks were done in full.</p><p>Sources: SDAIA, Generative Artificial Intelligence Guidelines for Government, Appendix 2.</p></aside>
 </section>
 
-<section class="slide" id="recompute" data-lo="LO2 LO3">
-  <div class="kicker">Recompute what you can</div>
-  <h2>A3 says 18.4%; the authority's own data say 47.7%</h2>
+<section class="slide" id="demand-capacity" data-lo="LO3">
+  <div class="kicker">Demand against capacity</div>
+  <h2>Demand passed the 16 budgeted hours in week 5, and the backlog reached 12 hours</h2>
+  <table class="t small">
+    <tr><th>Week</th><th>1 to 4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><td>Hours a full check of every draft needs</td><td>10 to 12</td><td>19.7</td><td>18.4</td><td>22.1</td><td>16.2</td></tr>
+    <tr class="hl"><td>Backlog at the end of the week</td><td>0</td><td>3.7</td><td>6.1</td><td>12.2</td><td>12.4</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> Nobody reports a backlog of verification. It disappears into shorter checks.</div>
+  <aside class="notes"><p>From the Lab 2.2 solution run. Demand counts what full checks would take, not what was spent. Ask the room: where did the twelve hours go? The next slide answers.</p></aside>
+</section>
+
+<section class="slide" id="rubber-stamps" data-lo="LO3 LO2">
+  <div class="kicker">Signs in the log</div>
+  <h2>When time ran short, checks got short and found nothing</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="recompute A3"><code class="language-python">t1 = calls[(calls.terminal == "T1")
-           &amp; (calls.month &gt;= 13)]
-recorded = t1.dropna(subset=["wait_h"])
-(recorded.wait_h &gt; 12).mean()   # 0.477</code></pre>
+    <div class="stat"><div class="big">39</div><div class="lbl">checks in weeks 6 to 8 took under 40% of the time they need, and found nothing</div></div>
     <ul class="bullets">
-      <li>1,387 calls with a recorded wait; 35 diverted</li>
-      <li>The record showed the number was not verified</li>
-      <li>Only the recomputation showed how wrong it was</li>
+      <li>Full checks found something in 23% of drafts</li>
+      <li>The short checks found something in none</li>
+      <li>15 of the 39 were at level 2 or 3: notes, board figures, code</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 2.2 solution run. An audit cannot recompute everything; it recomputes the headline of the analyses whose records are missing, because that is where an assistant's error survives.</p></aside>
+  <aside class="notes"><p>A check that finds nothing is not proof that nothing was there. Compare the finding rate with full checks: if one draft in five has a problem, 39 drafts with no finding at all is a sign that nobody looked.</p></aside>
 </section>
 
-<section class="slide" id="breach-table" data-lo="LO3">
-  <div class="kicker">The audit table</div>
-  <h2>Each breach is recorded with the rule it breaks and the action it needs</h2>
+<section class="slide" id="automation-bias" data-lo="LO3">
+  <div class="kicker">Recall DS-206, at team scale</div>
+  <h2>Trust in the tool grows as checking shrinks, and load makes it worse</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Already learned</h4><p class="small mb0">DS-206: confidence in the assistant goes with less checking, and each analyst verifies by a second path.</p></div>
+    <div class="card c-amber"><h4>What the head of unit adds</h4><p class="small mb0">Complacency grows when other work competes for attention. Training does not prevent it; hours that fit the volume, and a monitor, do.</p></div>
+  </div>
+  <aside class="notes"><p>One slide of recall. Parasuraman and Manzey's review found automation bias in novices and experts alike, not prevented by training or instructions, and complacency under several competing tasks: weeks 5 to 8 of the unit. That is why the answer is capacity and monitoring, not a reminder to be careful.</p><p>Sources: Parasuraman and Manzey (2010), Human Factors.</p></aside>
+</section>
+
+<section class="slide" id="who-rushed" data-lo="LO3 LO4">
+  <div class="kicker">A pattern, not a culprit</div>
+  <h2>Two analysts made half the short checks: a question for feedback, not blame</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Analyst</th><th>Short checks</th></tr>
+      <tr><td>A11</td><td>12</td></tr>
+      <tr><td>A07</td><td>7</td></tr>
+      <tr><td>Eight others</td><td>20</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>Every check either of them made in weeks 6 to 8 was a short one</li>
+      <li>Ask what they were asked to do that week before judging how they checked</li>
+      <li>The pattern goes into feedback in Session 3, the cause into the rule</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>If the monitor becomes a hunt, analysts stop logging short checks and the log goes quiet. The point is the process: twelve analysts, sixteen hours, fifty drafts.</p></aside>
+</section>
+
+<section class="slide" id="verification-rule" data-lo="LO3">
+  <div class="kicker">A rule that fits</div>
+  <h2>Level 2 and above in full, one in four at level 1, two model-code drafts a week</h2>
   <table class="t small">
-    <tr><th>Id</th><th>Rules</th><th>Action</th></tr>
-    <tr><td>A1</td><td>none</td><td>none</td></tr>
-    <tr class="hl"><td>A2</td><td>C1 data</td><td>Tell the data protection officer; redo on anonymised data</td></tr>
-    <tr><td>A3</td><td>V1 verify, K2 keep</td><td>Withdraw the figure; re-run and re-review</td></tr>
-    <tr><td>A4</td><td>D1 disclose</td><td>Disclosure note to the board secretary</td></tr>
-    <tr><td>A5</td><td>K1, K2 keep</td><td>Re-run and keep the record before reuse</td></tr>
+    <tr><th>Week</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><td>Full check of every draft</td><td>19.7</td><td>18.4</td><td>22.1</td><td>16.2</td></tr>
+    <tr class="hl"><td>Under the rule (hours)</td><td>11.3</td><td>14.7</td><td>13.4</td><td>11.7</td></tr>
+    <tr><td>The rule without the cap</td><td>15.8</td><td>14.7</td><td>17.9</td><td>11.7</td></tr>
   </table>
-  <aside class="notes"><p>A2 is the most serious even though its numbers were right: restricted data left the authority's control, which the national guidelines forbid and no later step undoes.</p></aside>
+  <aside class="notes"><p>From the Lab 2.2 solution run. The level 1 drafts not sampled still get a two-minute check of the headline number. The cap matters in week 7: without it, the rule needs 17.9 hours. Model code past the cap waits a week.</p></aside>
 </section>
 
-<section class="slide" id="audit-to-rule" data-lo="LO3">
-  <div class="kicker">What the audit teaches</div>
-  <h2>Two of five had no verification record: change the process, not just the analyses</h2>
+<section class="slide" id="queue-not-shortcut" data-lo="LO3">
+  <div class="kicker">When demand still exceeds the hours</div>
+  <h2>Drafts wait in a visible queue; they are not checked faster</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The rule existed; nothing made it visible before review</li>
-      <li>Proposed: no review of assisted work starts without its verification record</li>
-      <li>The checklist item C2 asks for it at every level</li>
+      <li>Over capacity, drafts wait in order of level, and none is released unchecked</li>
+      <li>The monitor: share of checks under 40% of the time needed with no finding</li>
+      <li>Above 10% in a week, the head of unit reviews that analyst's last five drafts</li>
     </ul>
-    <div class="card c-amber"><h4>How often</h4><p class="small mb0">Five analyses a quarter, chosen at random from the assisted log, plus any the reviewers flag.</p></div>
+    <div class="card c-teal"><h4>Standard S-12</h4><p class="small mb0">Assisted drafts are verified within the unit's weekly hours: all at level 2 and above, a random sample at level 1.</p></div>
   </div>
-  <aside class="notes"><p>The sample size is a choice on the Director's behalf for the case; in a real unit it depends on volume. The point is that the audit is routine and random, not a reaction to an incident.</p></aside>
+  <aside class="notes"><p>A queue is visible and a shortcut is not. A growing queue is the evidence the head of unit takes to the director when asking for verification hours. Session 4 plans the senior reviewers' hours for whole analyses; this session plans the hours to verify drafts.</p></aside>
 </section>
 
-<section class="slide" id="audit-fairly" data-lo="LO3 LO4">
-  <div class="kicker">Tone</div>
-  <h2>An audit finds breaches of rules, not bad analysts</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>Record facts</h4><p class="small mb0">What the file shows, which rule, which action</p></div>
-    <div class="card c-cyan"><h4>Fix the process</h4><p class="small mb0">Two missing records point at the process, not two people</p></div>
-    <div class="card c-purple"><h4>Feed development</h4><p class="small mb0">A pattern for one analyst goes into feedback, the next session</p></div>
-  </div>
-  <aside class="notes"><p>If an audit feels like a hunt, analysts stop disclosing assistant use, and the audit sees nothing. Keep the table factual and the follow-up developmental.</p></aside>
-</section>
-
-<section class="slide" id="check-audit-evidence" data-lo="LO3">
+<section class="slide" id="check-capacity" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
-  <h2>"I checked the numbers"</h2>
+  <h2>Demand is over the hours</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">An analyst's assisted analysis has a disclosure line and correct figures when you recompute them, but no prompts and no verification record. He says he checked everything. What does the audit record?</p>
+    <p class="lead">The unit budgets 16 verification hours a week. Demand is now 20 hours, and one check in seven takes a fifth of the time it needs and finds nothing. What do you change first?</p>
     <div class="opts">
-      <div class="opt" data-why="Accepts a claim as evidence: the audit can only see what the files show">No breach: the figures are right</div>
-      <div class="opt" data-why="Confuses keeping records with disclosing: the disclosure line is there">A breach of the disclosure rule</div>
-      <div class="opt" data-ok>A breach of the keep rules: no prompts and no record</div>
-      <div class="opt" data-why="Escalates a missing record into a verification failure the audit did not find: the figures were right">A breach of the verify rule only</div>
+      <div class="opt" data-why="Asks for faster checks, which is how the short checks with no findings started">Ask analysts to verify faster until the backlog clears</div>
+      <div class="opt" data-ok>Sample level 1 drafts and cap model-code drafts, keeping full checks from level 2</div>
+      <div class="opt" data-why="Drops all checks at level 1, so nobody would see when its error rate rises">Stop verifying level 1 drafts, and keep the hours for the rest</div>
+      <div class="opt" data-why="Treats disclosure as a substitute for verification: the rules ask for both">Release drafts over capacity with a line saying they are unverified</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The keep rules ask for prompts and a verification record in the repository; their absence is the breach, however right the figures turn out to be.</div>
+    <div class="callout tip why"><b>Why.</b> The rule keeps every draft that reaches a decision fully checked and brings demand under the hours; the sample keeps errors at level 1 visible.</div>
   </div>
-  <aside class="notes"><p>Answer: the keep rules (A5 in the lab). Some will argue the right figures excuse it: ask how the next reviewer would know which numbers were checked.</p></aside>
+  <aside class="notes"><p>Answer: the rule. If someone argues for more hours, agree that it is the other lever: the queue is the evidence for it.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>The audit itself is AI-off; the tutor may question the audit table afterwards. Lab 2.2 uses the reference rule set, not the participant's own from Lab 1.4, so everyone audits against the same rules. Common failure: A3 recorded as V1 only; the missing record is K2 as well.</p></aside>
+  <aside class="notes"><p>The lab is AI-off: participants judge how the unit uses its assistant. Common failure: a rule that fits the hours by sampling level 2 drafts; the check of task 3 cannot catch it, so ask which drafts reach a decision. Stretch: the backlog if nothing changes.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -331,7 +359,7 @@ recorded = t1.dropna(subset=["wait_h"])
     <tr><td>2</td><td>Verify every assisted number before review</td><td>Three complete verification records</td></tr>
     <tr><td>3</td><td>State uncertainty, working unaided</td><td>An unaided analysis that passes level 2 review</td></tr>
   </table>
-  <aside class="notes"><p>Support: pair review with the second reviewer in month 1, the audit checklist in month 2, a review by senior analyst A02 in month 3. The evidence column uses the unit's own checklist items, so progress is checked with the same tool as the work.</p></aside>
+  <aside class="notes"><p>Support: pair review with the second reviewer in month 1, the unit's verification rule in month 2, a review by senior analyst A02 in month 3. The evidence column uses the unit's own checklist items, so progress is checked with the same tool as the work.</p></aside>
 </section>
 
 <section class="slide" id="unaided-in-plan" data-lo="LO4">
@@ -465,7 +493,7 @@ recorded = t1.dropna(subset=["wait_h"])
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Calibrate</h4><p class="small mb0">Review alone, compare, and turn each big gap into a sentence of the checklist.</p></div>
-    <div class="card c-coral"><h4>Audit evidence</h4><p class="small mb0">No record, no compliance; recompute the headline where the record is missing.</p></div>
+    <div class="card c-coral"><h4>Verify within capacity</h4><p class="small mb0">Plan verification hours for assisted drafts; when they run short, drafts wait and the monitor shows shrinking checks.</p></div>
     <div class="card c-purple"><h4>Develop people</h4><p class="small mb0">Three findings with their reasoning, a plan with evidence and unaided practice, and a rota that trains.</p></div>
   </div>
   <aside class="notes"><p>Ask which of today's four artefacts they would introduce first in their own unit, and what would stop them.</p></aside>
@@ -474,6 +502,6 @@ recorded = t1.dropna(subset=["wait_h"])
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Work with sponsors</h2>
-  <p class="lead">Tomorrow the sponsors arrive: a deadline that moves, an evidence threshold to agree before the analysis, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.</p>
+  <p class="lead">Tomorrow the sponsors arrive: a deadline that moves, a KPI two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.</p>
   <aside class="notes"><p>Day 3 has two role-plays. Recruit observers for Lab 3.1 now: one per three participants. Print the role cards from <code>labs/data/roles.json</code> if a trainer will not play the sponsor.</p></aside>
 </section>
