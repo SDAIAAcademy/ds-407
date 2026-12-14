@@ -49,18 +49,18 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Six requests, four levels | [`D1_1_assurance_levels.ipynb`](labs/D1_1_assurance_levels.ipynb) |
-| 1.2 | Day 1 · Session 2 | A checklist adapted from REFORMS | [`D1_2_team_checklist.ipynb`](labs/D1_2_team_checklist.ipynb) |
-| 1.3 | Day 1 · Session 3 | Re-run a senior analyst's repository | [`D1_3_rerun_repository.ipynb`](labs/D1_3_rerun_repository.ipynb) |
-| 1.4 | Day 1 · Session 4 | Rules for assisted work | [`D1_4_ai_rules.ipynb`](labs/D1_4_ai_rules.ipynb) |
-| 2.1 | Day 2 · Session 1 | Two reviewers, one analysis | [`D2_1_calibrate_reviewers.ipynb`](labs/D2_1_calibrate_reviewers.ipynb) |
-| 2.2 | Day 2 · Session 2 | Audit five assisted analyses | [`D2_2_audit_assisted.ipynb`](labs/D2_2_audit_assisted.ipynb) |
-| 2.3 | Day 2 · Session 3 | Feedback and a three-month plan | [`D2_3_feedback_plan.ipynb`](labs/D2_3_feedback_plan.ipynb) |
-| 2.4 | Day 2 · Session 4 | A quarter's review rota | [`D2_4_review_capacity.ipynb`](labs/D2_4_review_capacity.ipynb) |
-| 3.1 | Day 3 · Session 1 | A result in a week | [`D3_1_scope_deadline.ipynb`](labs/D3_1_scope_deadline.ipynb) |
-| 3.2 | Day 3 · Session 2 | An analysis agreement | [`D3_2_analysis_agreement.ipynb`](labs/D3_2_analysis_agreement.ipynb) |
-| 3.3 | Day 3 · Session 3 | Drop the feeder result? | [`D3_3_pressure_finding.ipynb`](labs/D3_3_pressure_finding.ipynb) |
-| 3.4 | Day 3 · Session 4 | A quality statement and a correction | [`D3_4_quality_correction.ipynb`](labs/D3_4_quality_correction.ipynb) |
+| 1.1 | Day 1 · Session 1 | Six requests, four levels | [`D1_1_assurance_levels.ipynb`](labs/D1_1_assurance_levels.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb) |
+| 1.2 | Day 1 · Session 2 | A checklist adapted from REFORMS | [`D1_2_team_checklist.ipynb`](labs/D1_2_team_checklist.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_team_checklist.ipynb) |
+| 1.3 | Day 1 · Session 3 | Re-run a senior analyst's repository | [`D1_3_rerun_repository.ipynb`](labs/D1_3_rerun_repository.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_rerun_repository.ipynb) |
+| 1.4 | Day 1 · Session 4 | Rules for assisted work | [`D1_4_ai_rules.ipynb`](labs/D1_4_ai_rules.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb) |
+| 2.1 | Day 2 · Session 1 | Two reviewers, one analysis | [`D2_1_calibrate_reviewers.ipynb`](labs/D2_1_calibrate_reviewers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb) |
+| 2.2 | Day 2 · Session 2 | Audit five assisted analyses | [`D2_2_audit_assisted.ipynb`](labs/D2_2_audit_assisted.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_audit_assisted.ipynb) |
+| 2.3 | Day 2 · Session 3 | Feedback and a three-month plan | [`D2_3_feedback_plan.ipynb`](labs/D2_3_feedback_plan.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_3_feedback_plan.ipynb) |
+| 2.4 | Day 2 · Session 4 | A quarter's review rota | [`D2_4_review_capacity.ipynb`](labs/D2_4_review_capacity.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_4_review_capacity.ipynb) |
+| 3.1 | Day 3 · Session 1 | A result in a week | [`D3_1_scope_deadline.ipynb`](labs/D3_1_scope_deadline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb) |
+| 3.2 | Day 3 · Session 2 | An analysis agreement | [`D3_2_analysis_agreement.ipynb`](labs/D3_2_analysis_agreement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_analysis_agreement.ipynb) |
+| 3.3 | Day 3 · Session 3 | Drop the feeder result? | [`D3_3_pressure_finding.ipynb`](labs/D3_3_pressure_finding.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb) |
+| 3.4 | Day 3 · Session 4 | A quality statement and a correction | [`D3_4_quality_correction.ipynb`](labs/D3_4_quality_correction.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
