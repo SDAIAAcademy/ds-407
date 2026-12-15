@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T09:22:37Z",
     "version": "2027.2.0",
@@ -123,7 +123,7 @@
       "n": 13,
       "session": 1,
       "title": "Six requests, four levels",
-      "text": "Lab 1.1 · 25 min Six requests, four levels Read the unit's log of 30 requests, write the assurance matrix with its escalators, grade six new requests by risk and complexity, and compare your levels with a second reviewer's. D1_1_assurance_levels.ipynb Read the log: where errors after release came from 5 min Write the matrix and its escalators 7 min Grade the six new requests 7 min Compare with the second reviewer and tighten one definition 6 min ✱ Stretch: Add the sign-off rules: who may approve at each level",
+      "text": "Lab 1.1 · 25 min Six requests, four levels Read the unit's log of 30 requests, write the assurance matrix with its escalators, grade six new requests by risk and complexity, and compare your levels with a second reviewer's. Open in Colab Read the log: where errors after release came from 5 min Write the matrix and its escalators 7 min Grade the six new requests 7 min Compare with the second reviewer and tighten one definition 6 min ✱ Stretch: Add the sign-off rules: who may approve at each level",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 2,
       "title": "Which manual step to automate first",
-      "text": "Lab 1.2 · 25 min Which manual step to automate first From last year's error log, count the errors of each manual step, rank the eight steps by payback, automate the monthly cargo-dwell filter and run it beside twelve released months, and write the decision record. D1_2_automate_manual_steps.ipynb Count the errors by step 5 min Yearly cost and payback, then rank 7 min Automate one step and run it in parallel 8 min Write the automation decision 5 min ✱ Stretch: Choose the second step, and say why not the one that takes the most time",
+      "text": "Lab 1.2 · 25 min Which manual step to automate first From last year's error log, count the errors of each manual step, rank the eight steps by payback, automate the monthly cargo-dwell filter and run it beside twelve released months, and write the decision record. Open in Colab Count the errors by step 5 min Yearly cost and payback, then rank 7 min Automate one step and run it in parallel 8 min Write the automation decision 5 min ✱ Stretch: Choose the second step, and say why not the one that takes the most time",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 3,
       "title": "Rules from a quarter of re-runs",
-      "text": "Lab 1.3 · 25 min Rules from a quarter of re-runs Turn the unit's record of 40 re-runs into a repository policy: hours lost by kind, a checkable rule for each, how each is enforced (with an automated check run on a colleague's repository), and the hours the policy saves. D1_3_repository_policy.ipynb Hours lost by kind 5 min A rule for each costly kind, with its evidence 8 min How each rule is enforced, and the automated check 7 min Hours saved, and the policy 5 min ✱ Stretch: Choose the rule to drop if the policy is too long",
+      "text": "Lab 1.3 · 25 min Rules from a quarter of re-runs Turn the unit's record of 40 re-runs into a repository policy: hours lost by kind, a checkable rule for each, how each is enforced (with an automated check run on a colleague's repository), and the hours the policy saves. Open in Colab Hours lost by kind 5 min A rule for each costly kind, with its evidence 8 min How each rule is enforced, and the automated check 7 min Hours saved, and the policy 5 min ✱ Stretch: Choose the rule to drop if the policy is too long",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -393,7 +393,7 @@
       "n": 43,
       "session": 4,
       "title": "Rules for assisted work",
-      "text": "Lab 1.4 · 25 min Rules for assisted work Write what analysts must verify, disclose and keep as evidence when an assistant drafts work, on one page, and test the rules on eight scenarios from the unit. D1_4_ai_rules.ipynb Read the guideline duties 5 min Write the verify, disclose and keep rules 9 min Decide eight scenarios with your rules 7 min Cut the rules to one page 4 min ✱ Stretch: Add the unaided-practice rule: work each analyst still does without the assistant",
+      "text": "Lab 1.4 · 25 min Rules for assisted work Write what analysts must verify, disclose and keep as evidence when an assistant drafts work, on one page, and test the rules on eight scenarios from the unit. Open in Colab Read the guideline duties 5 min Write the verify, disclose and keep rules 9 min Decide eight scenarios with your rules 7 min Cut the rules to one page 4 min ✱ Stretch: Add the unaided-practice rule: work each analyst still does without the assistant",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -537,7 +537,7 @@
       "n": 14,
       "session": 1,
       "title": "Two reviewers, one analysis",
-      "text": "Lab 2.1 · 25 min Two reviewers, one analysis Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree. D2_1_calibrate_reviewers.ipynb Re-run and review alone 9 min Rate each finding by its effect on the decision 5 min Agreement table and weighted kappa 6 min Revise the checklist where you disagreed 5 min ✱ Stretch: Measure what each flaw does to the headline by fixing it alone",
+      "text": "Lab 2.1 · 25 min Two reviewers, one analysis Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree. Open in Colab Re-run and review alone 9 min Rate each finding by its effect on the decision 5 min Agreement table and weighted kappa 6 min Revise the checklist where you disagreed 5 min ✱ Stretch: Measure what each flaw does to the headline by fixing it alone",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -636,7 +636,7 @@
       "n": 25,
       "session": 2,
       "title": "Verification hours for assisted drafts",
-      "text": "Lab 2.2 · 25 min Verification hours for assisted drafts From eight weeks of assisted drafts, compare verification demand with the 16 hours budgeted, find checks that became rubber stamps, and write a verification rule, with a cap and a monitor, whose demand fits. D2_2_verification_capacity.ipynb Demand against capacity, week by week 6 min Signs of rubber-stamping 6 min A rule whose demand fits 8 min Write the rule and its monitor 5 min ✱ Stretch: Work out the backlog if nothing changes",
+      "text": "Lab 2.2 · 25 min Verification hours for assisted drafts From eight weeks of assisted drafts, compare verification demand with the 16 hours budgeted, find checks that became rubber stamps, and write a verification rule, with a cap and a monitor, whose demand fits. Open in Colab Demand against capacity, week by week 6 min Signs of rubber-stamping 6 min A rule whose demand fits 8 min Write the rule and its monitor 5 min ✱ Stretch: Work out the backlog if nothing changes",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -717,7 +717,7 @@
       "n": 34,
       "session": 3,
       "title": "Feedback and a three-month plan",
-      "text": "Lab 2.3 · 25 min Feedback and a three-month plan Turn review findings on a new analyst's notebook into a feedback note that names the reasoning, and a three-month plan built on her skills profile. D2_3_feedback_plan.ipynb Choose three findings to raise 5 min Write each note: observation, effect, reasoning, next step 9 min A three-month plan from the skills profile 8 min Check that every line is specific 3 min ✱ Stretch: Write the two-line summary for the analyst's file",
+      "text": "Lab 2.3 · 25 min Feedback and a three-month plan Turn review findings on a new analyst's notebook into a feedback note that names the reasoning, and a three-month plan built on her skills profile. Open in Colab Choose three findings to raise 5 min Write each note: observation, effect, reasoning, next step 9 min A three-month plan from the skills profile 8 min Check that every line is specific 3 min ✱ Stretch: Write the two-line summary for the analyst's file",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -789,7 +789,7 @@
       "n": 42,
       "session": 4,
       "title": "A quarter's review rota",
-      "text": "Lab 2.4 · 25 min A quarter's review rota Plan a quarter's review load and pairings for a team of twelve: assign 40 planned analyses to reviewers under the separation and seniority rules, find the shortfall and choose how to close it. D2_4_review_capacity.ipynb Review hours by level for the quarter 5 min Assign reviewers under the rules 9 min Find the overload and the shortfall 6 min Pair the juniors with mentors 5 min ✱ Stretch: Choose which mid-level analyst trains as a level 3 reviewer, and how",
+      "text": "Lab 2.4 · 25 min A quarter's review rota Plan a quarter's review load and pairings for a team of twelve: assign 40 planned analyses to reviewers under the separation and seniority rules, find the shortfall and choose how to close it. Open in Colab Review hours by level for the quarter 5 min Assign reviewers under the rules 9 min Find the overload and the shortfall 6 min Pair the juniors with mentors 5 min ✱ Stretch: Choose which mid-level analyst trains as a level 3 reviewer, and how",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -924,7 +924,7 @@
       "n": 13,
       "session": 1,
       "title": "A result in a week",
-      "text": "Lab 3.1 · 25 min A result in a week Role-play the director of marine operations, who wants the berth-allocation result in a week: agree what can be answered by the deadline, keep the agreement when his constraints change, and record it. D3_1_scope_deadline.ipynb Size the questions against the deadline 5 min Open the meeting and ask 6 min Respond when the constraints change 6 min Record the scope agreement 5 min The observer's score 3 min ✱ Stretch: Play the sponsor for a peer, with the role card",
+      "text": "Lab 3.1 · 25 min A result in a week Role-play the director of marine operations, who wants the berth-allocation result in a week: agree what can be answered by the deadline, keep the agreement when his constraints change, and record it. Open in Colab Size the questions against the deadline 5 min Open the meeting and ask 6 min Respond when the constraints change 6 min Record the scope agreement 5 min The observer's score 3 min ✱ Stretch: Play the sponsor for a peer, with the role card",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1032,7 +1032,7 @@
       "n": 25,
       "session": 2,
       "title": "One definition, one new method",
-      "text": "Lab 3.2 · 25 min One definition, one new method Compute last year's berth waiting under the two teams' definitions, write the definition card both sign, test a queueing formula new to the unit against a simulation with a known answer, and plan the expert review that finds what the test cannot. D3_2_kpi_new_method.ipynb The KPI under the two definitions 5 min The definition card 7 min Test the new method on a known answer 8 min Plan the early expert review 5 min ✱ Stretch: Write the quality statement line that names the KPI's version",
+      "text": "Lab 3.2 · 25 min One definition, one new method Compute last year's berth waiting under the two teams' definitions, write the definition card both sign, test a queueing formula new to the unit against a simulation with a known answer, and plan the expert review that finds what the test cannot. Open in Colab The KPI under the two definitions 5 min The definition card 7 min Test the new method on a known answer 8 min Plan the early expert review 5 min ✱ Stretch: Write the quality statement line that names the KPI's version",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1113,7 +1113,7 @@
       "n": 34,
       "session": 3,
       "title": "Drop the feeder result?",
-      "text": "Lab 3.3 · 25 min Drop the feeder result? Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from the pilot evaluation: recompute it, weigh the options, decide, and record the decision citing the unit's standard and the ethics principles. D3_3_pressure_finding.ipynb Read the request and recompute the subgroup 6 min Weigh the options 5 min Decide and write the decision record 8 min Draft the reply 6 min ✱ Stretch: Write the escalation note for a repeated request",
+      "text": "Lab 3.3 · 25 min Drop the feeder result? Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from the pilot evaluation: recompute it, weigh the options, decide, and record the decision citing the unit's standard and the ethics principles. Open in Colab Read the request and recompute the subgroup 6 min Weigh the options 5 min Decide and write the decision record 8 min Draft the reply 6 min ✱ Stretch: Write the escalation note for a repeated request",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1185,7 +1185,7 @@
       "n": 42,
       "session": 4,
       "title": "A quality statement and a correction",
-      "text": "Lab 3.4 · 25 min A quality statement and a correction Draft a board-paper quality statement for the pilot evaluation (what was checked, by whom, what remains uncertain) and a correction notice for the Q2 cargo-dwell figure found wrong after release. D3_4_quality_correction.ipynb Write the quality statement 8 min Find and size the Q2 error 7 min Write the correction notice 7 min Check both against the standard 3 min ✱ Stretch: Decide who is told of the correction, and in which order",
+      "text": "Lab 3.4 · 25 min A quality statement and a correction Draft a board-paper quality statement for the pilot evaluation (what was checked, by whom, what remains uncertain) and a correction notice for the Q2 cargo-dwell figure found wrong after release. Open in Colab Write the quality statement 8 min Find and size the Q2 error 7 min Write the correction notice 7 min Check both against the standard 3 min ✱ Stretch: Decide who is told of the correction, and in which order",
       "href": "../slides/day3.html#lab-3-4"
     },
     {

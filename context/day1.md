@@ -149,7 +149,7 @@ Lab 1.1 · 25 min
 
 Read the unit's log of 30 requests, write the assurance matrix with its escalators, grade six new requests by risk and complexity, and compare your levels with a second reviewer's.
 
-[D1_1_assurance_levels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb)
 
 - [ ] Read the log: where errors after release came from (5 min)
 - [ ] Write the matrix and its escalators (7 min)
@@ -281,7 +281,7 @@ Lab 1.2 · 25 min
 
 From last year's error log, count the errors of each manual step, rank the eight steps by payback, automate the monthly cargo-dwell filter and run it beside twelve released months, and write the decision record.
 
-[D1_2_automate_manual_steps.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_automate_manual_steps.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_automate_manual_steps.ipynb)
 
 - [ ] Count the errors by step (5 min)
 - [ ] Yearly cost and payback, then rank (7 min)
@@ -393,7 +393,7 @@ Lab 1.3 · 25 min
 
 Turn the unit's record of 40 re-runs into a repository policy: hours lost by kind, a checkable rule for each, how each is enforced (with an automated check run on a colleague's repository), and the hours the policy saves.
 
-[D1_3_repository_policy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_repository_policy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_repository_policy.ipynb)
 
 - [ ] Hours lost by kind (5 min)
 - [ ] A rule for each costly kind, with its evidence (8 min)
@@ -487,7 +487,7 @@ Lab 1.4 · 25 min
 
 Write what analysts must verify, disclose and keep as evidence when an assistant drafts work, on one page, and test the rules on eight scenarios from the unit.
 
-[D1_4_ai_rules.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb)
 
 - [ ] Read the guideline duties (5 min)
 - [ ] Write the verify, disclose and keep rules (9 min)

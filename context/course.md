@@ -165,7 +165,7 @@ Lab 1.1 · 25 min
 
 Read the unit's log of 30 requests, write the assurance matrix with its escalators, grade six new requests by risk and complexity, and compare your levels with a second reviewer's.
 
-[D1_1_assurance_levels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb)
 
 - [ ] Read the log: where errors after release came from (5 min)
 - [ ] Write the matrix and its escalators (7 min)
@@ -297,7 +297,7 @@ Lab 1.2 · 25 min
 
 From last year's error log, count the errors of each manual step, rank the eight steps by payback, automate the monthly cargo-dwell filter and run it beside twelve released months, and write the decision record.
 
-[D1_2_automate_manual_steps.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_automate_manual_steps.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_automate_manual_steps.ipynb)
 
 - [ ] Count the errors by step (5 min)
 - [ ] Yearly cost and payback, then rank (7 min)
@@ -409,7 +409,7 @@ Lab 1.3 · 25 min
 
 Turn the unit's record of 40 re-runs into a repository policy: hours lost by kind, a checkable rule for each, how each is enforced (with an automated check run on a colleague's repository), and the hours the policy saves.
 
-[D1_3_repository_policy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_repository_policy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_repository_policy.ipynb)
 
 - [ ] Hours lost by kind (5 min)
 - [ ] A rule for each costly kind, with its evidence (8 min)
@@ -503,7 +503,7 @@ Lab 1.4 · 25 min
 
 Write what analysts must verify, disclose and keep as evidence when an assistant drafts work, on one page, and test the rules on eight scenarios from the unit.
 
-[D1_4_ai_rules.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb)
 
 - [ ] Read the guideline duties (5 min)
 - [ ] Write the verify, disclose and keep rules (9 min)
@@ -676,7 +676,7 @@ Lab 2.1 · 25 min
 
 Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree.
 
-[D2_1_calibrate_reviewers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
 
 - [ ] Re-run and review alone (9 min)
 - [ ] Rate each finding by its effect on the decision (5 min)
@@ -801,7 +801,7 @@ Lab 2.2 · 25 min
 
 From eight weeks of assisted drafts, compare verification demand with the 16 hours budgeted, find checks that became rubber stamps, and write a verification rule, with a cap and a monitor, whose demand fits.
 
-[D2_2_verification_capacity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_verification_capacity.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_verification_capacity.ipynb)
 
 - [ ] Demand against capacity, week by week (6 min)
 - [ ] Signs of rubber-stamping (6 min)
@@ -905,7 +905,7 @@ Lab 2.3 · 25 min
 
 Turn review findings on a new analyst's notebook into a feedback note that names the reasoning, and a three-month plan built on her skills profile.
 
-[D2_3_feedback_plan.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_3_feedback_plan.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_3_feedback_plan.ipynb)
 
 - [ ] Choose three findings to raise (5 min)
 - [ ] Write each note: observation, effect, reasoning, next step (9 min)
@@ -995,7 +995,7 @@ Lab 2.4 · 25 min
 
 Plan a quarter's review load and pairings for a team of twelve: assign 40 planned analyses to reviewers under the separation and seniority rules, find the shortfall and choose how to close it.
 
-[D2_4_review_capacity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_4_review_capacity.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_4_review_capacity.ipynb)
 
 - [ ] Review hours by level for the quarter (5 min)
 - [ ] Assign reviewers under the rules (9 min)
@@ -1145,7 +1145,7 @@ Lab 3.1 · 25 min
 
 Role-play the director of marine operations, who wants the berth-allocation result in a week: agree what can be answered by the deadline, keep the agreement when his constraints change, and record it.
 
-[D3_1_scope_deadline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb)
 
 - [ ] Size the questions against the deadline (5 min)
 - [ ] Open the meeting and ask (6 min)
@@ -1279,7 +1279,7 @@ Lab 3.2 · 25 min
 
 Compute last year's berth waiting under the two teams' definitions, write the definition card both sign, test a queueing formula new to the unit against a simulation with a known answer, and plan the expert review that finds what the test cannot.
 
-[D3_2_kpi_new_method.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_kpi_new_method.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_kpi_new_method.ipynb)
 
 - [ ] The KPI under the two definitions (5 min)
 - [ ] The definition card (7 min)
@@ -1376,7 +1376,7 @@ Lab 3.3 · 25 min
 
 Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from the pilot evaluation: recompute it, weigh the options, decide, and record the decision citing the unit's standard and the ethics principles.
 
-[D3_3_pressure_finding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb)
 
 - [ ] Read the request and recompute the subgroup (6 min)
 - [ ] Weigh the options (5 min)
@@ -1461,7 +1461,7 @@ Lab 3.4 · 25 min
 
 Draft a board-paper quality statement for the pilot evaluation (what was checked, by whom, what remains uncertain) and a correction notice for the Q2 cargo-dwell figure found wrong after release.
 
-[D3_4_quality_correction.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb)
 
 - [ ] Write the quality statement (8 min)
 - [ ] Find and size the Q2 error (7 min)

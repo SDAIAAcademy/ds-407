@@ -139,7 +139,7 @@ Lab 3.1 · 25 min
 
 Role-play the director of marine operations, who wants the berth-allocation result in a week: agree what can be answered by the deadline, keep the agreement when his constraints change, and record it.
 
-[D3_1_scope_deadline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb)
 
 - [ ] Size the questions against the deadline (5 min)
 - [ ] Open the meeting and ask (6 min)
@@ -273,7 +273,7 @@ Lab 3.2 · 25 min
 
 Compute last year's berth waiting under the two teams' definitions, write the definition card both sign, test a queueing formula new to the unit against a simulation with a known answer, and plan the expert review that finds what the test cannot.
 
-[D3_2_kpi_new_method.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_kpi_new_method.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_kpi_new_method.ipynb)
 
 - [ ] The KPI under the two definitions (5 min)
 - [ ] The definition card (7 min)
@@ -370,7 +370,7 @@ Lab 3.3 · 25 min
 
 Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from the pilot evaluation: recompute it, weigh the options, decide, and record the decision citing the unit's standard and the ethics principles.
 
-[D3_3_pressure_finding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb)
 
 - [ ] Read the request and recompute the subgroup (6 min)
 - [ ] Weigh the options (5 min)
@@ -455,7 +455,7 @@ Lab 3.4 · 25 min
 
 Draft a board-paper quality statement for the pilot evaluation (what was checked, by whom, what remains uncertain) and a correction notice for the Q2 cargo-dwell figure found wrong after release.
 
-[D3_4_quality_correction.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb)
 
 - [ ] Write the quality statement (8 min)
 - [ ] Find and size the Q2 error (7 min)
