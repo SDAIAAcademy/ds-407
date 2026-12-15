@@ -21,3 +21,5 @@ Source: the alignment review of the 2027 Data Science path, which gives each top
 - Review fixes: the case organisation is no longer placed on a real coast. `automation-bias` names DS-206's
   planned checking time. Three Day 2 table slides gain a one-line reading. `q-rerun-02` states that both runs
   were on one laptop. The README's outcome table, case study, capstone text and prerequisites follow `course.json`.
+  Day 3 session 2 recalls owners, versions and agreeing a KPI from DS-307 (`definition-recall`, `owner-not-unit`,
+  Lab 3.2) instead of teaching them again.

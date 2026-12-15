@@ -90,8 +90,8 @@ U.check(worst == ref["largest_gap"]["month"], "the month where the definitions p
 # %% [markdown]
 # ## 2 · The definition card (7')
 #
-# A definition card is what both teams sign. Its owner is the domain team that runs the process, not the analytics
-# unit.
+# A definition card is what both teams sign. Its fields are those of a metric definition in DS-307; its owner is the
+# domain team that runs the process, not the analytics unit.
 #
 # ✏️ **Exercise** · Fill every field of the card in `kd["card_fields"]`. Choose what happens to weather closures and
 # diverted calls, and say why in the purpose. Then fix whatever `U.card_problems` returns.
