@@ -4,7 +4,7 @@
 
 Source: the alignment review of the 2027 Data Science path, which gives each topic one owning course. The individual review checklist is taught in DS-310, verification of assisted work in DS-206, metric definitions in DS-307 and pre-committed analysis plans in DS-205 and DS-310; this course now teaches the head of unit's side of each.
 
-- Prerequisites: DS-206 added beside DS-310; Day 1 recalls its repository and verification practice.
+- Prerequisites: DS-206 added beside DS-310; Day 1 recalls its repository and verification practice. DS-307 added, whose KPI definitions Day 3 session 2 recalls.
 - Outcomes: LO1 adds repository rules and a payback rule for automating manual steps; LO3 plans the verification capacity the rules need, in place of auditing against them; LO5 agrees a KPI definition with the domain teams in place of an evidence threshold.
 - Removed: Day 1 session 2, "A team review checklist" (`personal-to-team` to `check-every-level`), with Lab 1.2 and its data.
 - Added: Day 1 session 2, "Automating error-prone manual steps" (`manual-step-errors` to `check-automate-first`), with a new Lab 1.2 and its data (an error log, eight manual steps, released and monthly cargo-dwell figures).

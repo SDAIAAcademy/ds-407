@@ -84,6 +84,7 @@ Three teaching days of four 50-minute sessions: about 20 minutes of concepts, a 
 
 - DS-310 Problem Framing and Analytical Review
 - DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce
+- DS-307 Metrics, Semantic Models and Dashboards
 - Has reviewed an analysis written by someone else and written comments the author acted on
 - Uses version control for analysis code
 
