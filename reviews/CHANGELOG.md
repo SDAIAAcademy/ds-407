@@ -17,4 +17,7 @@ Source: the alignment review of the 2027 Data Science path, which gives each top
 - Changed: the capstone's analysis agreement is now the scope and definition agreement (`hand-in`, `rubric` and the capstone README).
 - Changed: the unit's reference standard adds clauses S-11 to S-14 (automation, verification capacity, KPI definitions, new methods).
 - Questions: nine removed with their sessions; two re-pointed to the new slides of Day 1 session 3; sixteen practice questions added, one or two per session, with worked arithmetic in their explanations.
-- Changed: the case organisation is described, not named: a fictional port authority on the Gulf coast ("the port authority"), and its drafting assistant has no name. The labs' helper module is now `ports.py`, and quick mode is `PORTS_QUICK`.
+- Changed: the case organisation is described, not named: a fictional port authority with four terminals ("the port authority"), and its drafting assistant has no name. The labs' helper module is now `ports.py`, and quick mode is `PORTS_QUICK`.
+- Review fixes: the case organisation is no longer placed on a real coast. `automation-bias` names DS-206's
+  planned checking time. Three Day 2 table slides gain a one-line reading. `q-rerun-02` states that both runs
+  were on one laptop. The README's outcome table, case study, capstone text and prerequisites follow `course.json`.

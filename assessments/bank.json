@@ -216,7 +216,7 @@
     {
       "id": "q-rerun-02",
       "type": "single",
-      "prompt": "Two runs of the same script give 5.08 and 5.17. Which repository rule prevents this?",
+      "prompt": "Two runs of the same script on the same laptop, one after the other, give 5.08 and 5.17. Which repository rule prevents this?",
       "options": [
         "Pin every package version in a lock file",
         "Use only relative paths",
