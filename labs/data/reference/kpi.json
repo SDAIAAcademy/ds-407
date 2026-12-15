@@ -1,0 +1,80 @@
+{
+  "values": {
+    "marine operations": 14.09,
+    "commercial affairs": 13.26
+  },
+  "weather_only": 13.54,
+  "by_month": {
+    "1": {
+      "marine operations": 13.53,
+      "commercial affairs": 13.43
+    },
+    "2": {
+      "marine operations": 13.26,
+      "commercial affairs": 12.99
+    },
+    "3": {
+      "marine operations": 16.82,
+      "commercial affairs": 13.56
+    },
+    "4": {
+      "marine operations": 17.37,
+      "commercial affairs": 13.55
+    },
+    "5": {
+      "marine operations": 13.57,
+      "commercial affairs": 13.42
+    },
+    "6": {
+      "marine operations": 13.8,
+      "commercial affairs": 13.45
+    },
+    "7": {
+      "marine operations": 13.22,
+      "commercial affairs": 12.92
+    },
+    "8": {
+      "marine operations": 13.85,
+      "commercial affairs": 13.48
+    },
+    "9": {
+      "marine operations": 13.41,
+      "commercial affairs": 13.22
+    },
+    "10": {
+      "marine operations": 13.62,
+      "commercial affairs": 13.21
+    },
+    "11": {
+      "marine operations": 13.3,
+      "commercial affairs": 13.03
+    },
+    "12": {
+      "marine operations": 13.31,
+      "commercial affairs": 13.07
+    }
+  },
+  "largest_gap": {
+    "month": 4,
+    "hours": 3.82
+  },
+  "gap_other_months_max": 0.4,
+  "card": {
+    "name": "Berth waiting per call",
+    "purpose": "How long vessels wait for a berth, for the board's berth and tariff decisions",
+    "population": "Every call at the four terminals in the period, including weather closures",
+    "start_event": "Arrival at the anchorage",
+    "end_event": "First line ashore at the berth",
+    "exclusions": "None; weather closures are reported as well in a second line",
+    "diverted_calls": "Counted at 24 hours, the shortest wait that makes a vessel divert, and counted separately",
+    "unit_and_aggregation": "Hours, mean per call, by month and terminal",
+    "owner": "Director of marine operations",
+    "signed_by": [
+      "Director of marine operations",
+      "Deputy chief executive for commercial affairs",
+      "Head of the analytics unit"
+    ],
+    "version": "1.0",
+    "change_control": "A change gets a new version, signed by the owner; figures under an older version keep its label"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "hour_sar": 300,
+  "steps": [
+    {
+      "id": "M1",
+      "output": "Monthly cargo-dwell note",
+      "step": "Remove transshipment boxes by hand in a spreadsheet",
+      "runs_per_year": 12,
+      "minutes_per_run": 20,
+      "cost_per_error_sar": 6000,
+      "automate_hours": 6
+    },
+    {
+      "id": "M2",
+      "output": "Weekly berth occupancy",
+      "step": "Copy the four terminal sheets into one workbook",
+      "runs_per_year": 52,
+      "minutes_per_run": 25,
+      "cost_per_error_sar": 900,
+      "automate_hours": 10
+    },
+    {
+      "id": "M3",
+      "output": "Quarterly tariff revenue",
+      "step": "Retype the totals into the board paper's table",
+      "runs_per_year": 4,
+      "minutes_per_run": 30,
+      "cost_per_error_sar": 12000,
+      "automate_hours": 5
+    },
+    {
+      "id": "M4",
+      "output": "Monthly pilot hours",
+      "step": "Convert roster times to local time by hand",
+      "runs_per_year": 12,
+      "minutes_per_run": 15,
+      "cost_per_error_sar": 2400,
+      "automate_hours": 3
+    },
+    {
+      "id": "M5",
+      "output": "Weekly berth occupancy",
+      "step": "Rename the columns after each export",
+      "runs_per_year": 52,
+      "minutes_per_run": 5,
+      "cost_per_error_sar": 300,
+      "automate_hours": 2
+    },
+    {
+      "id": "M6",
+      "output": "Annual statistics",
+      "step": "Update chart labels and footnotes by hand",
+      "runs_per_year": 1,
+      "minutes_per_run": 120,
+      "cost_per_error_sar": 3000,
+      "automate_hours": 16
+    },
+    {
+      "id": "M7",
+      "output": "Monthly crane downtime",
+      "step": "Filter the month's dates by hand",
+      "runs_per_year": 12,
+      "minutes_per_run": 10,
+      "cost_per_error_sar": 1500,
+      "automate_hours": 3
+    },
+    {
+      "id": "M8",
+      "output": "Quarterly tug usage",
+      "step": "Match two files by vessel name, by eye",
+      "runs_per_year": 4,
+      "minutes_per_run": 90,
+      "cost_per_error_sar": 4000,
+      "automate_hours": 40
+    }
+  ]
+}

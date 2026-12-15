@@ -6,7 +6,7 @@
     "code": "DS-407",
     "title": "Leading Analytical Work: Review, Standards and Stakeholders",
     "lang": "en",
-    "version": "2027.1.0"
+    "version": "2027.2.0"
   },
   "questions": [
     {
@@ -40,61 +40,61 @@
       "timer": 30
     },
     {
-      "id": "check-every-level-q1",
+      "id": "check-automate-first-q1",
       "type": "single",
-      "prompt": "Your checklist must stay short at level 1, the self-check that most dashboard requests get. Which of these items is required from level 1?",
+      "prompt": "A weekly copy step takes 22 hours a year and caused five cheap errors. A monthly filter takes four hours a year, but its three errors cost 18,000 SAR. Automating the filter costs 1,800 SAR. Which do you automate first?",
       "options": [
-        "The output is free of personal data and its classification is marked",
-        "The model is tested on data it never saw",
-        "A reviewer re-runs it from the repository",
-        "Every number has an interval"
+        "The weekly copy step, because it takes the most time",
+        "The monthly filter, because it pays back in about one month",
+        "The weekly copy step, because it caused the most errors",
+        "Neither, until every step can be automated together"
       ],
       "correct": [
-        0
+        1
       ],
-      "explanation": "The harm of personal data leaving the unit does not depend on how important the analysis is, so the check cannot wait for a higher level.",
+      "explanation": "The filter costs 19,200 SAR a year; 1,800 ÷ 19,200 × 12 is about 1.1 months, against 3.3 for the copy step.",
       "misconceptions": [
+        "Ranks by time alone: the copy step's errors are cheap, so it pays back more slowly",
         "",
-        "Assumes every analysis is a model: the model item matters only where there is a model, at level 3",
-        "Confuses importance with risk of leakage: an independent re-run is the cost that level 2 and above pay",
-        "Treats every count as an estimate: an interval matters where the decision depends on a number, from level 2"
+        "Counts errors without their cost: five cheap errors cost less than three that reached released figures",
+        "Avoids the decision: a step that pays back in a month is worth automating now"
       ],
       "lo": [
         "LO1"
       ],
       "day": 1,
       "session": 2,
-      "slide": "check-every-level",
+      "slide": "check-automate-first",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "check-dangerous-failure-q1",
+      "id": "check-enforce-manual-q1",
       "type": "single",
-      "prompt": "A re-run of a colleague's repository meets four problems. Which one most threatens the quality of what the unit releases?",
+      "prompt": "The policy says every step from source to figure is in the code. Manual steps cost 9.8 hours last quarter. How should the unit enforce this rule?",
       "options": [
-        "The script crashes on a missing file",
-        "An old library call fails with an error",
-        "The README names the wrong file",
-        "A step done by hand that no file records"
+        "An automated check that runs on every commit",
+        "A template repository for new analyses",
+        "A reviewer item: trace each reported figure to the line of code that makes it",
+        "A sentence in every README reminding analysts of the rule"
       ],
       "correct": [
-        3
+        2
       ],
-      "explanation": "Every other failure stops the script and shows itself. A manual step lets the code run to a plausible number that nobody can reproduce or check.",
+      "explanation": "Only a person who traces each figure finds a step outside the code. At five minutes a re-run, 40 re-runs cost 3.3 hours against the 9.8 lost.",
       "misconceptions": [
-        "Ranks by how alarming the error looks: a crash stops the reviewer and announces itself",
-        "An old library call fails loudly too; pinning versions is a cheap fix, not a hidden risk",
-        "Slows the reviewer but changes no figure: a README that names the wrong file is fixed in a minute",
-        ""
+        "Overrates the script: it reads only the files, and a hand edit leaves no trace in them",
+        "A template sets up folders and files; it cannot stop a later edit in a spreadsheet",
+        "",
+        "A reminder gives no evidence, so no reviewer can tell whether the rule was followed"
       ],
       "lo": [
-        "LO2"
+        "LO1"
       ],
       "day": 1,
       "session": 3,
-      "slide": "check-dangerous-failure",
+      "slide": "check-enforce-manual",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -189,31 +189,31 @@
       "timer": 30
     },
     {
-      "id": "check-audit-evidence-q1",
+      "id": "check-capacity-q1",
       "type": "single",
-      "prompt": "An analyst's assisted analysis has a disclosure line and correct figures when you recompute them, but no prompts and no verification record. He says he checked everything. What does the audit record?",
+      "prompt": "The unit budgets 16 verification hours a week. Demand is now 20 hours, and one check in seven takes a fifth of the time it needs and finds nothing. What do you change first?",
       "options": [
-        "No breach: the figures are right",
-        "A breach of the disclosure rule",
-        "A breach of the keep rules: no prompts and no record",
-        "A breach of the verify rule only"
+        "Ask analysts to verify faster until the backlog clears",
+        "Sample level 1 drafts and cap model-code drafts, keeping full checks from level 2",
+        "Stop verifying level 1 drafts, and keep the hours for the rest",
+        "Release drafts over capacity with a line saying they are unverified"
       ],
       "correct": [
-        2
+        1
       ],
-      "explanation": "The keep rules ask for prompts and a verification record in the repository; their absence is the breach, however right the figures turn out to be.",
+      "explanation": "The rule keeps every draft that reaches a decision fully checked and brings demand under the hours; the sample keeps errors at level 1 visible.",
       "misconceptions": [
-        "Accepts a claim as evidence: the audit can only see what the files show",
-        "Confuses keeping records with disclosing: the disclosure line is there",
+        "Asks for faster checks, which is how the short checks with no findings started",
         "",
-        "Escalates a missing record into a verification failure the audit did not find: the figures were right"
+        "Drops all checks at level 1, so nobody would see when its error rate rises",
+        "Treats disclosure as a substitute for verification: the rules ask for both"
       ],
       "lo": [
         "LO3"
       ],
       "day": 2,
       "session": 2,
-      "slide": "check-audit-evidence",
+      "slide": "check-capacity",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -338,23 +338,23 @@
       "timer": 30
     },
     {
-      "id": "check-threshold-q1",
+      "id": "check-new-method-q1",
       "type": "single",
-      "prompt": "With three months of data after the change, the minimum detectable change is 1.13 hours. The sponsor wants to extend \"if waiting falls by half an hour\". What do you do?",
+      "prompt": "A queueing formula new to the unit matches a simulation of its own assumptions to within 1%. The capital plan closes in three weeks. What should happen before its result is used?",
       "options": [
-        "Sign it: the sponsor sets the threshold",
-        "Use a looser test so half an hour can show",
-        "Run the analysis first, then agree the threshold",
-        "Show him the detectable change and agree a longer window or a threshold the data can test"
+        "Nothing more: the test showed the method is right",
+        "A second analyst in the unit repeats the test",
+        "An expert reviews it once the capital plan is published",
+        "An expert who runs the berths reviews its assumptions, before the plan"
       ],
       "correct": [
         3
       ],
-      "explanation": "A rule is only useful if the data could meet it; more months after the change lower the detectable change.",
+      "explanation": "The known answer tests the computation; only someone who knows the process can say whether its assumptions hold, and early enough to change the figure.",
       "misconceptions": [
-        "Signs a rule the data cannot test: any result will read as 'no detectable effect'",
-        "Lowers the bar for evidence to fit the wish, which is how false positives reach a board",
-        "Agrees the rule after the result, the thing the agreement exists to prevent",
+        "Treats the known-answer test as validation: it checks the arithmetic, not the assumptions",
+        "A second analyst from the unit shares the unit's blind spot about how the berths run",
+        "An expert review after the plan is published can only start a correction",
         ""
       ],
       "lo": [
@@ -362,7 +362,7 @@
       ],
       "day": 3,
       "session": 2,
-      "slide": "check-threshold",
+      "slide": "check-new-method",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -370,7 +370,7 @@
     {
       "id": "check-pressure-q1",
       "type": "single",
-      "prompt": "You checked the subgroup: hundreds of cases, a large effect, and its condition is in the signed decision rule. The deputy chief executive asks again to remove it. What do you do?",
+      "prompt": "You checked the subgroup: hundreds of cases, a large effect, and its condition is in the decision rule of the analysis plan signed before the analysis. The deputy chief executive asks again to remove it. What do you do?",
       "options": [
         "Remove it and mention it in a footnote",
         "Remove it, since he outranks you",
@@ -382,7 +382,7 @@
       ],
       "explanation": "The standard keeps findings after review and says a repeated request is escalated with the decision record, so the decision rests on process, not on rank.",
       "misconceptions": [
-        "Changes the rule after the result was seen, the thing the agreement was signed to prevent",
+        "Changes the rule after the result was seen, the thing a plan signed in advance is there to prevent",
         "Lets seniority decide a question of evidence; the board is left without the condition it agreed",
         "",
         "Hides the disagreement from the board instead of recording it beside the finding"
@@ -521,23 +521,86 @@
       "timer": 30
     },
     {
-      "id": "q-check-01",
+      "id": "q-assure-04",
       "type": "single",
-      "prompt": "You adapt a published 32-item checklist written for machine-learning studies. Most of the unit's work is counts and comparisons for directors. What is the best first step?",
+      "prompt": "The unit's grading rules and four new requests.\nMatrix: high effect gives level 3, medium effect level 2, low effect level 1; high complexity adds one level;\nEscalators: public release or safety use adds one level, up to level 4;\nPersonal data: adds a check by the data protection officer, not a level;\nRequest A: medium effect, high complexity, an internal planning note;\nRequest B: high effect, medium complexity, a board paper using staff records;\nRequest C: medium effect, medium complexity, sets safety staffing on the night pilot roster;\nRequest D: low effect, high complexity, goes into the public statistics book.\nWhich request is graded correctly?",
       "options": [
-        "Adopt all 32 items as they stand, so that nothing the authors found is missed",
-        "Use it only for level 4 analyses",
-        "Replace it with one question: is the work reproducible?",
-        "Map the items to the review areas and keep those the unit's work needs"
+        "Request A at level 2, because an internal planning note never needs more than that",
+        "Request B at level 4, because the staff records add one level to a high-effect paper",
+        "Request C at level 3, because medium effect gives level 2 and safety use adds one",
+        "Request D at level 1, because low effect keeps a request low whatever its release"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "C: medium effect and medium complexity give level 2, and the pilot roster is a safety use, so level 3. A is level 3 for its high complexity. B stays at level 3, with the data protection officer's check. D is level 2 for its complexity, plus one for public release: level 3.",
+      "misconceptions": [
+        "Grades by the kind of output; high complexity raises a medium-effect request to level 3",
+        "Treats personal data as an escalator; it adds the data protection officer's check, not a level",
+        "",
+        "Ignores both the complexity and the public release, which together give level 3"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "escalators",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-auto-01",
+      "type": "multi",
+      "prompt": "Four manual steps in the unit's recurring work, with last year's errors.\nRate: one hour of analyst time costs 300 Saudi riyals (SAR);\nStep P: weekly, 30 minutes a run; 2 errors at 1,500 SAR each; 2,400 SAR to automate;\nStep Q: monthly, 45 minutes a run; 3 errors at 5,000 SAR each; 6,000 SAR to automate;\nStep R: quarterly, 4 hours a run; no errors; 3,000 SAR to automate;\nStep S: weekly, 10 minutes a run; 1 error at 800 SAR; 4,800 SAR to automate;\nRule: automate when payback is within 12 months, shortest first; a step kept manual gets a written check.\nWhich TWO decisions follow the rule? (Choose TWO.)",
+      "options": [
+        "Automate step P first, because it pays back in under three months",
+        "Automate step Q first, because its yearly cost of time and errors is the largest",
+        "Keep step S manual with a written check, because it pays back in about 17 months",
+        "Keep step R manual, because a step with no errors last year saves nothing"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Yearly cost is time plus errors. P: 52 × 0.5 hours × 300 = 7,800 plus 3,000 = 10,800 SAR, so payback is 2,400 ÷ 10,800 × 12 = 2.7 months. Q: 2,700 + 15,000 = 17,700, payback 4.1 months. R: 4,800, payback 7.5 months, so it is automated third. S: 2,600 + 800 = 3,400, payback 16.9 months, so it stays manual with a check.",
+      "misconceptions": [
+        "",
+        "Ranks by yearly cost; payback divides the cost to automate by it, and P pays back sooner",
+        "",
+        "Counts only errors; R's 16 hours a year of analyst time pay back its automation in 7.5 months"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "rank-by-payback",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-auto-02",
+      "type": "single",
+      "prompt": "An analyst has automated the monthly step that removes cancelled calls from the berth-use figure. The parallel run compares the automated figure with the twelve released months. Eleven months agree to the second decimal. In month 9 the released figure is 71.4% and the automated one is 68.9%. The error log has no entry for month 9. The analyst proposes to stop the manual step next month. What should the head of unit decide?",
+      "options": [
+        "Switch next month, since eleven of twelve months agreeing is over 90% agreement",
+        "Switch, and correct the released month 9 figure to the automated value of 68.9%",
+        "Drop the automation, since a manual step that agreed in eleven of twelve months is safer",
+        "Wait to switch until the month 9 difference is explained and the wrong side found"
       ],
       "correct": [
         3
       ],
-      "explanation": "Mapping shows which items serve the unit's areas and where nothing does (communication), so the checklist fits the work and gets used.",
+      "explanation": "A parallel run passes only when every difference is explained. Month 9 has no logged error, so either the released figure or the new code is wrong. Until it is known which, neither stopping the manual step nor correcting the release is justified.",
       "misconceptions": [
-        "Assumes a longer checklist is safer, when reviewers skip what does not fit",
-        "Keeps the checks from the work that needs them most often",
-        "Collapses many checks into one that two reviewers would answer differently",
+        "Treats the share of agreeing months as a pass mark; one unexplained difference can be a fault in the code",
+        "Assumes the code is right before the difference is explained; the fault may be in the code",
+        "Gives up the automation over a difference that a short investigation can explain",
         ""
       ],
       "lo": [
@@ -545,71 +608,8 @@
       ],
       "day": 1,
       "session": 2,
-      "slide": "adapt-not-adopt",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-check-02",
-      "type": "single",
-      "prompt": "Which checklist item can two reviewers answer the same way?",
-      "options": [
-        "Are excluded records counted, with a reason for each exclusion?",
-        "Is the analysis rigorous?",
-        "Is the data quality good enough?",
-        "Would an experienced expert in the field approve of the method used?"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "It is a yes-or-no question that names its evidence (a count per exclusion step), so both reviewers look at the same thing.",
-      "misconceptions": [
-        "",
-        "Uses an adjective that each reviewer reads differently",
-        "Asks for a judgement with no named evidence, so each reviewer uses their own bar",
-        "Imports a hypothetical judge instead of something in the files"
-      ],
-      "lo": [
-        "LO1",
-        "LO2"
-      ],
-      "day": 1,
-      "session": 2,
-      "slide": "item-shape",
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-check-03",
-      "type": "single",
-      "prompt": "A level 1 dashboard request is checked by its analyst. Which item must the self-check still include?",
-      "options": [
-        "An independent re-run of the analysis from its repository",
-        "No personal data and the classification marked",
-        "An interval on every number",
-        "A second reviewer's severity ratings"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Leakage harms people whatever the level of the analysis, so the privacy and classification item applies from level 1.",
-      "misconceptions": [
-        "An independent re-run is the cost that level 2 and above pay",
-        "",
-        "Intervals matter where a decision depends on a number, from level 2",
-        "Second reviews belong to calibration and level 4, not a self-check"
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": 1,
-      "session": 2,
-      "slide": "privacy-item",
-      "level": "apply",
+      "slide": "parallel-run",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -639,7 +639,7 @@
       ],
       "day": 1,
       "session": 3,
-      "slide": "the-silent-gap",
+      "slide": "hours-not-counts",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
@@ -648,7 +648,7 @@
     {
       "id": "q-rerun-02",
       "type": "single",
-      "prompt": "Two runs of the same script give 5.08 and 5.17. Which repository rule prevents this?",
+      "prompt": "Two runs of the same script on the same laptop, one after the other, give 5.08 and 5.17. Which repository rule prevents this?",
       "options": [
         "Pin every package version in a lock file",
         "Use only relative paths",
@@ -670,7 +670,7 @@
       ],
       "day": 1,
       "session": 3,
-      "slide": "failure-kinds",
+      "slide": "what-a-script-sees",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -698,6 +698,68 @@
       "day": 1,
       "session": 3,
       "slide": "rerun-rule",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-rerun-04",
+      "type": "single",
+      "prompt": "Last quarter's re-runs, and two ways to enforce a rule.\nMissing input file: 6 failures, 4.5 hours lost;\nUndefined column: 5 failures, 1.0 hour lost;\nReviewer item: no setup; 5 minutes on each of about 40 re-runs a quarter; prevents 70%;\nAutomated check: 3 hours to set up; prevents 95% of what a script can see;\nScript: sees a missing file, not what a column means.\nCounting setup and reviewing time against the hours lost, which plan saves the most time next quarter?",
+      "options": [
+        "A reviewer item for each kind, since a person can judge both a missing file and an undefined column",
+        "An automated check for missing inputs, and no new rule for undefined columns this quarter",
+        "An automated check for both kinds, since a check costs nothing on each re-run once it is set up",
+        "A reviewer item for missing inputs and an automated check for undefined columns"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An automated check on missing inputs saves 0.95 × 4.5 = 4.3 hours for 3 hours of setup: a gain of 1.3 hours in the first quarter and 4.3 after. A reviewer item costs 40 × 5 minutes = 3.3 hours a quarter. On missing inputs it saves 3.2 hours, a loss of 0.2; on columns it saves 0.7, a loss of 2.6. A script cannot see what a column means, so columns wait for a cheaper mechanism, such as a template.",
+      "misconceptions": [
+        "Chooses a reviewer for everything; at 3.3 hours a quarter each, the two items cost more than the 3.9 hours they save",
+        "",
+        "Assumes a script can check meaning; it sees a missing file, not what a column means",
+        "Swaps the mechanisms: the cheap check suits missing files, and no script sees a column's meaning"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "three-mechanisms",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-rerun-05",
+      "type": "single",
+      "prompt": "Last quarter, absolute paths failed 11 times at about 4 minutes each. Hand edits outside the code failed 3 times at about 150 minutes each. Which rule should the repository policy put first?",
+      "options": [
+        "Every step from source to figure in the code, because those failures cost about 7.5 hours",
+        "Relative paths only, because that failure happened most often in last quarter's re-runs",
+        "Relative paths, because an automated check can enforce that rule on every commit at no cost",
+        "Neither yet, because fourteen failures in one quarter are too few to set a policy"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rules follow the hours lost. Paths: 11 × 4 = 44 minutes. Hand edits: 3 × 150 = 450 minutes, about 7.5 hours. The policy starts with the costliest kind.",
+      "misconceptions": [
+        "",
+        "Ranks by count; the frequent failure cost under an hour in the quarter",
+        "Chooses by ease of enforcement, not by the hours a rule saves",
+        "Waits for more data while the costliest failure recurs every quarter"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "hours-not-counts",
       "level": "understand",
       "pool": "practice",
       "weight": 1,
@@ -798,6 +860,37 @@
       "timer": 30
     },
     {
+      "id": "q-rules-04",
+      "type": "single",
+      "prompt": "A level 3 board paper reaches you for sign-off. It has 14 numbers, and the approved assistant drafted 5 of them. The verification record shows that the analyst re-ran 4 of the 5 in their own code. The disclosure line names the tool and the parts, but no verifier. Only the public annual statistics went to the assistant, and the prompts are kept in the repository. The unit's rules: every assisted number is re-run before it enters a draft, and the disclosure line names the tool, the parts and the verifier. What must happen before the paper leaves?",
+      "options": [
+        "Nothing, since four of five verified numbers meets a sample rule for level 3 papers",
+        "Remove the disclosure line, since only public data was sent to the assistant",
+        "Re-run the fifth assisted number, and add the verifier's name to the disclosure line",
+        "Retype the five assisted numbers by hand, so that the paper needs no disclosure line at all"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The rules ask for every assisted number to be re-run before it enters a draft, and for a disclosure line naming the tool, the parts and who verified. One number is unverified and the verifier is missing. The data and keep rules are met.",
+      "misconceptions": [
+        "Applies a sampling idea to a rule that asks for every assisted number",
+        "Confuses the data rule with the disclosure rule; disclosure is needed whatever the data",
+        "",
+        "Hides assisted content instead of verifying it, which breaks the disclosure duty"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "four-rule-kinds",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-calib-01",
       "type": "single",
       "prompt": "A draft lists vessel masters' codes and mobile numbers in a table. Fixing it changes no figure and no recommendation. Under the unit's severity scale, how is it rated?",
@@ -892,55 +985,87 @@
       "timer": 30
     },
     {
-      "id": "q-audit-01",
-      "type": "single",
-      "prompt": "An assisted analysis used the approved assistant, re-ran every number and disclosed the use. The data sent to the assistant were the names and shifts of pilots. What does the audit record?",
+      "id": "q-calib-04",
+      "type": "multi",
+      "prompt": "A draft says waiting fell by 4.6 hours per call, and the agreed rule acts on a fall of at least 2.0 hours. You re-run it with each flaw fixed alone. Fixing F1 gives a fall of 1.4 hours; fixing F2 gives 3.1 hours. F3 is a table in minutes labelled hours. F4 is an appendix with vessel masters' mobile numbers. A critical flaw changes the decision or stops the output leaving the unit. Which TWO flaws are critical? (Choose TWO.)",
       "options": [
-        "No breach: the work was verified and disclosed",
-        "A breach of the disclosure rule, since the pilots were never told their data were used",
-        "A breach of the data rule; tell the data protection officer and redo on anonymised data",
-        "A minor note for the analyst's feedback"
+        "F2, because fixing it alone moves the fall by 1.5 hours, a third of the result",
+        "F1, because fixing it alone takes the fall below the 2.0 hours the rule needs",
+        "F3, because a table in the wrong unit can mislead every reader of the paper",
+        "F4, because personal data in an appendix stops the paper from leaving the unit"
       ],
       "correct": [
-        2
+        1,
+        3
       ],
-      "explanation": "Restricted personal data left the authority's control; verification and disclosure do not undo that, and the officer must be told.",
+      "explanation": "F1: 1.4 is below 2.0, so the decision flips: critical. F2: 3.1 still clears 2.0, so the size changes but not the decision: major. F3 is presentation: minor. F4 changes no number, but personal data in an output is critical on the unit's scale.",
       "misconceptions": [
-        "Lets right figures and an honest disclosure excuse what was sent",
-        "The use was disclosed; the problem is what the assistant was given",
+        "Rates by how much the number moves; the decision still holds at 3.1 hours",
         "",
-        "Downgrades a data breach to a development point"
+        "Rates a labelling error by the confusion it might cause; it changes neither result nor decision",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "fix-one-at-a-time",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-verify-01",
+      "type": "single",
+      "prompt": "Next week's assisted drafts, and the minutes a full check takes.\nLevel 1 dashboards: 32 drafts, 10 minutes each;\nLevel 1 counts: 20 drafts, 15 minutes each;\nLevel 2 notes: 10 drafts, 30 minutes each;\nLevel 3 board figures: 4 drafts, 60 minutes each;\nShort check: 2 minutes on a draft's headline number;\nBudget: 14 verification hours a week.\nWhich rule fits the budget and checks every level 2 and 3 draft in full?",
+      "options": [
+        "Full checks at levels 2 and 3; half of the level 1 drafts in full, a short check for the rest",
+        "Full checks at level 3 only; half of the level 1 and level 2 drafts in full",
+        "Every draft checked in full, with the analysts asked to work faster to close the gap",
+        "Full checks at levels 2 and 3; one in four level 1 drafts in full, a short check for the rest"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Levels 2 and 3 in full: 10 × 30 + 4 × 60 = 540 minutes, 9 hours. One in four at level 1: 8 × 10 + 5 × 15 = 155 minutes, plus 39 short checks of 2 minutes (78): 12.9 hours in all. Half at level 1: 16 × 10 + 10 × 15 = 310, plus 26 × 2 = 52: 15.0 hours, over the budget.",
+      "misconceptions": [
+        "Keeps the right levels in full but samples too many level 1 drafts to fit 14 hours",
+        "Fits the hours by sampling briefing notes, which reach decisions and need full checks",
+        "Assumes speed closes a 5.3-hour gap; it turns full checks into rubber stamps",
+        ""
       ],
       "lo": [
         "LO3"
       ],
       "day": 2,
       "session": 2,
-      "slide": "breach-table",
+      "slide": "verification-rule",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-audit-02",
+      "id": "q-verify-02",
       "type": "single",
-      "prompt": "An assisted analysis reports 18.4% and has no verification record. You recompute 47.7% from the authority's data. What action does the audit table record?",
+      "prompt": "The verification log for weeks 9 and 10.\nAnalyst A05: 18 checks, each under 40% of the minutes needed; 0 findings;\nAnalyst A08: 9 checks, on average 95% of the minutes needed; 2 findings;\nAnalyst A09: 11 checks, on average 88%; 3 findings;\nEarlier full checks: a finding in 1 draft in 5;\nMonitor: over 10% of checks under 40% of the time, with no finding, means the head of unit acts.\nWhich conclusion is best supported?",
       "options": [
-        "Correct the figure to 47.7% in the released paper and tell its readers",
-        "Ask the analyst to add a verification record",
-        "Note it for the next quarter's audit",
-        "Withdraw the figure, then re-run and re-review the analysis"
+        "A05's checks look like rubber stamps: about four findings were expected. Ask about A05's workload",
+        "A05's drafts were sound, because eighteen checks found no problem in any of them",
+        "A05 should stop verifying drafts, because the log shows careless work that needs a formal sanction",
+        "No conclusion yet, because two weeks of the verification log are too short to show any pattern"
       ],
       "correct": [
-        3
+        0
       ],
-      "explanation": "A released figure that the data contradict must be withdrawn; the auditor's recomputation is a check, not a reviewed replacement.",
+      "explanation": "At the earlier rate, 18 full checks would find about 18 × 0.2 = 3.6 problems; A05 found none, in checks of about a fifth of the time needed. A05's are 18 of 38 checks, 47%, far above the 10% monitor. The monitor calls for a look at workload and at A05's recent drafts, not blame.",
       "misconceptions": [
-        "Releases the auditor's own number without the review the original lacked",
-        "Adds paperwork to a figure already known to be wrong",
-        "Leaves a wrong figure in circulation for a quarter",
-        ""
+        "",
+        "Reads no findings as no problems; checks this short cannot find them",
+        "Turns a pattern in the process into blame, which teaches analysts to stop logging short checks",
+        "Waits although the monitor's threshold is passed several times over"
       ],
       "lo": [
         "LO3",
@@ -948,39 +1073,8 @@
       ],
       "day": 2,
       "session": 2,
-      "slide": "recompute",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-audit-03",
-      "type": "single",
-      "prompt": "An audit of five assisted analyses finds two with no verification record. What is the best change to propose?",
-      "options": [
-        "No review of assisted work starts without its verification record",
-        "Warn the two analysts in writing",
-        "Ban the assistant until the next audit",
-        "Audit every assisted analysis from now on, not a sample of five"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Two of five points at the process: making the record a condition of review catches it every time, before release.",
-      "misconceptions": [
-        "",
-        "Treats a process gap as two personal failings, which teaches the unit to hide assistant use",
-        "Removes a tool the rules already allow with conditions",
-        "Multiplies audit hours instead of fixing the step that let the gap through"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": 2,
-      "session": 2,
-      "slide": "audit-to-rule",
-      "level": "evaluate",
+      "slide": "rubber-stamps",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1080,6 +1174,37 @@
       "timer": 30
     },
     {
+      "id": "q-feedback-04",
+      "type": "single",
+      "prompt": "A reviewer found eight issues in a junior analyst's notebook. Three of them show one pattern: averages taken over mixed groups. In cell 6, the mean dwell of 6.1 days mixes import boxes with transshipment boxes. Imports alone give 4.8 days. Which note to the analyst has the four parts the unit asks for: observation, effect, reasoning and next step?",
+      "options": [
+        "Be careful with averages in future: cell 6 looks wrong, and its dwell figure needs fixing before release",
+        "Cell 6 mixes box types: 6.1 days, not 4.8. Ask which group the question covers; print counts by type first",
+        "Cell 6 is wrong: imports alone give 4.8 days, so replace 6.1 days in the report and re-run the charts",
+        "Good work overall, but the review found eight issues; please read the attached review notes and fix each"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The note names what was seen (cell 6 mixes box types), its effect (6.1 days instead of 4.8), the reasoning to use next time (which group does the question cover?) and a next step (print counts by type).",
+      "misconceptions": [
+        "Vague: no effect, no reasoning, and nothing to do differently next time",
+        "",
+        "A review note that fixes the analysis but teaches nothing about the reasoning behind the error",
+        "Praise and a count with no specifics; the analyst cannot act on it"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "four-parts",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-rota-01",
       "type": "single",
       "prompt": "Level 3 reviews take 10 senior hours and level 4 reviews 16, plus a second reviewer. Next quarter has 12 level 3 and 4 level 4 analyses. How many senior hours do they need?",
@@ -1165,6 +1290,37 @@
       "session": 4,
       "slide": "the-rota",
       "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-rota-04",
+      "type": "single",
+      "prompt": "The quarterly review rota must be agreed by Thursday. Next quarter has 9 level 3 analyses, each needing 10 senior review hours. It also has 3 level 4 analyses, each needing 24 senior hours. The three seniors have 60, 45 and 35 review hours. The unit's standard keeps level 3 and 4 reviews with seniors. In a co-signed review, a mid-level analyst reviews a level 3 analysis and a senior checks that review in 2 hours. A director whose two analyses are level 3 asks you to \"just call them level 2\". Six mid-level analysts have spare hours. What should the head of unit do?",
+      "options": [
+        "Lower the director's two analyses to level 2, which frees 20 senior hours, and co-sign one more",
+        "Co-sign two level 3 reviews with mid-level analysts, which frees 16 senior hours",
+        "Co-sign three level 3 reviews with mid-level analysts, which frees 24 senior hours",
+        "Let mid-level analysts review three level 3 analyses alone, which frees 30 senior hours"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Seniors are needed for 9 × 10 + 3 × 24 = 162 hours and have 60 + 45 + 35 = 140: 22 short. Each co-signed review saves 10 − 2 = 8 hours, so three are needed (24). Two leave 6 hours short. Lowering a level, or a level 3 review without a senior, breaks the standard.",
+      "misconceptions": [
+        "Fits the risk to the rota; the level comes from the risk, not from the hours",
+        "Under-counts the gap: 16 hours of savings leave the seniors 6 hours short",
+        "",
+        "Removes the senior's judgement from level 3 reviews, which the standard keeps with seniors"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "close-the-gap",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1264,94 +1420,94 @@
       "timer": 30
     },
     {
-      "id": "q-agree-01",
+      "id": "q-scope-04",
       "type": "single",
-      "prompt": "With twelve months of data after a change, the smallest effect the comparison can reliably detect is 0.66 hours. The operations team says the change pays only from 2 hours. Which threshold goes into the agreement?",
+      "prompt": "A sponsor needs a board paper in six working days. The sponsor will not sign it without the effect by vessel type. One analyst is free. Each question's size includes its review: Q1, the overall effect, 3 days; Q2, diversions by terminal, 1.5 days; Q3, the effect by vessel type, 2.5 days; Q4, a forecast for all terminals, 7 days. Which offer should the head of unit make?",
       "options": [
-        "0.66 hours: the smallest detectable change",
-        "2 hours: it matters to the decision and the data can detect it",
-        "1 hour, as a compromise between the detectable change and the cost",
-        "Any fall at all, as the sponsor first asked"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "The threshold comes from the decision (2 hours pays for the scheme); the detectable change only confirms the data can test it.",
-      "misconceptions": [
-        "Takes the data's precision as the decision's threshold",
-        "",
-        "Splits the difference with no reason in the decision",
-        "Writes a rule any noise could meet"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": 3,
-      "session": 2,
-      "slide": "mdc",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-agree-02",
-      "type": "single",
-      "prompt": "When should the analysis agreement, with its decision rule, be signed?",
-      "options": [
-        "After the result, so the rule fits what was found",
-        "After a first look at the data, to set a realistic threshold",
-        "Before the analysis starts",
-        "When the board paper is approved"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "A rule signed before the result cannot be bent to it; any later change is dated and signed again.",
-      "misconceptions": [
-        "Fits the rule to the result, which makes it no rule",
-        "A first look at the outcome already informs the threshold",
-        "",
-        "Signs it when it can no longer guide anything"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": 3,
-      "session": 2,
-      "slide": "rule-before-result",
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-agree-03",
-      "type": "single",
-      "prompt": "An agreed rule says: extend if waiting falls by at least 2 hours and no vessel type waits more than 2 hours longer. The result: a fall of 0.78 hours overall; feeders wait 6.32 hours longer. What does the rule say?",
-      "options": [
-        "Extend: waiting fell overall",
-        "Extend to all terminals except for feeders",
-        "Re-run with a longer window until it passes",
-        "Do not extend as it is: both conditions fail"
+        "Q1, Q2 and Q3 in six days, with each review shortened to half a day",
+        "Q1 and Q2 in 4.5 days, keeping a day for corrections; Q3 at the next board",
+        "All four questions in a paper for the following board, eight working days away",
+        "Q1 and Q3 in 5.5 days; Q2 at the next board; Q4 only after a decision"
       ],
       "correct": [
         3
       ],
-      "explanation": "The fall is below 2 hours and one type loses more than 2 hours; the rule's alternative applies: keep at T2 and fix the feeder slots.",
+      "explanation": "Q1 + Q3 = 3 + 2.5 = 5.5 days, inside six, and it meets the sponsor's condition. Q1 + Q2 + Q3 = 7 days, which fits only by cutting the review. All four take 14 days.",
       "misconceptions": [
-        "Reads the sign of the effect and ignores the threshold",
-        "Invents a partial option the agreement does not contain",
-        "Changes the data window after seeing the result",
+        "Fits the scope by cutting the review, the day that disappears first",
+        "Fits the days but drops the one thing the sponsor needs in order to sign",
+        "Adds wrongly: the four questions need 14 days, not 8",
         ""
       ],
       "lo": [
         "LO5"
       ],
       "day": 3,
-      "session": 2,
-      "slide": "the-estimate",
+      "session": 1,
+      "slide": "options",
       "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-kpi-01",
+      "type": "single",
+      "prompt": "Two teams report the share of vessels that left on time last quarter. There were 400 departures, and 310 left within 2 hours of schedule. Weather held 40 departures, and 10 of those still left on time. Marine operations counts every departure. Commercial affairs leaves out the departures held by weather. Which pair of figures do the two definitions give?",
+      "options": [
+        "Marine operations 77.5% and commercial affairs 75.0%, a gap of 2.5 points",
+        "Marine operations 77.5% and commercial affairs 83.3%, a gap of 5.8 points",
+        "Marine operations 77.5% and commercial affairs 86.1%, a gap of 8.6 points",
+        "Marine operations 77.5% and commercial affairs 77.5%, with no gap between them"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Marine operations: 310 ÷ 400 = 77.5%. Commercial affairs leaves out all 40 weather departures, 10 of them on time: 300 ÷ 360 = 83.3%. Removing them from only one side of the fraction gives 75.0% or 86.1%.",
+      "misconceptions": [
+        "Removes the weather departures from the on-time count but not from the total",
+        "",
+        "Removes the weather departures from the total but keeps their 10 on-time departures",
+        "Assumes one data set gives one figure; the definitions differ on which departures count"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "where-they-part",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-kpi-02",
+      "type": "single",
+      "prompt": "The capital plan asks how long trucks would wait at the gate with a sixth lane. Nobody in the unit has used queueing models before. An analyst learns a standard queueing formula from university lecture notes. It assumes random arrivals, random service times and identical lanes. The formula gives 0.9 hours of waiting with five lanes and 0.2 hours with six. A simulation of the formula's own assumptions, five runs of 100,000 trucks, gives 0.88 hours with five lanes. The gate supervisor in operations then reviews the assumptions, and says trucks arrive in waves after each vessel unloads. The plan closes in three weeks. Which conclusion is best supported?",
+      "options": [
+        "The formula is computed wrongly, and the simulation test should have caught the error",
+        "The 0.7-hour saving stands, because the formula matched its own simulation within about 2%",
+        "The formula is right, but its random arrivals do not hold; simulate the waves first",
+        "Waves make waiting shorter than the formula says, so 0.7 hours is a safe upper bound"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The simulation matched the formula (0.88 against 0.9, about 2%), so the arithmetic is right. It tested only the formula's own assumptions. The supervisor's review shows that arrivals are not random, so the 0.9 − 0.2 = 0.7-hour saving is not supported until the waves are simulated.",
+      "misconceptions": [
+        "Confuses the two tests: the known-answer test passed, so the computation is right",
+        "Treats a test of the arithmetic as a test of the assumptions",
+        "",
+        "Guesses the direction of the error; bunched arrivals usually lengthen waits, so the saving is unknown"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "assumption-breaks",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1450,6 +1606,37 @@
       "timer": 30
     },
     {
+      "id": "q-press-04",
+      "type": "single",
+      "prompt": "A director asks you to remove a table from a board paper due tomorrow. The table shows tankers waiting 3.1 hours longer since the slot-booking change. The director writes that tankers are \"too few to matter\" and that the table \"will confuse the board\". You check: there were 22 tanker calls after the change, and the estimate's standard error is 2.4 hours. The unit reports every estimate with a range of two standard errors. The signed analysis plan has a condition for each vessel type: none may wait more than 2.0 hours longer. The unit's standard says findings are not removed after review. What should the paper do?",
+      "options": [
+        "Keep the table, and state that the tanker estimate is uncertain: between -1.7 and 7.9 hours",
+        "Remove the table, because an effect this uncertain tells the board nothing it can use to decide",
+        "Keep the table as it is, and state that the plan's tanker condition has failed",
+        "Move the table to an appendix, and mention the tankers in one line of the paper's summary"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Two standard errors are 4.8 hours, so the estimate is likely between 3.1 − 4.8 = -1.7 and 3.1 + 4.8 = 7.9 hours. With 22 calls, the data cannot show whether tankers lose more than 2.0 hours. The fair part of the request is answered by stating the uncertainty, not by removing the finding.",
+      "misconceptions": [
+        "",
+        "Answers a challenge about size by deleting the finding, which the standard forbids",
+        "Overstates the result: the interval includes both zero and the 2.0-hour limit",
+        "Hides the finding while appearing to keep it"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "recompute-subgroup",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-quality-01",
       "type": "single",
       "prompt": "Which sentence belongs in a board quality statement about uncertainty?",
@@ -1535,6 +1722,37 @@
       "session": 4,
       "slide": "check-correction",
       "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-quality-04",
+      "type": "single",
+      "prompt": "An estimated fall in waiting is 1.4 hours per call, with a standard error of 0.3. The unit reports a range of two standard errors. The signed plan's threshold is 2.5 hours. Which sentence belongs in the quality statement?",
+      "options": [
+        "The fall is 1.4 hours per call; results should be read with care, given the data used",
+        "The fall is likely between 1.1 and 1.7 hours per call, below the agreed 2.5 hours",
+        "The fall is likely between 0.8 and 2.0 hours per call, so the agreed threshold was met",
+        "The fall is likely between 0.8 and 2.0 hours per call, below the agreed 2.5 hours"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The unit's interval is the estimate plus and minus two standard errors: 1.4 ± 0.6, from 0.8 to 2.0 hours. Even its top is below 2.5, and the statement says so beside the threshold.",
+      "misconceptions": [
+        "Warns without saying how much; a board cannot weigh it",
+        "Uses one standard error, which makes the result look twice as precise as it is",
+        "Misreads the comparison: a fall of at most 2.0 hours does not reach 2.5",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "uncertainty-number",
+      "level": "apply",
       "pool": "practice",
       "weight": 1,
       "timer": 30

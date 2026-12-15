@@ -1,7 +1,7 @@
 # Leading Analytical Work: Review, Standards and Stakeholders: labs
 
 Notebooks for the SDAIA Academy course **DS-407 Leading Analytical Work: Review, Standards and Stakeholders**. Every
-lab works on **Ras Sahil Ports Authority**, a fictional port authority, and its analytics unit of twelve analysts. Each
+lab works on **a fictional port authority with four terminals** (the case organisation) and its analytics unit of twelve analysts. Each
 lab starts from files supplied in `data/`, so none depends on an earlier lab, and each has a solution in `solutions/`.
 All data is synthetic and generated with a fixed seed by `prepare_data.py`.
 
@@ -39,15 +39,15 @@ stand-in and say so.
 | `OPENROUTER_API_KEY` | empty | a free key from <https://openrouter.ai/keys>; optional |
 | `ASSISTANT_MODEL` | `google/gemma-4-31b-it:free` | any free model id from <https://openrouter.ai/models?max_price=0> |
 | `ASSISTANT_FALLBACKS` | `google/gemma-4-26b-a4b-it:free` | tried in order when the first is busy |
-| `RASSAHIL_QUICK` | `0` | `1` is accepted for the course's test runs; every lab is already fast |
+| `PORTS_QUICK` | `0` | `1` is accepted for the course's test runs; every lab is already fast |
 
 Free model ids change every few weeks: if the default disappears, pick another free model.
 
-The drafts of Musawwada, the unit's assistant, are recorded in `data/`: the labs review and audit them, they do not
-generate new ones. The sponsor and the second reviewer of the role-plays (Labs 2.1 and 3.1) have scripted stand-ins
+The drafts of the unit's drafting assistant are recorded in `data/`: the labs review them and measure the time
+it takes to verify them; they do not generate new ones. The sponsor and the second reviewer of the role-plays (Labs 2.1 and 3.1) have scripted stand-ins
 in `data/roles.json`; in class the trainer or a peer plays them, with an observer for Lab 3.1.
 
-Day 2's first-pass review (Lab 2.1) and the audit (Lab 2.2) are AI-off: form your own judgement first.
+Day 2's first-pass review (Lab 2.1) and the verification-capacity lab (Lab 2.2) are AI-off: form your own judgement first.
 
 ## Notebooks
 
@@ -55,15 +55,15 @@ Day 2's first-pass review (Lab 2.1) and the audit (Lab 2.2) are AI-off: form you
 |---|---|---|
 | Setup | Before Day 1 | [`00_setup_check.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/00_setup_check.ipynb) |
 | Day 1 | Session 1 · Assurance proportionate to risk | [`D1_1_assurance_levels.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_1_assurance_levels.ipynb) |
-| Day 1 | Session 2 · A team review checklist | [`D1_2_team_checklist.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_team_checklist.ipynb) |
-| Day 1 | Session 3 · Reproducibility as a team rule | [`D1_3_rerun_repository.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_rerun_repository.ipynb) |
+| Day 1 | Session 2 · Automating error-prone manual steps | [`D1_2_automate_manual_steps.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_automate_manual_steps.ipynb) |
+| Day 1 | Session 3 · Reproducibility as a team rule | [`D1_3_repository_policy.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_repository_policy.ipynb) |
 | Day 1 | Session 4 · Rules for AI-assisted analysis | [`D1_4_ai_rules.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_4_ai_rules.ipynb) |
 | Day 2 | Session 1 · Calibrating reviewers | [`D2_1_calibrate_reviewers.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb) |
-| Day 2 | Session 2 · Auditing assisted work | [`D2_2_audit_assisted.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_audit_assisted.ipynb) |
+| Day 2 | Session 2 · Verification capacity for assisted work | [`D2_2_verification_capacity.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_verification_capacity.ipynb) |
 | Day 2 | Session 3 · Feedback that builds skill | [`D2_3_feedback_plan.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_3_feedback_plan.ipynb) |
 | Day 2 | Session 4 · Review capacity and mentoring | [`D2_4_review_capacity.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_4_review_capacity.ipynb) |
 | Day 3 | Session 1 · Scope and deadline | [`D3_1_scope_deadline.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_1_scope_deadline.ipynb) |
-| Day 3 | Session 2 · Agreeing the evidence first | [`D3_2_analysis_agreement.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_analysis_agreement.ipynb) |
+| Day 3 | Session 2 · Agreed definitions and new methods | [`D3_2_kpi_new_method.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_kpi_new_method.ipynb) |
 | Day 3 | Session 3 · Pressure on a finding | [`D3_3_pressure_finding.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_3_pressure_finding.ipynb) |
 | Day 3 | Session 4 · Reporting quality and correcting errors | [`D3_4_quality_correction.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_4_quality_correction.ipynb) |
 | Capstone | The night pilot staffing analysis | [`capstone/README.md`](capstone/README.md) |

@@ -1,0 +1,156 @@
+{
+  "errors_by_step": {
+    "M1": 3,
+    "M2": 5,
+    "M3": 1,
+    "M4": 2,
+    "M5": 0,
+    "M6": 1,
+    "M7": 4,
+    "M8": 2
+  },
+  "ranking": [
+    {
+      "id": "M1",
+      "errors": 3,
+      "time_sar": 1200,
+      "error_sar": 18000,
+      "yearly_sar": 19200,
+      "automate_sar": 1800,
+      "payback_months": 1.1
+    },
+    {
+      "id": "M3",
+      "errors": 1,
+      "time_sar": 600,
+      "error_sar": 12000,
+      "yearly_sar": 12600,
+      "automate_sar": 1500,
+      "payback_months": 1.4
+    },
+    {
+      "id": "M7",
+      "errors": 4,
+      "time_sar": 600,
+      "error_sar": 6000,
+      "yearly_sar": 6600,
+      "automate_sar": 900,
+      "payback_months": 1.6
+    },
+    {
+      "id": "M4",
+      "errors": 2,
+      "time_sar": 900,
+      "error_sar": 4800,
+      "yearly_sar": 5700,
+      "automate_sar": 900,
+      "payback_months": 1.9
+    },
+    {
+      "id": "M2",
+      "errors": 5,
+      "time_sar": 6500,
+      "error_sar": 4500,
+      "yearly_sar": 11000,
+      "automate_sar": 3000,
+      "payback_months": 3.3
+    },
+    {
+      "id": "M5",
+      "errors": 0,
+      "time_sar": 1300,
+      "error_sar": 0,
+      "yearly_sar": 1300,
+      "automate_sar": 600,
+      "payback_months": 5.5
+    },
+    {
+      "id": "M8",
+      "errors": 2,
+      "time_sar": 1800,
+      "error_sar": 8000,
+      "yearly_sar": 9800,
+      "automate_sar": 12000,
+      "payback_months": 14.7
+    },
+    {
+      "id": "M6",
+      "errors": 1,
+      "time_sar": 600,
+      "error_sar": 3000,
+      "yearly_sar": 3600,
+      "automate_sar": 4800,
+      "payback_months": 16.0
+    }
+  ],
+  "automate": [
+    "M1",
+    "M3",
+    "M7",
+    "M4",
+    "M2",
+    "M5"
+  ],
+  "parallel": {
+    "months_match": 10,
+    "months_differ": [
+      4,
+      9
+    ],
+    "released": {
+      "1": 4.49,
+      "2": 4.78,
+      "3": 4.8,
+      "4": 4.97,
+      "5": 4.29,
+      "6": 4.72,
+      "7": 4.58,
+      "8": 4.57,
+      "9": 4.63,
+      "10": 4.61,
+      "11": 4.61,
+      "12": 4.53
+    },
+    "automated": {
+      "1": 4.49,
+      "2": 4.78,
+      "3": 4.8,
+      "4": 4.42,
+      "5": 4.29,
+      "6": 4.72,
+      "7": 4.58,
+      "8": 4.57,
+      "9": 4.48,
+      "10": 4.61,
+      "11": 4.61,
+      "12": 4.53
+    },
+    "wrong_filter_months_match": 0
+  },
+  "decision": {
+    "automate": [
+      "M1",
+      "M3",
+      "M7",
+      "M4",
+      "M2",
+      "M5"
+    ],
+    "keep_manual": [
+      "M8",
+      "M6"
+    ],
+    "check": "The automated M1 step runs beside the manual one; it must equal every month the review confirmed, and each month it differs must be an error in the log.",
+    "owner": "A senior analyst owns the code; the head of unit signs the switch-over."
+  },
+  "record": {
+    "step": "M1: remove transshipment boxes by hand for the monthly cargo-dwell note",
+    "evidence": "3 errors last year in the error log, 2 of them found after release",
+    "yearly_cost_sar": 19200,
+    "automate_cost_sar": 1800,
+    "payback_months": 1.1,
+    "parallel_run": "10 of 12 months agree; months 4, 9 differ, and each is an M1 error in the error log",
+    "switch_over": "Run both for the next two monthly notes; switch when they agree, then stop the manual step",
+    "owner": "A senior analyst owns the code; the head of unit signs the switch-over"
+  }
+}

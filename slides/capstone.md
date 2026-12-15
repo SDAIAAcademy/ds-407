@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 4
 language: "en"
@@ -28,7 +28,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 *Capstone day*
 
 - **Supervised check**: one short seeded-flaw analysis, reviewed without AI assistance
-- **Build and publish the pack**: standard, review report, agreement and quality statement, in a public repository by the deadline
+- **Build and publish the pack**: standard, review report, scope and definition agreement and quality statement, in a public repository by the deadline
 - **Chaired review meetings**: each with a role-played analyst and sponsor, observed
 - **Review and closing**: what the room learned, the follow-up task
 
@@ -58,7 +58,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 
 - **standard.md.** The level of this analysis: effect, complexity, escalators, and the roles
 - **review.md.** The re-run log and the findings, rated by effect on the decision
-- **agreement.md.** Question, options, decision rule, a threshold the data can detect, sign-off
+- **agreement.md.** The decision, what is in and out of scope by the board date, and the signed definition of a night short of pilots
 - **quality_statement.md.** For the board, at most 160 words, with uncertainty as a number
 
 #### [capstone#own-variant] Each participant assures a variant of the staffing analysis of their own
@@ -79,7 +79,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 | --- | --- |
 | Standard applied and roles | 20% |
 | Review findings ranked by effect | 30% |
-| Analysis agreement | 20% |
+| Scope and definition agreement | 20% |
 | Board quality statement | 20% |
 | Clarity | 10% |
 

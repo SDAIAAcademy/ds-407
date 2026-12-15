@@ -1,0 +1,18 @@
+{
+  "capacity_hours_per_week": 16,
+  "minutes_needed": {
+    "dashboard refresh": 10,
+    "ad-hoc count": 15,
+    "briefing note": 30,
+    "board figure": 60,
+    "model code": 90
+  },
+  "level": {
+    "dashboard refresh": 1,
+    "ad-hoc count": 1,
+    "briefing note": 2,
+    "board figure": 3,
+    "model code": 3
+  },
+  "rushed_below_share": 0.4
+}

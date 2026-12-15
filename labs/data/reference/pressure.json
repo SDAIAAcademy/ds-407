@@ -31,7 +31,7 @@
     ],
     "decision": "Keep the feeder table, with context",
     "reasons": [
-      "The signed agreement includes the vessel-type condition in the decision rule.",
+      "The signed analysis plan includes the vessel-type condition in the decision rule.",
       "The result is large and rests on hundreds of calls.",
       "The local feeder lines bear the cost and would be left out of the paper."
     ],
@@ -47,5 +47,5 @@
     "who_told": "The requester and the sponsor",
     "date_recorded": "the day of the request"
   },
-  "reply": "Thank you for the note. I will keep the feeder table, because the signed agreement makes it part of the decision rule, and I will add the context your team asked for."
+  "reply": "Thank you for the note. I will keep the feeder table, because the signed analysis plan makes it part of the decision rule, and I will add the context your team asked for."
 }

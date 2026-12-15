@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.2",
+  "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:19:10Z",
-    "version": "2027.1.0",
-    "commit": "5de9dec"
+    "at": "2026-12-15T09:22:37Z",
+    "version": "2027.2.0",
+    "commit": "b7e8983"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-407",
     "code": "DS-407",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Leading Analytical Work: Review, Standards and Stakeholders",
     "tagline": "Set the unit's quality standard, run review as a system, and hold the line on evidence with sponsors",
-    "description": "Participants lead the analytics unit of the fictional Ras Sahil Ports Authority: twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard and review checklist, re-run and review colleagues' analyses, set the unit's rules for AI-assisted work, turn review findings into feedback, and negotiate scope, deadline and evidence with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.",
+    "description": "Participants lead the analytics unit of a fictional port authority with four terminals (the case organisation): twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard, decide which manual steps to automate, turn a quarter of re-runs into repository rules, set the unit's rules for AI-assisted work and the hours to verify it, review colleagues' analyses and turn findings into feedback, agree a KPI definition with the domain teams that own it, and negotiate scope and deadline with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 400,
@@ -29,6 +29,8 @@
     "audience": "Specialists. Data scientists who have completed the level 300 core and practicum, or can show equivalent work: an analysis they led from question to recommendation and defended.",
     "prerequisites": [
       "DS-310 Problem Framing and Analytical Review",
+      "DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce",
+      "DS-307 Metrics, Semantic Models and Dashboards",
       "Has reviewed an analysis written by someone else and written comments the author acted on",
       "Uses version control for analysis code",
       "Setup: a laptop processor with uv, or Google Colab. Nothing downloads a model; a free hosted model key is optional (every assistant and tutor cell has a stand-in). Run 00_setup_check before Day 1; see labs/README.md."
@@ -51,7 +53,7 @@
     "outcomes": [
       {
         "id": "LO1",
-        "text": "Design a proportionate quality-assurance standard for analytical work, with assurance levels, a review checklist and sign-off rules, given the unit's log of 30 requests with their uses and risks",
+        "text": "Design a proportionate quality-assurance standard for analytical work, with assurance levels, sign-off rules, repository rules and a payback rule for automating manual steps, given the unit's log of 30 requests with their uses and risks, its error log and its record of re-runs",
         "level": "Performance",
         "evidence": "a standard with which a peer, working independently, assigns the same assurance levels to six new requests"
       },
@@ -63,9 +65,9 @@
       },
       {
         "id": "LO3",
-        "text": "Design rules for AI-assisted analysis covering verification, disclosure and the process evidence each analyst keeps, and audit the unit's work against them, given the national generative AI guidelines and a log of the unit's assisted analyses",
+        "text": "Design rules for AI-assisted analysis covering verification, disclosure and the process evidence each analyst keeps, and plan the verification capacity they need, given the national generative AI guidelines and the unit's log of assisted drafts",
         "level": "Performance",
-        "evidence": "a one-page rule set and an audit of five assisted analyses against it"
+        "evidence": "a one-page rule set and a verification rule whose weekly demand fits the unit's hours"
       },
       {
         "id": "LO4",
@@ -75,9 +77,9 @@
       },
       {
         "id": "LO5",
-        "text": "Lead a negotiation with a sponsor on scope, deadline and evidence threshold and record the agreement, given a role-played sponsor whose constraints change during the meeting",
+        "text": "Lead a negotiation with a sponsor on scope and deadline, and agree a KPI definition with the domain teams that own it, recording both, given a role-played sponsor whose constraints change during the meeting and two teams' definitions of one KPI",
         "level": "Performance",
-        "evidence": "an analysis agreement and an observer's rubric score"
+        "evidence": "a scope agreement, a signed KPI definition card and an observer's rubric score"
       },
       {
         "id": "LO6",
@@ -87,8 +89,8 @@
       }
     ],
     "case_study": {
-      "name": "Ras Sahil Ports Authority",
-      "summary": "Ras Sahil Ports Authority is a fictional Gulf-coast port authority whose analytics unit of twelve analysts serves marine operations, commercial affairs, finance and staffing, with more and more work starting as a draft by Musawwada, the unit's drafting assistant. Participants, as the unit's head, write the assurance standard from a log of 30 requests, adapt a published checklist, re-run a colleague's cargo-dwell repository, set rules for assisted work and audit five assisted analyses, calibrate severity with a second reviewer on a seeded-flaw berth-delay analysis, write feedback and a review rota, and negotiate scope, evidence and a pressured subgroup finding with two role-played sponsors. The capstone is the quality-assurance pack for the marine pilot staffing analysis. All data is synthetic and generated with a fixed seed."
+      "name": "A fictional port authority",
+      "summary": "The port authority is the case organisation; its analytics unit of twelve analysts serves marine operations, commercial affairs, finance and staffing, with more and more work starting as a draft by the unit's drafting assistant. Participants, as the unit's head, write the assurance standard from a log of 30 requests, choose which manual step to automate from a year of errors, write repository rules from a quarter of re-runs, set rules for assisted work and the hours to verify it, calibrate severity with a second reviewer on a seeded-flaw berth-delay analysis, write feedback and a review rota, agree a KPI definition and test a queueing method new to the unit, and negotiate scope and a pressured subgroup finding with two role-played sponsors. The capstone is the quality-assurance pack for the marine pilot staffing analysis. All data is synthetic and generated with a fixed seed."
     },
     "days": [
       {
@@ -98,7 +100,7 @@
         "number": 1,
         "label": "Day 1",
         "title": "Set the standard",
-        "subtitle": "An assurance standard, a team checklist, re-runs as a rule and rules for assisted work",
+        "subtitle": "An assurance standard, manual steps automated, re-runs as a policy and rules for assisted work",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day1.html",
         "md": "../slides/day1.md",
@@ -148,54 +150,53 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "A team review checklist",
-            "summary": "From a personal checklist to the unit's: adapt a published one, item by item, and tie each item to a level",
+            "title": "Automating error-prone manual steps",
+            "summary": "Find the manual steps where errors enter, rank them by yearly cost against the cost to automate, and switch only after a parallel run",
             "outcomes": [
-              "Adapt a published checklist to the unit's work instead of adopting it whole",
-              "Write each item as a question answered with evidence",
-              "Tie each item to the assurance levels, with a privacy and classification check in every level"
+              "Trace the errors in recurring outputs to the manual steps that let them in",
+              "Rank manual steps by the yearly cost of their time and errors against the cost to automate",
+              "Prove an automated step with a parallel run on months whose figures are known"
             ],
             "lo": [
-              "LO1",
-              "LO2"
+              "LO1"
             ],
             "minutes": 50,
             "lab": {
               "id": "1.2",
-              "title": "A checklist adapted from REFORMS",
-              "summary": "Draft a checklist from question to conclusion by adapting a published reproducibility checklist (REFORMS, 32 items): keep, rewrite or drop each item, add the privacy and classification check, and set the level at which each item applies.",
+              "title": "Which manual step to automate first",
+              "summary": "From last year's error log, count the errors of each manual step, rank the eight steps by payback, automate the monthly cargo-dwell filter and run it beside twelve released months, and write the decision record.",
               "minutes": 25,
-              "href": "../labs/D1_2_team_checklist.ipynb",
+              "href": "../labs/D1_2_automate_manual_steps.ipynb",
               "steps": [
                 {
-                  "text": "Map the 32 items to the five review areas",
-                  "minutes": 6
+                  "text": "Count the errors by step",
+                  "minutes": 5
                 },
                 {
-                  "text": "Keep, rewrite or drop each item",
+                  "text": "Yearly cost and payback, then rank",
+                  "minutes": 7
+                },
+                {
+                  "text": "Automate one step and run it in parallel",
                   "minutes": 8
                 },
                 {
-                  "text": "Add the privacy and classification item",
-                  "minutes": 4
-                },
-                {
-                  "text": "Set the level of each item and test the length",
-                  "minutes": 7
+                  "text": "Write the automation decision",
+                  "minutes": 5
                 }
               ],
-              "stretch": "Add one item for work an assistant drafted"
+              "stretch": "Choose the second step, and say why not the one that takes the most time"
             }
           },
           {
             "n": 3,
             "label": "Session 3",
             "title": "Reproducibility as a team rule",
-            "summary": "Re-run before reading: the failures a re-run finds and the repository rules that prevent them",
+            "summary": "From a quarter of re-run failures to a repository policy: a rule for each costly kind, its evidence and how it is enforced",
             "outcomes": [
-              "Re-run an analysis from its repository before reading its conclusions",
-              "Classify reproduction failures by kind",
-              "Write repository rules that make a re-run routine"
+              "Rank re-run failures by the hours they cost, not by how often they occur",
+              "Write repository rules a reviewer can check, each with its evidence",
+              "Choose how each rule is enforced, by template, automated check or reviewer item, from its cost and what it can see"
             ],
             "lo": [
               "LO1",
@@ -204,29 +205,29 @@
             "minutes": 50,
             "lab": {
               "id": "1.3",
-              "title": "Re-run a senior analyst's repository",
-              "summary": "Re-run a colleague's cargo-dwell analysis from its repository, record every step that failed and its kind, and reproduce the reported figure.",
+              "title": "Rules from a quarter of re-runs",
+              "summary": "Turn the unit's record of 40 re-runs into a repository policy: hours lost by kind, a checkable rule for each, how each is enforced (with an automated check run on a colleague's repository), and the hours the policy saves.",
               "minutes": 25,
-              "href": "../labs/D1_3_rerun_repository.ipynb",
+              "href": "../labs/D1_3_repository_policy.ipynb",
               "steps": [
                 {
-                  "text": "Follow the README exactly",
+                  "text": "Hours lost by kind",
                   "minutes": 5
                 },
                 {
-                  "text": "Log each failure with its kind",
+                  "text": "A rule for each costly kind, with its evidence",
                   "minutes": 8
                 },
                 {
-                  "text": "Fix a copy until it runs",
+                  "text": "How each rule is enforced, and the automated check",
                   "minutes": 7
                 },
                 {
-                  "text": "Reproduce the reported figure or explain the gap",
+                  "text": "Hours saved, and the policy",
                   "minutes": 5
                 }
               ],
-              "stretch": "Write the repository rule that would have prevented each failure"
+              "stretch": "Choose the rule to drop if the policy is too long"
             }
           },
           {
@@ -279,7 +280,7 @@
         "number": 2,
         "label": "Day 2",
         "title": "Review and develop",
-        "subtitle": "Calibrated reviewers, audits of assisted work, feedback and a review rota",
+        "subtitle": "Calibrated reviewers, verification capacity for assisted work, feedback and a review rota",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day2.html",
         "md": "../slides/day2.md",
@@ -329,12 +330,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Auditing assisted work",
-            "summary": "An audit checks the evidence a rule asks for, recomputes what it can and records each breach with its rule",
+            "title": "Verification capacity for assisted work",
+            "summary": "Assisted drafting multiplies drafts, not verification hours: plan the hours, spot rubber-stamping, and set a rule that fits",
             "outcomes": [
-              "Audit work against rules from its evidence, not its claims",
-              "Recompute a number an assistant drafted",
-              "Record each breach with the rule it breaks"
+              "Compare weekly verification demand, by output type and level, with the hours budgeted",
+              "Recognise rubber-stamping in verification records",
+              "Set a verification rule, with a cap and a monitor, whose demand fits capacity"
             ],
             "lo": [
               "LO3",
@@ -343,29 +344,29 @@
             "minutes": 50,
             "lab": {
               "id": "2.2",
-              "title": "Audit five assisted analyses",
-              "summary": "Check five assistant-drafted analyses from the unit's log against the rules for AI-assisted work, recompute the one headline that can be recomputed, and record each breach with its rule.",
+              "title": "Verification hours for assisted drafts",
+              "summary": "From eight weeks of assisted drafts, compare verification demand with the 16 hours budgeted, find checks that became rubber stamps, and write a verification rule, with a cap and a monitor, whose demand fits.",
               "minutes": 25,
-              "href": "../labs/D2_2_audit_assisted.ipynb",
+              "href": "../labs/D2_2_verification_capacity.ipynb",
               "steps": [
                 {
-                  "text": "Read the rules and the log",
-                  "minutes": 4
+                  "text": "Demand against capacity, week by week",
+                  "minutes": 6
                 },
                 {
-                  "text": "Check each record against the rules",
-                  "minutes": 9
+                  "text": "Signs of rubber-stamping",
+                  "minutes": 6
                 },
                 {
-                  "text": "Recompute one headline number",
-                  "minutes": 7
+                  "text": "A rule whose demand fits",
+                  "minutes": 8
                 },
                 {
-                  "text": "Write the audit table",
+                  "text": "Write the rule and its monitor",
                   "minutes": 5
                 }
               ],
-              "stretch": "Propose the one rule change the audit suggests"
+              "stretch": "Work out the backlog if nothing changes"
             }
           },
           {
@@ -460,7 +461,7 @@
         "number": 3,
         "label": "Day 3",
         "title": "Work with sponsors",
-        "subtitle": "Scope, evidence agreed first, pressure on a finding, and quality reported honestly",
+        "subtitle": "Scope, agreed definitions and new methods, pressure on a finding, and quality reported honestly",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day3.html",
         "md": "../slides/day3.md",
@@ -514,12 +515,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Agreeing the evidence first",
-            "summary": "The decision rule and an evidence threshold the data can detect, written and signed before the analysis",
+            "title": "Agreed definitions and new methods",
+            "summary": "Bring two domain teams to one signed KPI definition, and test a method new to the unit on a known answer and with an expert before its result is used",
             "outcomes": [
-              "Write the decision rule before the analysis",
-              "Check an evidence threshold against what the data can detect",
-              "Record roles and sign-off in the agreement"
+              "Explain why two teams' figures for one KPI differ, from their definitions",
+              "Agree a KPI definition owned and signed by the domain team, with change control",
+              "Test a new method on a known answer and plan an expert review before its first result is used"
             ],
             "lo": [
               "LO5"
@@ -527,29 +528,29 @@
             "minutes": 50,
             "lab": {
               "id": "3.2",
-              "title": "An analysis agreement",
-              "summary": "Write an analysis agreement for the pilot decision: question, decision rule and an evidence threshold the data can detect, with roles and sign-off.",
+              "title": "One definition, one new method",
+              "summary": "Compute last year's berth waiting under the two teams' definitions, write the definition card both sign, test a queueing formula new to the unit against a simulation with a known answer, and plan the expert review that finds what the test cannot.",
               "minutes": 25,
-              "href": "../labs/D3_2_analysis_agreement.ipynb",
+              "href": "../labs/D3_2_kpi_new_method.ipynb",
               "steps": [
                 {
-                  "text": "The decision and its options",
+                  "text": "The KPI under the two definitions",
                   "minutes": 5
                 },
                 {
-                  "text": "Compute the change the data can detect",
-                  "minutes": 8
-                },
-                {
-                  "text": "Set the decision rule and the threshold",
+                  "text": "The definition card",
                   "minutes": 7
                 },
                 {
-                  "text": "Roles, level and sign-off",
+                  "text": "Test the new method on a known answer",
+                  "minutes": 8
+                },
+                {
+                  "text": "Plan the early expert review",
                   "minutes": 5
                 }
               ],
-              "stretch": "Say in the agreement what happens when the result falls between the thresholds"
+              "stretch": "Write the quality statement line that names the KPI's version"
             }
           },
           {
@@ -653,8 +654,8 @@
       }
     ],
     "capstone": {
-      "summary": "A quality-assurance pack for one high-risk analysis (applied standard, review report, analysis agreement, board quality statement), submitted as a repository, followed by a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor",
-      "submission": "A public GitHub repository link holding the pack (the applied standard, the review report, the analysis agreement and the board quality statement) with its commit history; then a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor, observed against a rubric.",
+      "summary": "A quality-assurance pack for one high-risk analysis (applied standard, review report, scope and definition agreement, board quality statement), submitted as a repository, followed by a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor",
+      "submission": "A public GitHub repository link holding the pack (the applied standard, the review report, the scope and definition agreement and the board quality statement) with its commit history; then a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor, observed against a rubric.",
       "talk_minutes": null,
       "qa_minutes": null,
       "rubric": [
@@ -667,7 +668,7 @@
           "weight": 30
         },
         {
-          "criterion": "Analysis agreement",
+          "criterion": "Scope and definition agreement",
           "weight": 20
         },
         {
@@ -734,11 +735,28 @@
         ]
       },
       {
+        "group": "Reproducible pipelines and new methods",
+        "items": [
+          {
+            "title": "Government Analysis Function: Reproducible Analytical Pipelines (RAP) strategy",
+            "url": "https://analysisfunction.civilservice.gov.uk/policy-store/reproducible-analytical-pipelines-strategy/"
+          },
+          {
+            "title": "Adan and Resing (2015): Queueing Systems, lecture notes, Eindhoven University of Technology",
+            "url": "https://www.win.tue.nl/~iadan/queueing.pdf"
+          }
+        ]
+      },
+      {
         "group": "Review and agreement",
         "items": [
           {
             "title": "Cohen (1968): Weighted kappa, Psychological Bulletin 70(4)",
             "url": "https://doi.org/10.1037/h0026256"
+          },
+          {
+            "title": "Parasuraman and Manzey (2010): Complacency and bias in human use of automation, Human Factors 52(3)",
+            "url": "https://doi.org/10.1177/0018720810376055"
           }
         ]
       },

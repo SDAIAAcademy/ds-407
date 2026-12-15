@@ -1,0 +1,49 @@
+{
+  "formula_c4": 10.19,
+  "formula_c5": 2.36,
+  "simulated_random_c4": [
+    9.89,
+    10.62,
+    10.48,
+    9.8,
+    9.84
+  ],
+  "random_mean": 10.13,
+  "random_interval": [
+    9.78,
+    10.48
+  ],
+  "simulated_booked_c4": [
+    2.59,
+    2.62,
+    2.56,
+    2.58,
+    2.59
+  ],
+  "simulated_booked_c5": [
+    0.44,
+    0.44,
+    0.45,
+    0.45,
+    0.44
+  ],
+  "booked_mean_c4": 2.59,
+  "booked_mean_c5": 0.44,
+  "review": {
+    "expert": "the berth planning lead in marine operations",
+    "when": "after the known-answer test, before any figure goes to the capital plan",
+    "assumptions": [
+      "vessels arrive at random",
+      "berth times vary at random (exponential)",
+      "first come, first served",
+      "four identical berths"
+    ],
+    "questions": [
+      "Do vessels at T2 arrive at random, or at booked slots?",
+      "How much do berth times vary between calls?",
+      "Is first come, first served the real berth rule?"
+    ],
+    "flag": "Slot booking makes arrivals scheduled, not random, so the formula overstates waiting at T2.",
+    "decision": "Use the formula only where arrivals are random; for T2, simulate the booking schedule."
+  }
+}

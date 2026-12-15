@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,30 +12,30 @@ source: "https://sdaiaacademy.github.io/ds-407/"
 
 Set the unit's quality standard, run review as a system, and hold the line on evidence with sponsors
 
-Participants lead the analytics unit of the fictional Ras Sahil Ports Authority: twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard and review checklist, re-run and review colleagues' analyses, set the unit's rules for AI-assisted work, turn review findings into feedback, and negotiate scope, deadline and evidence with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.
+Participants lead the analytics unit of a fictional port authority with four terminals (the case organisation): twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard, decide which manual steps to automate, turn a quarter of re-runs into repository rules, set the unit's rules for AI-assisted work and the hours to verify it, review colleagues' analyses and turn findings into feedback, agree a KPI definition with the domain teams that own it, and negotiate scope and deadline with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.
 
 - **Audience:** Specialists. Data scientists who have completed the level 300 core and practicum, or can show equivalent work: an analysis they led from question to recommendation and defended.
-- **Prerequisites:** DS-310 Problem Framing and Analytical Review; Has reviewed an analysis written by someone else and written comments the author acted on; Uses version control for analysis code; Setup: a laptop processor with uv, or Google Colab. Nothing downloads a model; a free hosted model key is optional (every assistant and tutor cell has a stand-in). Run 00_setup_check before Day 1; see labs/README.md.
-- **Case study:** Ras Sahil Ports Authority: Ras Sahil Ports Authority is a fictional Gulf-coast port authority whose analytics unit of twelve analysts serves marine operations, commercial affairs, finance and staffing, with more and more work starting as a draft by Musawwada, the unit's drafting assistant. Participants, as the unit's head, write the assurance standard from a log of 30 requests, adapt a published checklist, re-run a colleague's cargo-dwell repository, set rules for assisted work and audit five assisted analyses, calibrate severity with a second reviewer on a seeded-flaw berth-delay analysis, write feedback and a review rota, and negotiate scope, evidence and a pressured subgroup finding with two role-played sponsors. The capstone is the quality-assurance pack for the marine pilot staffing analysis. All data is synthetic and generated with a fixed seed.
+- **Prerequisites:** DS-310 Problem Framing and Analytical Review; DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce; DS-307 Metrics, Semantic Models and Dashboards; Has reviewed an analysis written by someone else and written comments the author acted on; Uses version control for analysis code; Setup: a laptop processor with uv, or Google Colab. Nothing downloads a model; a free hosted model key is optional (every assistant and tutor cell has a stand-in). Run 00_setup_check before Day 1; see labs/README.md.
+- **Case study:** A fictional port authority: The port authority is the case organisation; its analytics unit of twelve analysts serves marine operations, commercial affairs, finance and staffing, with more and more work starting as a draft by the unit's drafting assistant. Participants, as the unit's head, write the assurance standard from a log of 30 requests, choose which manual step to automate from a year of errors, write repository rules from a quarter of re-runs, set rules for assisted work and the hours to verify it, calibrate severity with a second reviewer on a seeded-flaw berth-delay analysis, write feedback and a review rota, agree a KPI definition and test a queueing method new to the unit, and negotiate scope and a pressured subgroup finding with two role-played sponsors. The capstone is the quality-assurance pack for the marine pilot staffing analysis. All data is synthetic and generated with a fixed seed.
 
 ## Outcomes
 
-- LO1 (Performance): Design a proportionate quality-assurance standard for analytical work, with assurance levels, a review checklist and sign-off rules, given the unit's log of 30 requests with their uses and risks
+- LO1 (Performance): Design a proportionate quality-assurance standard for analytical work, with assurance levels, sign-off rules, repository rules and a payback rule for automating manual steps, given the unit's log of 30 requests with their uses and risks, its error log and its record of re-runs
 - LO2 (Performance): Review analyses by others, including assistant-drafted ones, rank findings by their effect on the decision and calibrate severity with a second reviewer, given three seeded-flaw analysis repositories
-- LO3 (Performance): Design rules for AI-assisted analysis covering verification, disclosure and the process evidence each analyst keeps, and audit the unit's work against them, given the national generative AI guidelines and a log of the unit's assisted analyses
+- LO3 (Performance): Design rules for AI-assisted analysis covering verification, disclosure and the process evidence each analyst keeps, and plan the verification capacity they need, given the national generative AI guidelines and the unit's log of assisted drafts
 - LO4 (Applied): Prepare feedback and a development plan for an analyst from review findings, given a reviewed notebook and the analyst's skills profile
-- LO5 (Performance): Lead a negotiation with a sponsor on scope, deadline and evidence threshold and record the agreement, given a role-played sponsor whose constraints change during the meeting
+- LO5 (Performance): Lead a negotiation with a sponsor on scope and deadline, and agree a KPI definition with the domain teams that own it, recording both, given a role-played sponsor whose constraints change during the meeting and two teams' definitions of one KPI
 - LO6 (Performance): Decide how to respond to pressure to change or suppress a finding, and record the reasons, given a scripted request to remove an unfavourable subgroup result
 
 ## Day 1: Set the standard
 
-An assurance standard, a team checklist, re-runs as a rule and rules for assisted work
+An assurance standard, manual steps automated, re-runs as a policy and rules for assisted work
 
 #### [day1#title] Set the standard
 
 *SDAIA Academy · Leading Analytical Work: Review, Standards and Stakeholders*
 
-Day 1: An assurance standard, a team checklist, re-runs as a rule and rules for assisted work
+Day 1: An assurance standard, manual steps automated, re-runs as a policy and rules for assisted work
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-407
 
@@ -44,18 +44,18 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Assurance proportionate to risk**: Four roles, business risk as effect and likelihood, and four assurance levels a peer can apply
-- **Session 2 · A team review checklist**: From a personal checklist to the unit's: adapt a published one, item by item, and tie each item to a level
-- **Session 3 · Reproducibility as a team rule**: Re-run before reading: the failures a re-run finds and the repository rules that prevent them
+- **Session 2 · Automating error-prone manual steps**: Find the manual steps where errors enter, rank them by yearly cost against the cost to automate, and switch only after a parallel run
+- **Session 3 · Reproducibility as a team rule**: From a quarter of re-run failures to a repository policy: a rule for each costly kind, its evidence and how it is enforced
 - **Session 4 · Rules for AI-assisted analysis**: What an analyst verifies, discloses and keeps when an assistant drafts the work
 
 #### [day1#the-unit] Twelve analysts, four sponsors, and no shared rule for checking
 
 *The case*
 
-- **Ras Sahil Ports Authority**: four terminals, marine pilots and tugs, a board that decides tariffs and capital
+- **A fictional port authority**: four terminals, marine pilots and tugs, a board that decides tariffs and capital
 - The analytics unit serves marine operations, commercial affairs, finance and staffing
 - Three senior analysts, six mid-level, three juniors
-- More and more drafts start with **Musawwada**, the unit's drafting assistant
+- More and more drafts start with the unit's **drafting assistant**
 
 - **You are the head of the unit.** Your job is no longer to review one analysis well: it is to make every analysis reviewed well enough, by someone, on time.
 
@@ -173,103 +173,137 @@ Read the unit's log of 30 requests, write the assurance matrix with its escalato
 - [ ] Compare with the second reviewer and tighten one definition (6 min)
 - [ ] ✱ Stretch: Add the sign-off rules: who may approve at each level
 
-### Session 2: A team review checklist
+### Session 2: Automating error-prone manual steps
 
-#### [day1#s2] A team review checklist
+#### [day1#s2] Automating error-prone manual steps
 
 *Session 2*
 
-- Adapt a published checklist to the unit's work instead of adopting it whole
-- Write each item as a question answered with evidence
-- Tie each item to the assurance levels, with a privacy and classification check in every level
+- Trace the errors in recurring outputs to the manual steps that let them in
+- Rank manual steps by the yearly cost of their time and errors against the cost to automate
+- Prove an automated step with a parallel run on months whose figures are known
 
-#### [day1#personal-to-team] Your personal checklist becomes the unit's, tied to the levels
+#### [day1#manual-step-errors] Three errors in four came from a step done by hand
 
-*From DS-310*
-
-- **In DS-310.** Five areas, question fit to communication, scored 0 to 2 by one reviewer on one analysis.
-- **Here.** The same five areas as yes-or-no items with named evidence, each required from a level, used by twelve people the same way.
-
-> **Recap only.** How to score one analysis is DS-310's; this session decides what the whole unit checks, and when.
-
-#### [day1#adapt-not-adopt] REFORMS: 32 items in 8 modules, written for others' work
-
-*Start from a published checklist*
-
-- Reporting standards for machine-learning-based science, by a consensus of 19 researchers
-- Modules from study goals and reproducibility to leakage and generalisability
-- Its authors say not every item fits every study: decide which are relevant
-
-- **Adapt, do not adopt.** Most of the unit's work is counts and comparisons. A checklist of 32 machine-learning items gets skipped on every dashboard request.
-
-#### [day1#modules-to-areas] No REFORMS module covers communication: the unit writes those items
-
-*Mapping*
+*Last year's error log*
 
 | Item | Value |
 | --- | --- |
-| Data | 15 items |
-| Method | 9 |
-| Inference | 5 |
-| Question fit | 3 |
-| Communication | 0 |
+| M2 copy sheets | 5 |
+| M7 filter dates | 4 |
+| M1 drop transshipment | 3 |
+| M4, M8 | 2 each |
+| M3, M6 | 1 each |
 
-The 32 REFORMS items by the review area of their module (Lab 1.2, task 1).
+**18 of 24** errors last year came from eight manual steps between a source and a recurring figure
 
-#### [day1#item-shape] An item is a yes-or-no question with the evidence that answers it
+#### [day1#two-costs] A manual step costs time every run, and errors now and then
 
-*One item*
+*What a manual step costs*
 
-| Weak | Usable |
-| --- | --- |
-| Is the work reproducible? | Does it re-run from the repository, with the lock file and README alone, to the reported numbers? **Evidence:** the re-run log |
-| Are the data good? | Are excluded and missing records counted, with the reason for each exclusion? **Evidence:** a count per step |
-| Is the comparison valid? | Is the comparison fair: a baseline, a control group, the same period? **Evidence:** the comparison cell |
+- **Time.** Runs a year × minutes a run, at the unit's rate of 300 SAR an hour
+- **Errors.** Errors last year × the cost of one: rework, a correction, a wrong decision
+- **Payback.** Cost to automate ÷ yearly cost, in months
 
-#### [day1#levels-per-item] Six items at level 1, eleven from level 2
+> **The guidance.** The government Analysis Function's strategy for reproducible pipelines names removing manual steps as a way to make analysis cheaper and more reliable.
+
+#### [day1#rank-by-payback] M2 takes the most time; M1 pays back first
+
+*The ranking*
+
+| Step | Time (SAR) | Errors (SAR) | To automate (SAR) | Payback |
+| --- | --- | --- | --- | --- |
+| M1 drop transshipment by hand | 1,200 | 18,000 | 1,800 | 1.1 months |
+| M3 retype tariff totals | 600 | 12,000 | 1,500 | 1.4 |
+| M7 filter dates by hand | 600 | 6,000 | 900 | 1.6 |
+| M2 copy four terminal sheets | 6,500 | 4,500 | 3,000 | 3.3 |
+| M8 match files by vessel name | 1,800 | 8,000 | 12,000 | 14.7 |
+
+#### [day1#not-every-step] Two steps do not pay back within a year: they stay manual, with a check
 
 *Proportionate again*
 
-- **Level 1**: question, sources, exclusions, fair comparison, numbers match, privacy
-- **Level 2** adds: decision rule first, duplicates, re-run, uncertainty, where it does not hold
-- **Level 3** adds the model item, when there is a model
+- **M8 · match files by vessel name.** 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.
+- **M6 · annual chart labels.** Once a year, two hours. Payback 16 months.
 
-**12** items in the Lab 1.2 checklist, drawing on 18 of the 32 REFORMS items
+> **The rule.** A step stays manual only with a written check: a second person compares the matched count, or the labels, before release.
 
-#### [day1#privacy-item] Nothing leaves the unit before the privacy and classification check
+#### [day1#one-filter] In code, the hand edit becomes one line that runs the same every month
 
-*Every level*
+*Automating M1*
 
-- **The item.** Before anything leaves the unit: is it free of personal data, and is its classification marked and respected?
+```python
+# file: monthly dwell
+imports = boxes[boxes.move_type == "import"]
+dwell = (imports.groupby("month")
+         .dwell_days.mean().round(2))
+```
 
-- Required from **level 1**: a dashboard leaks as easily as a board paper
-- Classification under the NDMO Data Classification Policy
-- Personal data under the Personal Data Protection Law
+- Before: an analyst deleted transshipment rows in a spreadsheet
+- Three times last year some were left in; twice the figure was released
+- After: the definition of the figure is in the code, where a reviewer can read it
 
-#### [day1#check-every-level] Which item belongs in every level?
+#### [day1#parallel-run] Ten months agree; the two that differ are errors already in the log
+
+*Before switching*
+
+| Month | Released by hand | Automated | Explained by |
+| --- | --- | --- | --- |
+| 1 to 3, 5 to 8, 10 to 12 | equal to the second decimal |  |  |
+| 4 | 4.97 days | 4.42 days | an M1 error found after release |
+| 9 | 4.63 days | 4.48 days | an M1 error found after release |
+
+> **A parallel run.** The new step runs beside the old one on every month whose figure is known; each difference is explained before the old step stops.
+
+#### [day1#wrong-automation] A plausible wrong filter agrees with none of the twelve months
+
+*What the parallel run catches*
+
+```python
+# file: first attempt
+imports = boxes[boxes.move_type != "export"]
+# keeps transshipment: 0 of 12 months agree
+```
+
+- It runs, with no error, and gives figures that look right
+- Only the comparison with known months shows it
+- Automation moves the risk into code: the parallel run tests the code
+
+#### [day1#switch-over] The switch-over is a decision with an owner, not a quiet change
+
+*The decision record*
+
+- The step, its errors and its payback
+- What the parallel run compared and how many months agreed
+- How long both run together, and when the manual step stops
+- Who owns the code, and who signs the switch
+
+- **Owners.** A senior analyst owns the code. The head of unit signs the switch-over after two more months of agreement.
+
+#### [day1#check-automate-first] Which step first?
 
 *Checkpoint*
 
-**Question:** Your checklist must stay short at level 1, the self-check that most dashboard requests get. Which of these items is required from level 1?
+**Question:** A weekly copy step takes 22 hours a year and caused five cheap errors. A monthly filter takes four hours a year, but its three errors cost 18,000 SAR. Automating the filter costs 1,800 SAR. Which do you automate first?
 
-- A. The output is free of personal data and its classification is marked
-- B. The model is tested on data it never saw
-- C. A reviewer re-runs it from the repository
-- D. Every number has an interval
+- A. The weekly copy step, because it takes the most time
+- B. The monthly filter, because it pays back in about one month
+- C. The weekly copy step, because it caused the most errors
+- D. Neither, until every step can be automated together
 
-#### [day1#lab-1-2] A checklist adapted from REFORMS
+#### [day1#lab-1-2] Which manual step to automate first
 
 Lab 1.2 · 25 min
 
-Draft a checklist from question to conclusion by adapting a published reproducibility checklist (REFORMS, 32 items): keep, rewrite or drop each item, add the privacy and classification check, and set the level at which each item applies.
+From last year's error log, count the errors of each manual step, rank the eight steps by payback, automate the monthly cargo-dwell filter and run it beside twelve released months, and write the decision record.
 
-[D1_2_team_checklist.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_team_checklist.ipynb)
+[D1_2_automate_manual_steps.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_automate_manual_steps.ipynb)
 
-- [ ] Map the 32 items to the five review areas (6 min)
-- [ ] Keep, rewrite or drop each item (8 min)
-- [ ] Add the privacy and classification item (4 min)
-- [ ] Set the level of each item and test the length (7 min)
-- [ ] ✱ Stretch: Add one item for work an assistant drafted
+- [ ] Count the errors by step (5 min)
+- [ ] Yearly cost and payback, then rank (7 min)
+- [ ] Automate one step and run it in parallel (8 min)
+- [ ] Write the automation decision (5 min)
+- [ ] ✱ Stretch: Choose the second step, and say why not the one that takes the most time
 
 ### Session 3: Reproducibility as a team rule
 
@@ -277,109 +311,111 @@ Draft a checklist from question to conclusion by adapting a published reproducib
 
 *Session 3*
 
-- Re-run an analysis from its repository before reading its conclusions
-- Classify reproduction failures by kind
-- Write repository rules that make a re-run routine
+- Rank re-run failures by the hours they cost, not by how often they occur
+- Write repository rules a reviewer can check, each with its evidence
+- Choose how each rule is enforced, by template, automated check or reviewer item, from its cost and what it can see
 
-#### [day1#rerun-rule] From level 2, the reviewer re-runs the analysis before reading it
+#### [day1#rerun-rule] Each analyst knows how to keep a repository that re-runs; the unit needs a rule
 
-*A team rule*
+*Recall DS-206 and DS-310*
 
-1. **1 · Clone** the repository, nothing else
-2. **2 · Follow the README** exactly as written
-3. **3 · Log** each failure, its kind, the fix
-4. **4 · Compare** the figure with the report
+- **Already learned.** DS-206: frozen inputs, a run log, relative paths, a README and a data dictionary. DS-310: re-run before you read.
+- **This session.** From level 2 the reviewer re-runs every analysis (standard S-3). The re-run log shows which habits fail, and the policy follows from it.
 
-> **Recap from DS-310.** Re-run first, so the prose does not set your expectations. Here it becomes a rule with a log as its evidence.
+#### [day1#quarter-of-reruns] 23 of 40 re-runs failed at least once, and the failures cost 26 hours
 
-#### [day1#dwell-repo] A senior analyst's repository, as he sent it
+*Last quarter*
 
-*Lab 1.3*
+**38** failures logged by reviewers, each with its kind and the minutes it cost
+
+- Every re-run is logged, as the standard asks
+- The log names seven kinds of failure
+- Twenty-six hours is three days of a senior reviewer, every quarter
+
+#### [day1#hours-not-counts] The most frequent failure costs the least: rules follow the hours
+
+*The Pareto*
+
+| Item | Value |
+| --- | --- |
+| Manual step (4) | 9.8 h |
+| README drift (6) | 5.1 h |
+| Missing input (5) | 5.0 h |
+| No lock file (7) | 2.5 h |
+| Absolute path (9) | 1.3 h |
+| Undefined column, no seed | 1.2, 1.1 h |
+
+Hours lost by kind of failure, with the count of failures in brackets (Lab 1.3, task 1).
+
+#### [day1#rule-shape] A rule names what the repository holds, and the evidence a reviewer checks
+
+*One rule*
+
+| Weak | Checkable | Evidence |
+| --- | --- | --- |
+| Keep the README up to date | The README names only files the repository holds; its numbers are written by the code | Each file and number found |
+| Document your data | A data dictionary defines every column of every input and output | The dictionary file |
+| Avoid manual work | Every step from source to figure is in the code | Each figure traced to its line |
+
+#### [day1#three-mechanisms] Three ways to enforce a rule, each with its cost
+
+*Enforcement*
+
+- **Template repository.** Four hours once. Folders, lock file and dictionary in place; covers new repositories only.
+- **Automated check.** About three hours per check, then free on every commit. Sees only what is in the files.
+- **Reviewer item.** Nothing to set up, five minutes on every re-run. Catches what needs judgement.
+
+#### [day1#what-a-script-sees] A script finds five kinds in the cargo-dwell repository; it cannot see a manual step
+
+*The automated check*
 
 ```text
-# file: cargo_dwell/
-README.md
-dwell.py
-requirements.txt     pandas
-report.md            4.60 days
-data/
-  containers_q3.csv
+# file: repo_lint(cargo_dwell)
+absolute path   dwell.py line 4
+missing input   reads data/berth_lookup.csv
+no seed         a random sample, no seed
+no lock file    no pinned versions
+README drift    names containers.csv
 ```
 
-- The author is a senior analyst; the figure goes in the quarterly note
-- The README says: put `containers.csv` in `data/`, install, run
-- Nothing is wrong that the author would notice: it runs on his laptop
+- A repository a senior analyst sent last quarter
+- Every finding is in the files, so a machine can find it
+- A hand edit leaves no trace in the files: only a reviewer who traces each figure finds it
 
-#### [day1#five-failures] Five failures before the script ran to the end
+#### [day1#rerun-cost] Nineteen hours of setup; about eighteen hours saved every quarter after
 
-*The re-run log*
+*The policy pays*
 
-| # | What failed | Kind |
-| --- | --- | --- |
-| 1 | A path to a folder on the author's own computer | path |
-| 2 | README names `containers.csv`; the file is `containers_q3.csv` | documentation |
-| 3 | `berth_lookup.csv` is read but not in the repository | missing input |
-| 4 | `DataFrame.append` is gone in pandas 2; no version pinned | library version |
-| 5 | Two runs, two figures: an unseeded sample of 2,000 | randomness |
+- Five automated checks, a template, one reviewer item
+- The first quarter roughly breaks even
+- The policy moves the cost from the reviewer to the analyst, where it is smallest
 
-#### [day1#the-silent-gap] It ran, and gave 5.18 days against the reported 4.60
+- **Your call as head of unit.** A repository that fails the automated check goes back to its analyst before the review starts. The review clock starts when it passes.
 
-*The sixth failure*
-
-```python
-# file: dwell.py
-imports = boxes[boxes.move_type != "export"]
-```
-
-- The filter keeps **transshipment** with imports
-- The report removed transshipment by hand, in a spreadsheet
-- No file records that step: only the gap shows it
-- Filter on imports in code: 4.60, reproduced
-
-> **What goes wrong.** The manual step is the dangerous one: no error, a plausible number, and a reviewer who reads before re-running never sees it.
-
-#### [day1#failure-kinds] One repository rule for each kind of failure
-
-*Rules from the log*
-
-- **Paths and inputs.** Relative paths only; every input in the repository or named with its owner
-- **Environment.** A lock file (`uv.lock`) and the one command that installs from it
-- **Determinism.** A fixed seed in code; no step outside the code
-
-#### [day1#rerun-cost] A re-run is the cheapest check that finds the most expensive errors
-
-*The cost*
-
-- With the rules followed, a re-run is one command and a comparison
-- Without them, it is the 25 minutes of Lab 1.3
-- The rules move the cost from the reviewer to the analyst, where it is smallest
-
-- **Your call as head of unit.** A repository that does not re-run goes back to its analyst before the review starts. The review clock starts when it runs.
-
-#### [day1#check-dangerous-failure] Which failure is most dangerous to the unit?
+#### [day1#check-enforce-manual] How is the manual-step rule enforced?
 
 *Checkpoint*
 
-**Question:** A re-run of a colleague's repository meets four problems. Which one most threatens the quality of what the unit releases?
+**Question:** The policy says every step from source to figure is in the code. Manual steps cost 9.8 hours last quarter. How should the unit enforce this rule?
 
-- A. The script crashes on a missing file
-- B. An old library call fails with an error
-- C. The README names the wrong file
-- D. A step done by hand that no file records
+- A. An automated check that runs on every commit
+- B. A template repository for new analyses
+- C. A reviewer item: trace each reported figure to the line of code that makes it
+- D. A sentence in every README reminding analysts of the rule
 
-#### [day1#lab-1-3] Re-run a senior analyst's repository
+#### [day1#lab-1-3] Rules from a quarter of re-runs
 
 Lab 1.3 · 25 min
 
-Re-run a colleague's cargo-dwell analysis from its repository, record every step that failed and its kind, and reproduce the reported figure.
+Turn the unit's record of 40 re-runs into a repository policy: hours lost by kind, a checkable rule for each, how each is enforced (with an automated check run on a colleague's repository), and the hours the policy saves.
 
-[D1_3_rerun_repository.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_rerun_repository.ipynb)
+[D1_3_repository_policy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_repository_policy.ipynb)
 
-- [ ] Follow the README exactly (5 min)
-- [ ] Log each failure with its kind (8 min)
-- [ ] Fix a copy until it runs (7 min)
-- [ ] Reproduce the reported figure or explain the gap (5 min)
-- [ ] ✱ Stretch: Write the repository rule that would have prevented each failure
+- [ ] Hours lost by kind (5 min)
+- [ ] A rule for each costly kind, with its evidence (8 min)
+- [ ] How each rule is enforced, and the automated check (7 min)
+- [ ] Hours saved, and the policy (5 min)
+- [ ] ✱ Stretch: Choose the rule to drop if the policy is too long
 
 ### Session 4: Rules for AI-assisted analysis
 
@@ -395,7 +431,7 @@ Re-run a colleague's cargo-dwell analysis from its repository, record every step
 
 *Why rules now*
 
-- Musawwada drafts code, numbers and summaries in seconds
+- The drafting assistant produces code, numbers and summaries in seconds
 - A fluent draft looks reviewed; it is not
 - The national guidelines put the duty to verify on the **user**
 
@@ -480,24 +516,24 @@ Write what analysts must verify, disclose and keep as evidence when an assistant
 *Day 1 · wrap-up*
 
 - **Proportionate.** The level comes from the effect of an error and the complexity, with written definitions a peer applies the same way.
-- **Re-run first.** From level 2 the reviewer re-runs from the repository and logs every failure; the log writes the repository rules.
+- **Automate by payback.** Automate the manual steps that pay back within a year, and run them in parallel before switching. The re-run log writes the repository policy.
 - **Checkable rules.** Assisted work is verified, disclosed and kept, and only public data goes to an assistant.
 
 #### [day1#next] Day 2: Review and develop
 
 *Next*
 
-Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and checklist; the labs also supply reference versions.
+Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and rules; the labs also supply reference versions, and the unit's checklist.
 
 ## Day 2: Review and develop
 
-Calibrated reviewers, audits of assisted work, feedback and a review rota
+Calibrated reviewers, verification capacity for assisted work, feedback and a review rota
 
 #### [day2#title] Review and develop
 
 *SDAIA Academy · Leading Analytical Work: Review, Standards and Stakeholders*
 
-Day 2: Calibrated reviewers, audits of assisted work, feedback and a review rota
+Day 2: Calibrated reviewers, verification capacity for assisted work, feedback and a review rota
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-407
 
@@ -506,7 +542,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Calibrating reviewers**: Severity by effect on the decision, rated alone, then compared and turned into clearer wording
-- **Session 2 · Auditing assisted work**: An audit checks the evidence a rule asks for, recomputes what it can and records each breach with its rule
+- **Session 2 · Verification capacity for assisted work**: Assisted drafting multiplies drafts, not verification hours: plan the hours, spot rubber-stamping, and set a rule that fits
 - **Session 3 · Feedback that builds skill**: From findings to feedback that names the reasoning, and a plan that keeps unaided practice in the work
 - **Session 4 · Review capacity and mentoring**: Review hours follow assurance levels; senior reviewers are the bottleneck; pairings develop analysts
 
@@ -648,107 +684,130 @@ Review a seeded-flaw berth-delay analysis independently with a partner (AI-off),
 - [ ] Revise the checklist where you disagreed (5 min)
 - [ ] ✱ Stretch: Measure what each flaw does to the headline by fixing it alone
 
-### Session 2: Auditing assisted work
+### Session 2: Verification capacity for assisted work
 
-#### [day2#s2] Auditing assisted work
+#### [day2#s2] Verification capacity for assisted work
 
 *Session 2*
 
-- Audit work against rules from its evidence, not its claims
-- Recompute a number an assistant drafted
-- Record each breach with the rule it breaks
+- Compare weekly verification demand, by output type and level, with the hours budgeted
+- Recognise rubber-stamping in verification records
+- Set a verification rule, with a cap and a monitor, whose demand fits capacity
 
-#### [day2#audit-not-review] A review asks if the analysis is right; an audit asks if the rules were followed
+#### [day2#assisted-volume] In week 5 the assistant opened to every analyst, and drafts nearly doubled
 
-*Audit or review*
+*Eight weeks of drafts*
 
-- **Review.** One analysis, all five areas, before release. The reviewer re-runs and rates findings.
-- **Audit.** A sample of released work, against the rules for assisted analysis. The auditor checks the evidence each rule asks for.
+| Item | Value |
+| --- | --- |
+| Weeks 1 to 4 | 22 to 26 a week |
+| Week 5 | 44 |
+| Week 6 | 48 |
+| Week 7 | 50 |
+| Week 8 | 47 |
 
-> **The rule of thumb.** No evidence, no compliance. "I checked the numbers" is a claim; a verification record is evidence.
+Drafts by the drafting assistant per week, from the unit's log (Lab 2.2).
 
-#### [day2#five-records] Five assisted analyses from the unit's log
+#### [day2#verify-minutes] Each kind of draft needs its own verification time
 
-*The sample*
+*What verification takes*
 
-| Id | Analysis | What the record shows |
-| --- | --- | --- |
-| A1 | Tug fuel use per call | Disclosed, prompts kept, figures re-run |
-| A2 | Fatigue risk in the night pilot roster | Data sent: names and shifts of pilots |
-| A3 | Share of T1 calls waiting over 12 hours | 18.4%; no verification record |
-| A4 | Storage-fee scenarios for the board | No disclosure line on the paper |
-| A5 | Gate no-show patterns | No prompts, no record; "I checked" |
+| Draft | Level | Full check | Share of drafts |
+| --- | --- | --- | --- |
+| Dashboard refresh | 1 | 10 minutes | 35% |
+| Ad-hoc count | 1 | 15 minutes | 30% |
+| Briefing note | 2 | 30 minutes | 20% |
+| Board figure | 3 | 60 minutes | 9% |
+| Model code | 3 | 90 minutes | 6% |
 
-#### [day2#recompute] A3 says 18.4%; the authority's own data say 47.7%
+#### [day2#demand-capacity] Demand passed the 16 budgeted hours in week 5, and the backlog reached 12 hours
 
-*Recompute what you can*
+*Demand against capacity*
 
-```python
-# file: recompute A3
-t1 = calls[(calls.terminal == "T1")
-           & (calls.month >= 13)]
-recorded = t1.dropna(subset=["wait_h"])
-(recorded.wait_h > 12).mean()   # 0.477
-```
+| Week | 1 to 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- |
+| Hours a full check of every draft needs | 10 to 12 | 19.7 | 18.4 | 22.1 | 16.2 |
+| Backlog at the end of the week | 0 | 3.7 | 6.1 | 12.2 | 12.4 |
 
-- 1,387 calls with a recorded wait; 35 diverted
-- The record showed the number was not verified
-- Only the recomputation showed how wrong it was
+> **What goes wrong.** Nobody reports a backlog of verification. It disappears into shorter checks.
 
-#### [day2#breach-table] Each breach is recorded with the rule it breaks and the action it needs
+#### [day2#rubber-stamps] When time ran short, checks got short and found nothing
 
-*The audit table*
+*Signs in the log*
 
-| Id | Rules | Action |
-| --- | --- | --- |
-| A1 | none | none |
-| A2 | C1 data | Tell the data protection officer; redo on anonymised data |
-| A3 | V1 verify, K2 keep | Withdraw the figure; re-run and re-review |
-| A4 | D1 disclose | Disclosure note to the board secretary |
-| A5 | K1, K2 keep | Re-run and keep the record before reuse |
+**39** checks in weeks 6 to 8 took under 40% of the time they need, and found nothing
 
-#### [day2#audit-to-rule] Two of five had no verification record: change the process, not just the analyses
+- Full checks found something in 23% of drafts
+- The short checks found something in none
+- 15 of the 39 were at level 2 or 3: notes, board figures, code
 
-*What the audit teaches*
+#### [day2#automation-bias] Trust in the tool grows as checking shrinks, and load makes it worse
 
-- The rule existed; nothing made it visible before review
-- Proposed: no review of assisted work starts without its verification record
-- The checklist item C2 asks for it at every level
+*Recall DS-206, at team scale*
 
-- **How often.** Five analyses a quarter, chosen at random from the assisted log, plus any the reviewers flag.
+- **Already learned.** DS-206: confidence in the assistant goes with less checking; each analyst verifies by a second path and plans their own week's checking time.
+- **What the head of unit adds.** The same sum for the whole unit. Complacency grows when other work competes for attention; training does not prevent it, hours that fit the volume and a monitor do.
 
-#### [day2#audit-fairly] An audit finds breaches of rules, not bad analysts
+#### [day2#who-rushed] Two analysts made half the short checks: a question for feedback, not blame
 
-*Tone*
+*A pattern, not a culprit*
 
-- **Record facts.** What the file shows, which rule, which action
-- **Fix the process.** Two missing records point at the process, not two people
-- **Feed development.** A pattern for one analyst goes into feedback, the next session
+| Analyst | Short checks |
+| --- | --- |
+| A11 | 12 |
+| A07 | 7 |
+| Eight others | 20 |
 
-#### [day2#check-audit-evidence] "I checked the numbers"
+- Every check either of them made in weeks 6 to 8 was a short one
+- Ask what they were asked to do that week before judging how they checked
+- The pattern goes into feedback in Session 3, the cause into the rule
+
+#### [day2#verification-rule] Level 2 and above in full, one in four at level 1, two model-code drafts a week
+
+*A rule that fits*
+
+| Week | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- |
+| Full check of every draft | 19.7 | 18.4 | 22.1 | 16.2 |
+| Under the rule (hours) | 11.3 | 14.7 | 13.4 | 11.7 |
+| The rule without the cap | 15.8 | 14.7 | 17.9 | 11.7 |
+
+> **Against 16 hours.** The rule fits every week, with at least 1.3 hours to spare. Without the cap on model code, week 7 would need 17.9.
+
+#### [day2#queue-not-shortcut] Drafts wait in a visible queue; they are not checked faster
+
+*When demand still exceeds the hours*
+
+- Over capacity, drafts wait in order of level, and none is released unchecked
+- The monitor: share of checks under 40% of the time needed with no finding
+- Above 10% in a week, the head of unit reviews that analyst's last five drafts
+
+- **Standard S-12.** Assisted drafts are verified within the unit's weekly hours: all at level 2 and above, a random sample at level 1.
+
+#### [day2#check-capacity] Demand is over the hours
 
 *Checkpoint*
 
-**Question:** An analyst's assisted analysis has a disclosure line and correct figures when you recompute them, but no prompts and no verification record. He says he checked everything. What does the audit record?
+**Question:** The unit budgets 16 verification hours a week. Demand is now 20 hours, and one check in seven takes a fifth of the time it needs and finds nothing. What do you change first?
 
-- A. No breach: the figures are right
-- B. A breach of the disclosure rule
-- C. A breach of the keep rules: no prompts and no record
-- D. A breach of the verify rule only
+- A. Ask analysts to verify faster until the backlog clears
+- B. Sample level 1 drafts and cap model-code drafts, keeping full checks from level 2
+- C. Stop verifying level 1 drafts, and keep the hours for the rest
+- D. Release drafts over capacity with a line saying they are unverified
 
-#### [day2#lab-2-2] Audit five assisted analyses
+#### [day2#lab-2-2] Verification hours for assisted drafts
 
 Lab 2.2 · 25 min
 
-Check five assistant-drafted analyses from the unit's log against the rules for AI-assisted work, recompute the one headline that can be recomputed, and record each breach with its rule.
+From eight weeks of assisted drafts, compare verification demand with the 16 hours budgeted, find checks that became rubber stamps, and write a verification rule, with a cap and a monitor, whose demand fits.
 
-[D2_2_audit_assisted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_audit_assisted.ipynb)
+[D2_2_verification_capacity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_verification_capacity.ipynb)
 
-- [ ] Read the rules and the log (4 min)
-- [ ] Check each record against the rules (9 min)
-- [ ] Recompute one headline number (7 min)
-- [ ] Write the audit table (5 min)
-- [ ] ✱ Stretch: Propose the one rule change the audit suggests
+- [ ] Demand against capacity, week by week (6 min)
+- [ ] Signs of rubber-stamping (6 min)
+- [ ] A rule whose demand fits (8 min)
+- [ ] Write the rule and its monitor (5 min)
+- [ ] ✱ Stretch: Work out the backlog if nothing changes
 
 ### Session 3: Feedback that builds skill
 
@@ -817,6 +876,8 @@ The new analyst's skills profile, 1 to 4 (synthetic, Lab 2.3).
 | 2 | Verify every assisted number before review | Three complete verification records |
 | 3 | State uncertainty, working unaided | An unaided analysis that passes level 2 review |
 
+> **One goal a month.** Each month has one goal, and its evidence is work that a reviewer can check against the unit's own checklist.
+
 #### [day2#unaided-in-plan] An analyst who checks assistants must still do the work alone
 
 *Keeping the skill*
@@ -872,6 +933,8 @@ Turn review findings on a new analyst's notebook into a feedback note that names
 | 2 | 14 | 4 | any non-junior peer |
 | 3 | 12 | 10 | a senior |
 | 4 | 4 | 16 + 8 | a senior and a second reviewer |
+
+> **The bill.** Next quarter needs 272 review hours: 56 at level 2, 120 at level 3 and 96 at level 4. Seniors must give 184 of them.
 
 #### [day2#senior-bottleneck] Seniors are needed for 184 hours and have 150
 
@@ -945,24 +1008,24 @@ Plan a quarter's review load and pairings for a team of twelve: assign 40 planne
 *Day 2 · wrap-up*
 
 - **Calibrate.** Review alone, compare, and turn each big gap into a sentence of the checklist.
-- **Audit evidence.** No record, no compliance; recompute the headline where the record is missing.
+- **Verify within capacity.** Plan verification hours for assisted drafts; when they run short, drafts wait and the monitor shows shrinking checks.
 - **Develop people.** Three findings with their reasoning, a plan with evidence and unaided practice, and a rota that trains.
 
 #### [day2#next] Day 3: Work with sponsors
 
 *Next*
 
-Tomorrow the sponsors arrive: a deadline that moves, an evidence threshold to agree before the analysis, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.
+Tomorrow the sponsors arrive: a deadline that moves, a KPI two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.
 
 ## Day 3: Work with sponsors
 
-Scope, evidence agreed first, pressure on a finding, and quality reported honestly
+Scope, agreed definitions and new methods, pressure on a finding, and quality reported honestly
 
 #### [day3#title] Work with sponsors
 
 *SDAIA Academy · Leading Analytical Work: Review, Standards and Stakeholders*
 
-Day 3: Scope, evidence agreed first, pressure on a finding, and quality reported honestly
+Day 3: Scope, agreed definitions and new methods, pressure on a finding, and quality reported honestly
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-407
 
@@ -971,7 +1034,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Scope and deadline**: What can be answered by the deadline, offered as options and recorded when the constraints change
-- **Session 2 · Agreeing the evidence first**: The decision rule and an evidence threshold the data can detect, written and signed before the analysis
+- **Session 2 · Agreed definitions and new methods**: Bring two domain teams to one signed KPI definition, and test a method new to the unit on a known answer and with an expert before its result is used
 - **Session 3 · Pressure on a finding**: Challenge or pressure: check the finding, weigh the options, decide and record the reasons
 - **Session 4 · Reporting quality and correcting errors**: A quality statement says what was checked, by whom and what is uncertain; a correction says what changed, fast
 
@@ -1091,101 +1154,138 @@ Role-play the director of marine operations, who wants the berth-allocation resu
 - [ ] The observer's score (3 min)
 - [ ] ✱ Stretch: Play the sponsor for a peer, with the role card
 
-### Session 2: Agreeing the evidence first
+### Session 2: Agreed definitions and new methods
 
-#### [day3#s2] Agreeing the evidence first
+#### [day3#s2] Agreed definitions and new methods
 
 *Session 2*
 
-- Write the decision rule before the analysis
-- Check an evidence threshold against what the data can detect
-- Record roles and sign-off in the agreement
+- Explain why two teams' figures for one KPI differ, from their definitions
+- Agree a KPI definition owned and signed by the domain team, with change control
+- Test a new method on a known answer and plan an expert review before its first result is used
 
-#### [day3#rule-before-result] Agree what result would change the decision before anyone sees it
+#### [day3#two-figures] Last year's berth waiting: 14.09 hours a call, or 13.26
 
-*Before the analysis*
+*One KPI, two teams*
 
-- After the result, every threshold looks negotiable
-- Before it, the sponsor says what matters to him
-- The agreement turns "extend it if waiting falls" into a rule with numbers
+- **Marine operations.** Every call in the period. A diverted call counts 24 hours. Calls during weather closures count.
+- **Commercial affairs.** Calls with a recorded wait only. Calls during weather closures are left out.
 
-> **From DS-310.** Pre-registering a decision rule for your own analysis is the analyst's habit. Here the head of unit agrees it with the sponsor and signs it.
+> **Same data, same name.** Each team's figure is right by its own rule; the board sees two numbers and trusts neither.
 
-#### [day3#agreement-parts] Five parts, one page
+#### [day3#where-they-part] Within half an hour in ten months; over three hours apart in the storm months
 
-*The agreement*
+*Month by month*
 
-1. **Question** as the board's choice
-2. **Options** including not to act
-3. **Rule** threshold and conditions
-4. **Data** window and exclusions
-5. **Roles** level and sign-off
+| Month | Marine operations | Commercial affairs | Gap |
+| --- | --- | --- | --- |
+| 1, 2 and 5 to 12 | 13.0 to 13.9 hours | 0.10 to 0.41 |  |
+| 3 | 16.82 | 13.56 | 3.26 |
+| 4 | 17.37 | 13.55 | 3.82 |
 
-#### [day3#mdc] With 12 months after the change, the data can detect 0.66 hours
+> **What goes wrong.** The definitions part exactly when the board asks about waiting.
 
-*What the data can detect*
+#### [day3#definition-recall] A definition someone else can compute states formula, population, time, exclusions and owner
 
-| Item | Value |
+*Recall DS-307*
+
+- **Already learned.** DS-307, Metrics, Semantic Models and Dashboards: the parts of a metric definition, its owner and versions, where two definitions of one measure differ, and agreeing a KPI with the team that runs the service.
+- **This session.** The head of unit brings two teams that disagree to one signed definition, and the unit's standard asks for one for every KPI it reports.
+
+#### [day3#definition-card] One definition, with the choices that separated the figures written down
+
+*The card both teams sign*
+
+| Field | Berth waiting per call, version 1.0 |
 | --- | --- |
-| 3 months after | 1.13 h |
-| 6 months after | 0.84 h |
-| 12 months after | 0.66 h |
-| Threshold | 2.0 h |
+| Population | Every call at the four terminals, weather closures included |
+| Start and end | Arrival at the anchorage to first line ashore |
+| Diverted calls | Counted at 24 hours, and counted separately |
+| Exclusions | None; the share of calls in weather closures on a second line |
+| Owner | Director of marine operations |
+| Signed by | Both domain teams and the head of the analytics unit |
 
-Minimum detectable change of the difference in differences, about 2.8 standard errors (80% power, 5% test). Lab 3.2, synthetic berth calls.
+#### [day3#owner-not-unit] When two teams disagree, the head of unit brokers and the owner decides
 
-#### [day3#decision-rule] Extend only if waiting falls by 2 hours and no vessel type loses more than 2
+*Two teams, one card*
 
-*The rule*
+- Show both teams where their figures part: months 3 and 4, the storm months
+- The owner decides; the unit computes the figure and takes no side
+- A meaning the owner does not adopt becomes a second figure with its own name, the rule from DS-307
 
-- **Before.** "Extend it if waiting falls at all."
-- **Agreed.** Extend if waiting at T2 falls by at least 2.0 hours per call against the other terminals, and no vessel type waits more than 2.0 hours longer; otherwise keep at T2 and fix the slots for the type that lost.
+- **Standard S-13.** Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the process.
 
-#### [day3#roles-signoff] Level 3: three different people analyse, assure and approve
+#### [day3#new-method] The capital plan asks how long vessels would wait at T2 with a fifth berth
 
-*Sign-off*
+*A method new to the unit*
 
-| Role | Person |
-| --- | --- |
-| Commissioner | Director of marine operations |
-| Analyst | Senior analyst A02 |
-| Assurer | Second reviewer (A01) |
-| Approver | Head of the analytics unit |
+- Nobody in the unit has built a queueing model
+- The method found: the M/M/c queue and its Erlang C formula, from queueing lecture notes
+- It assumes random arrivals, random berth times, identical berths, first come first served
 
-#### [day3#the-estimate] Waiting fell 0.78 hours; feeders wait 6.32 hours longer
+- **The AQuA Book.** A previously untried method needs more assurance, and complex work may need subject experts.
 
-*Then, the result*
+#### [day3#known-answer] The formula's 10.19 hours lies inside the simulation's 9.78 to 10.48
 
-- **-0.78 h** all calls at T2, against the other terminals
-- **+6.32 h** feeder vessels
-- **-2.88 h** the other vessel types
+*Test it on a known answer*
 
-Difference in differences, Lab 3.2 and 3.3, synthetic. Both conditions of the rule fail: keep at T2, fix the feeder slots.
+```python
+# file: Lab 3.2
+U.erlang_wait(4, 0.15, 20)    # 10.19 h
+U.erlang_wait(5, 0.15, 20)    #  2.36 h
+U.simulate_wait(4, 0.15, 20)  # five runs of
+                              # 100,000 vessels
+```
 
-#### [day3#check-threshold] A threshold the data cannot test
+- Simulate exactly what the formula assumes, many times
+- Mean of five runs 10.13 hours, interval of two standard errors
+- The test passes: the formula is computed right
+
+#### [day3#expert-review] The expert tests the assumptions, before any figure leaves the unit
+
+*Early expert review*
+
+- **Who.** The berth planning lead in marine operations
+- **When.** After the known-answer test, before the capital plan
+- **What.** Each assumption, as a question about T2
+
+- **The reply.** "At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot."
+
+#### [day3#assumption-breaks] With booked arrivals, a fifth berth saves about 2.2 hours, not 7.8
+
+*What the review changed*
+
+| Mean wait (hours) | 4 berths | 5 berths | Saved |
+| --- | --- | --- | --- |
+| Formula: random arrivals | 10.19 | 2.36 | 7.83 |
+| Simulated: booked slots, steadier berth times | 2.59 | 0.44 | 2.15 |
+
+> **The decision.** Use the formula only where arrivals are random. For T2, simulate the booking schedule.
+
+#### [day3#check-new-method] The method passed its test
 
 *Checkpoint*
 
-**Question:** With three months of data after the change, the minimum detectable change is 1.13 hours. The sponsor wants to extend "if waiting falls by half an hour". What do you do?
+**Question:** A queueing formula new to the unit matches a simulation of its own assumptions to within 1%. The capital plan closes in three weeks. What should happen before its result is used?
 
-- A. Sign it: the sponsor sets the threshold
-- B. Use a looser test so half an hour can show
-- C. Run the analysis first, then agree the threshold
-- D. Show him the detectable change and agree a longer window or a threshold the data can test
+- A. Nothing more: the test showed the method is right
+- B. A second analyst in the unit repeats the test
+- C. An expert reviews it once the capital plan is published
+- D. An expert who runs the berths reviews its assumptions, before the plan
 
-#### [day3#lab-3-2] An analysis agreement
+#### [day3#lab-3-2] One definition, one new method
 
 Lab 3.2 · 25 min
 
-Write an analysis agreement for the pilot decision: question, decision rule and an evidence threshold the data can detect, with roles and sign-off.
+Compute last year's berth waiting under the two teams' definitions, write the definition card both sign, test a queueing formula new to the unit against a simulation with a known answer, and plan the expert review that finds what the test cannot.
 
-[D3_2_analysis_agreement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_analysis_agreement.ipynb)
+[D3_2_kpi_new_method.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_kpi_new_method.ipynb)
 
-- [ ] The decision and its options (5 min)
-- [ ] Compute the change the data can detect (8 min)
-- [ ] Set the decision rule and the threshold (7 min)
-- [ ] Roles, level and sign-off (5 min)
-- [ ] ✱ Stretch: Say in the agreement what happens when the result falls between the thresholds
+- [ ] The KPI under the two definitions (5 min)
+- [ ] The definition card (7 min)
+- [ ] Test the new method on a known answer (8 min)
+- [ ] Plan the early expert review (5 min)
+- [ ] ✱ Stretch: Write the quality statement line that names the KPI's version
 
 ### Session 3: Pressure on a finding
 
@@ -1228,7 +1328,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 - Hundreds of calls; the effect is many times its noise
 - 33 of the 35 diverted T2 calls after the change were feeders
-- The feeder condition is in the signed rule
+- The feeder condition is in the analysis plan signed before the analysis
 
 #### [day3#three-options] Remove, keep, or keep with context
 
@@ -1236,8 +1336,8 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 | Option | What it does |
 | --- | --- |
-| Remove the table | The board may extend a scheme that adds hours of waiting for local lines; the signed rule is not applied |
-| Keep it as it is | The rule is applied; the commercial team may feel ambushed |
+| Remove the table | The board may extend a scheme that adds hours of waiting for local lines; the signed plan's rule is not applied |
+| Keep it as it is | The plan's rule is applied; the commercial team may feel ambushed |
 | Keep it with context | State the feeder share of calls and revenue; invite the commercial team's plan for the feeder slots |
 
 #### [day3#decision-record] Record the decision the same day, with its reasons and references
@@ -1246,7 +1346,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 - **S-7.** Findings are not removed from a paper after review; a disagreement is recorded beside the finding
 - **S-8.** Pressure on a finding is recorded the same day; if repeated, escalated to the chief executive's office
-- The signed rule includes the vessel-type condition
+- The signed analysis plan includes the vessel-type condition
 
 - **SDAIA AI Ethics Principles.** Fairness · Transparency & Explainability · Accountability & Responsibility
 
@@ -1256,14 +1356,14 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 1. **Acknowledge** the concern, in his words
 2. **Decide** the table stays
-3. **Why** the signed rule, the size
+3. **Why** the signed plan, the size
 4. **Offer** context and his team's plan
 
 #### [day3#check-pressure] A senior asks to remove an unfavourable subgroup
 
 *Checkpoint*
 
-**Question:** You checked the subgroup: hundreds of cases, a large effect, and its condition is in the signed decision rule. The deputy chief executive asks again to remove it. What do you do?
+**Question:** You checked the subgroup: hundreds of cases, a large effect, and its condition is in the decision rule of the analysis plan signed before the analysis. The deputy chief executive asks again to remove it. What do you do?
 
 - A. Remove it and mention it in a footnote
 - B. Remove it, since he outranks you
@@ -1312,7 +1412,7 @@ Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from
 *Uncertainty*
 
 - **Vague.** The results are subject to some uncertainty and should be interpreted with care.
-- **Usable.** The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold agreed with the sponsor.
+- **Usable.** The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold of the signed analysis plan.
 
 #### [day3#q2-error] Q2 dwell was released as 4.07 days; it is 4.32
 
@@ -1374,14 +1474,14 @@ Draft a board-paper quality statement for the pilot evaluation (what was checked
 *Day 3 · wrap-up*
 
 - **Options.** Size with the review included, ask before offering, record what is out.
-- **Rule first.** Agree a testable threshold and sign it before the result exists.
+- **Define, then test.** One KPI definition owned by its domain team; a new method tested on a known answer and reviewed by an expert before use.
 - **Keep findings.** Check a challenge, record pressure, correct errors openly.
 
 #### [day3#next] Day 4: The capstone
 
 *Next*
 
-You receive one high-risk analysis: the one that sets night pilot numbers. Apply your standard, review it, agree the evidence with its sponsor, write the board's quality statement, and chair the review meeting.
+You receive one high-risk analysis: the one that sets night pilot numbers. Apply your standard, review it, agree its scope and the definition of its measure with its sponsor, write the board's quality statement, and chair the review meeting.
 
 ## Capstone: Capstone: the staffing pack and the review meeting
 
@@ -1400,7 +1500,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 *Capstone day*
 
 - **Supervised check**: one short seeded-flaw analysis, reviewed without AI assistance
-- **Build and publish the pack**: standard, review report, agreement and quality statement, in a public repository by the deadline
+- **Build and publish the pack**: standard, review report, scope and definition agreement and quality statement, in a public repository by the deadline
 - **Chaired review meetings**: each with a role-played analyst and sponsor, observed
 - **Review and closing**: what the room learned, the follow-up task
 
@@ -1430,7 +1530,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 
 - **standard.md.** The level of this analysis: effect, complexity, escalators, and the roles
 - **review.md.** The re-run log and the findings, rated by effect on the decision
-- **agreement.md.** Question, options, decision rule, a threshold the data can detect, sign-off
+- **agreement.md.** The decision, what is in and out of scope by the board date, and the signed definition of a night short of pilots
 - **quality_statement.md.** For the board, at most 160 words, with uncertainty as a number
 
 #### [capstone#own-variant] Each participant assures a variant of the staffing analysis of their own
@@ -1451,7 +1551,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 | --- | --- |
 | Standard applied and roles | 20% |
 | Review findings ranked by effect | 30% |
-| Analysis agreement | 20% |
+| Scope and definition agreement | 20% |
 | Board quality statement | 20% |
 | Clarity | 10% |
 

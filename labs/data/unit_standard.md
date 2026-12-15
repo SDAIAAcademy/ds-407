@@ -1,4 +1,4 @@
-# Analytical quality standard, Ras Sahil analytics unit (reference version)
+# Analytical quality standard, analytics unit of the port authority (reference version)
 
 The reference version that Labs 3.3, 3.4 and the capstone cite. Your own draft from Day 1 may differ.
 
@@ -20,3 +20,11 @@ S-9. Every paper at level 2 or above carries a quality statement: the level, wha
 uncertain with a number, any assisted part, the classification.
 S-10. An error found after release is corrected within five working days by a notice that gives the released and
 corrected values, the cause in the process, the decisions affected, the process change and who is told.
+S-11. A manual step between a source and a recurring figure is automated when automating it pays back within a year.
+The automated step runs beside the manual one until both agree on every month whose figure is known to be right.
+S-12. Assisted drafts are verified within the unit's weekly verification hours: every draft at level 2 or above, and a
+random sample at level 1. A draft that cannot be verified this week waits; it is not released unchecked.
+S-13. Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the
+process. A change gets a new version, and figures computed under an older version keep its label.
+S-14. A method new to the unit is tested on a case with a known answer and reviewed by an expert before its first
+result is used in a decision.

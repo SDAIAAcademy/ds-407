@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-407/slides/day3.html"
 
 ## Day 3: Work with sponsors
 
-Scope, evidence agreed first, pressure on a finding, and quality reported honestly
+Scope, agreed definitions and new methods, pressure on a finding, and quality reported honestly
 
 #### [day3#title] Work with sponsors
 
 *SDAIA Academy · Leading Analytical Work: Review, Standards and Stakeholders*
 
-Day 3: Scope, evidence agreed first, pressure on a finding, and quality reported honestly
+Day 3: Scope, agreed definitions and new methods, pressure on a finding, and quality reported honestly
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-407
 
@@ -28,7 +28,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Scope and deadline**: What can be answered by the deadline, offered as options and recorded when the constraints change
-- **Session 2 · Agreeing the evidence first**: The decision rule and an evidence threshold the data can detect, written and signed before the analysis
+- **Session 2 · Agreed definitions and new methods**: Bring two domain teams to one signed KPI definition, and test a method new to the unit on a known answer and with an expert before its result is used
 - **Session 3 · Pressure on a finding**: Challenge or pressure: check the finding, weigh the options, decide and record the reasons
 - **Session 4 · Reporting quality and correcting errors**: A quality statement says what was checked, by whom and what is uncertain; a correction says what changed, fast
 
@@ -148,101 +148,138 @@ Role-play the director of marine operations, who wants the berth-allocation resu
 - [ ] The observer's score (3 min)
 - [ ] ✱ Stretch: Play the sponsor for a peer, with the role card
 
-### Session 2: Agreeing the evidence first
+### Session 2: Agreed definitions and new methods
 
-#### [day3#s2] Agreeing the evidence first
+#### [day3#s2] Agreed definitions and new methods
 
 *Session 2*
 
-- Write the decision rule before the analysis
-- Check an evidence threshold against what the data can detect
-- Record roles and sign-off in the agreement
+- Explain why two teams' figures for one KPI differ, from their definitions
+- Agree a KPI definition owned and signed by the domain team, with change control
+- Test a new method on a known answer and plan an expert review before its first result is used
 
-#### [day3#rule-before-result] Agree what result would change the decision before anyone sees it
+#### [day3#two-figures] Last year's berth waiting: 14.09 hours a call, or 13.26
 
-*Before the analysis*
+*One KPI, two teams*
 
-- After the result, every threshold looks negotiable
-- Before it, the sponsor says what matters to him
-- The agreement turns "extend it if waiting falls" into a rule with numbers
+- **Marine operations.** Every call in the period. A diverted call counts 24 hours. Calls during weather closures count.
+- **Commercial affairs.** Calls with a recorded wait only. Calls during weather closures are left out.
 
-> **From DS-310.** Pre-registering a decision rule for your own analysis is the analyst's habit. Here the head of unit agrees it with the sponsor and signs it.
+> **Same data, same name.** Each team's figure is right by its own rule; the board sees two numbers and trusts neither.
 
-#### [day3#agreement-parts] Five parts, one page
+#### [day3#where-they-part] Within half an hour in ten months; over three hours apart in the storm months
 
-*The agreement*
+*Month by month*
 
-1. **Question** as the board's choice
-2. **Options** including not to act
-3. **Rule** threshold and conditions
-4. **Data** window and exclusions
-5. **Roles** level and sign-off
+| Month | Marine operations | Commercial affairs | Gap |
+| --- | --- | --- | --- |
+| 1, 2 and 5 to 12 | 13.0 to 13.9 hours | 0.10 to 0.41 |  |
+| 3 | 16.82 | 13.56 | 3.26 |
+| 4 | 17.37 | 13.55 | 3.82 |
 
-#### [day3#mdc] With 12 months after the change, the data can detect 0.66 hours
+> **What goes wrong.** The definitions part exactly when the board asks about waiting.
 
-*What the data can detect*
+#### [day3#definition-recall] A definition someone else can compute states formula, population, time, exclusions and owner
 
-| Item | Value |
+*Recall DS-307*
+
+- **Already learned.** DS-307, Metrics, Semantic Models and Dashboards: the parts of a metric definition, its owner and versions, where two definitions of one measure differ, and agreeing a KPI with the team that runs the service.
+- **This session.** The head of unit brings two teams that disagree to one signed definition, and the unit's standard asks for one for every KPI it reports.
+
+#### [day3#definition-card] One definition, with the choices that separated the figures written down
+
+*The card both teams sign*
+
+| Field | Berth waiting per call, version 1.0 |
 | --- | --- |
-| 3 months after | 1.13 h |
-| 6 months after | 0.84 h |
-| 12 months after | 0.66 h |
-| Threshold | 2.0 h |
+| Population | Every call at the four terminals, weather closures included |
+| Start and end | Arrival at the anchorage to first line ashore |
+| Diverted calls | Counted at 24 hours, and counted separately |
+| Exclusions | None; the share of calls in weather closures on a second line |
+| Owner | Director of marine operations |
+| Signed by | Both domain teams and the head of the analytics unit |
 
-Minimum detectable change of the difference in differences, about 2.8 standard errors (80% power, 5% test). Lab 3.2, synthetic berth calls.
+#### [day3#owner-not-unit] When two teams disagree, the head of unit brokers and the owner decides
 
-#### [day3#decision-rule] Extend only if waiting falls by 2 hours and no vessel type loses more than 2
+*Two teams, one card*
 
-*The rule*
+- Show both teams where their figures part: months 3 and 4, the storm months
+- The owner decides; the unit computes the figure and takes no side
+- A meaning the owner does not adopt becomes a second figure with its own name, the rule from DS-307
 
-- **Before.** "Extend it if waiting falls at all."
-- **Agreed.** Extend if waiting at T2 falls by at least 2.0 hours per call against the other terminals, and no vessel type waits more than 2.0 hours longer; otherwise keep at T2 and fix the slots for the type that lost.
+- **Standard S-13.** Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the process.
 
-#### [day3#roles-signoff] Level 3: three different people analyse, assure and approve
+#### [day3#new-method] The capital plan asks how long vessels would wait at T2 with a fifth berth
 
-*Sign-off*
+*A method new to the unit*
 
-| Role | Person |
-| --- | --- |
-| Commissioner | Director of marine operations |
-| Analyst | Senior analyst A02 |
-| Assurer | Second reviewer (A01) |
-| Approver | Head of the analytics unit |
+- Nobody in the unit has built a queueing model
+- The method found: the M/M/c queue and its Erlang C formula, from queueing lecture notes
+- It assumes random arrivals, random berth times, identical berths, first come first served
 
-#### [day3#the-estimate] Waiting fell 0.78 hours; feeders wait 6.32 hours longer
+- **The AQuA Book.** A previously untried method needs more assurance, and complex work may need subject experts.
 
-*Then, the result*
+#### [day3#known-answer] The formula's 10.19 hours lies inside the simulation's 9.78 to 10.48
 
-- **-0.78 h** all calls at T2, against the other terminals
-- **+6.32 h** feeder vessels
-- **-2.88 h** the other vessel types
+*Test it on a known answer*
 
-Difference in differences, Lab 3.2 and 3.3, synthetic. Both conditions of the rule fail: keep at T2, fix the feeder slots.
+```python
+# file: Lab 3.2
+U.erlang_wait(4, 0.15, 20)    # 10.19 h
+U.erlang_wait(5, 0.15, 20)    #  2.36 h
+U.simulate_wait(4, 0.15, 20)  # five runs of
+                              # 100,000 vessels
+```
 
-#### [day3#check-threshold] A threshold the data cannot test
+- Simulate exactly what the formula assumes, many times
+- Mean of five runs 10.13 hours, interval of two standard errors
+- The test passes: the formula is computed right
+
+#### [day3#expert-review] The expert tests the assumptions, before any figure leaves the unit
+
+*Early expert review*
+
+- **Who.** The berth planning lead in marine operations
+- **When.** After the known-answer test, before the capital plan
+- **What.** Each assumption, as a question about T2
+
+- **The reply.** "At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot."
+
+#### [day3#assumption-breaks] With booked arrivals, a fifth berth saves about 2.2 hours, not 7.8
+
+*What the review changed*
+
+| Mean wait (hours) | 4 berths | 5 berths | Saved |
+| --- | --- | --- | --- |
+| Formula: random arrivals | 10.19 | 2.36 | 7.83 |
+| Simulated: booked slots, steadier berth times | 2.59 | 0.44 | 2.15 |
+
+> **The decision.** Use the formula only where arrivals are random. For T2, simulate the booking schedule.
+
+#### [day3#check-new-method] The method passed its test
 
 *Checkpoint*
 
-**Question:** With three months of data after the change, the minimum detectable change is 1.13 hours. The sponsor wants to extend "if waiting falls by half an hour". What do you do?
+**Question:** A queueing formula new to the unit matches a simulation of its own assumptions to within 1%. The capital plan closes in three weeks. What should happen before its result is used?
 
-- A. Sign it: the sponsor sets the threshold
-- B. Use a looser test so half an hour can show
-- C. Run the analysis first, then agree the threshold
-- D. Show him the detectable change and agree a longer window or a threshold the data can test
+- A. Nothing more: the test showed the method is right
+- B. A second analyst in the unit repeats the test
+- C. An expert reviews it once the capital plan is published
+- D. An expert who runs the berths reviews its assumptions, before the plan
 
-#### [day3#lab-3-2] An analysis agreement
+#### [day3#lab-3-2] One definition, one new method
 
 Lab 3.2 · 25 min
 
-Write an analysis agreement for the pilot decision: question, decision rule and an evidence threshold the data can detect, with roles and sign-off.
+Compute last year's berth waiting under the two teams' definitions, write the definition card both sign, test a queueing formula new to the unit against a simulation with a known answer, and plan the expert review that finds what the test cannot.
 
-[D3_2_analysis_agreement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_analysis_agreement.ipynb)
+[D3_2_kpi_new_method.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D3_2_kpi_new_method.ipynb)
 
-- [ ] The decision and its options (5 min)
-- [ ] Compute the change the data can detect (8 min)
-- [ ] Set the decision rule and the threshold (7 min)
-- [ ] Roles, level and sign-off (5 min)
-- [ ] ✱ Stretch: Say in the agreement what happens when the result falls between the thresholds
+- [ ] The KPI under the two definitions (5 min)
+- [ ] The definition card (7 min)
+- [ ] Test the new method on a known answer (8 min)
+- [ ] Plan the early expert review (5 min)
+- [ ] ✱ Stretch: Write the quality statement line that names the KPI's version
 
 ### Session 3: Pressure on a finding
 
@@ -285,7 +322,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 - Hundreds of calls; the effect is many times its noise
 - 33 of the 35 diverted T2 calls after the change were feeders
-- The feeder condition is in the signed rule
+- The feeder condition is in the analysis plan signed before the analysis
 
 #### [day3#three-options] Remove, keep, or keep with context
 
@@ -293,8 +330,8 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 | Option | What it does |
 | --- | --- |
-| Remove the table | The board may extend a scheme that adds hours of waiting for local lines; the signed rule is not applied |
-| Keep it as it is | The rule is applied; the commercial team may feel ambushed |
+| Remove the table | The board may extend a scheme that adds hours of waiting for local lines; the signed plan's rule is not applied |
+| Keep it as it is | The plan's rule is applied; the commercial team may feel ambushed |
 | Keep it with context | State the feeder share of calls and revenue; invite the commercial team's plan for the feeder slots |
 
 #### [day3#decision-record] Record the decision the same day, with its reasons and references
@@ -303,7 +340,7 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 - **S-7.** Findings are not removed from a paper after review; a disagreement is recorded beside the finding
 - **S-8.** Pressure on a finding is recorded the same day; if repeated, escalated to the chief executive's office
-- The signed rule includes the vessel-type condition
+- The signed analysis plan includes the vessel-type condition
 
 - **SDAIA AI Ethics Principles.** Fairness · Transparency & Explainability · Accountability & Responsibility
 
@@ -313,14 +350,14 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 1. **Acknowledge** the concern, in his words
 2. **Decide** the table stays
-3. **Why** the signed rule, the size
+3. **Why** the signed plan, the size
 4. **Offer** context and his team's plan
 
 #### [day3#check-pressure] A senior asks to remove an unfavourable subgroup
 
 *Checkpoint*
 
-**Question:** You checked the subgroup: hundreds of cases, a large effect, and its condition is in the signed decision rule. The deputy chief executive asks again to remove it. What do you do?
+**Question:** You checked the subgroup: hundreds of cases, a large effect, and its condition is in the decision rule of the analysis plan signed before the analysis. The deputy chief executive asks again to remove it. What do you do?
 
 - A. Remove it and mention it in a footnote
 - B. Remove it, since he outranks you
@@ -369,7 +406,7 @@ Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from
 *Uncertainty*
 
 - **Vague.** The results are subject to some uncertainty and should be interpreted with care.
-- **Usable.** The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold agreed with the sponsor.
+- **Usable.** The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold of the signed analysis plan.
 
 #### [day3#q2-error] Q2 dwell was released as 4.07 days; it is 4.32
 
@@ -431,11 +468,11 @@ Draft a board-paper quality statement for the pilot evaluation (what was checked
 *Day 3 · wrap-up*
 
 - **Options.** Size with the review included, ask before offering, record what is out.
-- **Rule first.** Agree a testable threshold and sign it before the result exists.
+- **Define, then test.** One KPI definition owned by its domain team; a new method tested on a known answer and reviewed by an expert before use.
 - **Keep findings.** Check a challenge, record pressure, correct errors openly.
 
 #### [day3#next] Day 4: The capstone
 
 *Next*
 
-You receive one high-risk analysis: the one that sets night pilot numbers. Apply your standard, review it, agree the evidence with its sponsor, write the board's quality statement, and chair the review meeting.
+You receive one high-risk analysis: the one that sets night pilot numbers. Apply your standard, review it, agree its scope and the definition of its measure with its sponsor, write the board's quality statement, and chair the review meeting.

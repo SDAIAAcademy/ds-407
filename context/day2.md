@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-407/slides/day2.html"
 
 ## Day 2: Review and develop
 
-Calibrated reviewers, audits of assisted work, feedback and a review rota
+Calibrated reviewers, verification capacity for assisted work, feedback and a review rota
 
 #### [day2#title] Review and develop
 
 *SDAIA Academy · Leading Analytical Work: Review, Standards and Stakeholders*
 
-Day 2: Calibrated reviewers, audits of assisted work, feedback and a review rota
+Day 2: Calibrated reviewers, verification capacity for assisted work, feedback and a review rota
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-407
 
@@ -28,7 +28,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Calibrating reviewers**: Severity by effect on the decision, rated alone, then compared and turned into clearer wording
-- **Session 2 · Auditing assisted work**: An audit checks the evidence a rule asks for, recomputes what it can and records each breach with its rule
+- **Session 2 · Verification capacity for assisted work**: Assisted drafting multiplies drafts, not verification hours: plan the hours, spot rubber-stamping, and set a rule that fits
 - **Session 3 · Feedback that builds skill**: From findings to feedback that names the reasoning, and a plan that keeps unaided practice in the work
 - **Session 4 · Review capacity and mentoring**: Review hours follow assurance levels; senior reviewers are the bottleneck; pairings develop analysts
 
@@ -170,107 +170,130 @@ Review a seeded-flaw berth-delay analysis independently with a partner (AI-off),
 - [ ] Revise the checklist where you disagreed (5 min)
 - [ ] ✱ Stretch: Measure what each flaw does to the headline by fixing it alone
 
-### Session 2: Auditing assisted work
+### Session 2: Verification capacity for assisted work
 
-#### [day2#s2] Auditing assisted work
+#### [day2#s2] Verification capacity for assisted work
 
 *Session 2*
 
-- Audit work against rules from its evidence, not its claims
-- Recompute a number an assistant drafted
-- Record each breach with the rule it breaks
+- Compare weekly verification demand, by output type and level, with the hours budgeted
+- Recognise rubber-stamping in verification records
+- Set a verification rule, with a cap and a monitor, whose demand fits capacity
 
-#### [day2#audit-not-review] A review asks if the analysis is right; an audit asks if the rules were followed
+#### [day2#assisted-volume] In week 5 the assistant opened to every analyst, and drafts nearly doubled
 
-*Audit or review*
+*Eight weeks of drafts*
 
-- **Review.** One analysis, all five areas, before release. The reviewer re-runs and rates findings.
-- **Audit.** A sample of released work, against the rules for assisted analysis. The auditor checks the evidence each rule asks for.
+| Item | Value |
+| --- | --- |
+| Weeks 1 to 4 | 22 to 26 a week |
+| Week 5 | 44 |
+| Week 6 | 48 |
+| Week 7 | 50 |
+| Week 8 | 47 |
 
-> **The rule of thumb.** No evidence, no compliance. "I checked the numbers" is a claim; a verification record is evidence.
+Drafts by the drafting assistant per week, from the unit's log (Lab 2.2).
 
-#### [day2#five-records] Five assisted analyses from the unit's log
+#### [day2#verify-minutes] Each kind of draft needs its own verification time
 
-*The sample*
+*What verification takes*
 
-| Id | Analysis | What the record shows |
-| --- | --- | --- |
-| A1 | Tug fuel use per call | Disclosed, prompts kept, figures re-run |
-| A2 | Fatigue risk in the night pilot roster | Data sent: names and shifts of pilots |
-| A3 | Share of T1 calls waiting over 12 hours | 18.4%; no verification record |
-| A4 | Storage-fee scenarios for the board | No disclosure line on the paper |
-| A5 | Gate no-show patterns | No prompts, no record; "I checked" |
+| Draft | Level | Full check | Share of drafts |
+| --- | --- | --- | --- |
+| Dashboard refresh | 1 | 10 minutes | 35% |
+| Ad-hoc count | 1 | 15 minutes | 30% |
+| Briefing note | 2 | 30 minutes | 20% |
+| Board figure | 3 | 60 minutes | 9% |
+| Model code | 3 | 90 minutes | 6% |
 
-#### [day2#recompute] A3 says 18.4%; the authority's own data say 47.7%
+#### [day2#demand-capacity] Demand passed the 16 budgeted hours in week 5, and the backlog reached 12 hours
 
-*Recompute what you can*
+*Demand against capacity*
 
-```python
-# file: recompute A3
-t1 = calls[(calls.terminal == "T1")
-           & (calls.month >= 13)]
-recorded = t1.dropna(subset=["wait_h"])
-(recorded.wait_h > 12).mean()   # 0.477
-```
+| Week | 1 to 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- |
+| Hours a full check of every draft needs | 10 to 12 | 19.7 | 18.4 | 22.1 | 16.2 |
+| Backlog at the end of the week | 0 | 3.7 | 6.1 | 12.2 | 12.4 |
 
-- 1,387 calls with a recorded wait; 35 diverted
-- The record showed the number was not verified
-- Only the recomputation showed how wrong it was
+> **What goes wrong.** Nobody reports a backlog of verification. It disappears into shorter checks.
 
-#### [day2#breach-table] Each breach is recorded with the rule it breaks and the action it needs
+#### [day2#rubber-stamps] When time ran short, checks got short and found nothing
 
-*The audit table*
+*Signs in the log*
 
-| Id | Rules | Action |
-| --- | --- | --- |
-| A1 | none | none |
-| A2 | C1 data | Tell the data protection officer; redo on anonymised data |
-| A3 | V1 verify, K2 keep | Withdraw the figure; re-run and re-review |
-| A4 | D1 disclose | Disclosure note to the board secretary |
-| A5 | K1, K2 keep | Re-run and keep the record before reuse |
+**39** checks in weeks 6 to 8 took under 40% of the time they need, and found nothing
 
-#### [day2#audit-to-rule] Two of five had no verification record: change the process, not just the analyses
+- Full checks found something in 23% of drafts
+- The short checks found something in none
+- 15 of the 39 were at level 2 or 3: notes, board figures, code
 
-*What the audit teaches*
+#### [day2#automation-bias] Trust in the tool grows as checking shrinks, and load makes it worse
 
-- The rule existed; nothing made it visible before review
-- Proposed: no review of assisted work starts without its verification record
-- The checklist item C2 asks for it at every level
+*Recall DS-206, at team scale*
 
-- **How often.** Five analyses a quarter, chosen at random from the assisted log, plus any the reviewers flag.
+- **Already learned.** DS-206: confidence in the assistant goes with less checking; each analyst verifies by a second path and plans their own week's checking time.
+- **What the head of unit adds.** The same sum for the whole unit. Complacency grows when other work competes for attention; training does not prevent it, hours that fit the volume and a monitor do.
 
-#### [day2#audit-fairly] An audit finds breaches of rules, not bad analysts
+#### [day2#who-rushed] Two analysts made half the short checks: a question for feedback, not blame
 
-*Tone*
+*A pattern, not a culprit*
 
-- **Record facts.** What the file shows, which rule, which action
-- **Fix the process.** Two missing records point at the process, not two people
-- **Feed development.** A pattern for one analyst goes into feedback, the next session
+| Analyst | Short checks |
+| --- | --- |
+| A11 | 12 |
+| A07 | 7 |
+| Eight others | 20 |
 
-#### [day2#check-audit-evidence] "I checked the numbers"
+- Every check either of them made in weeks 6 to 8 was a short one
+- Ask what they were asked to do that week before judging how they checked
+- The pattern goes into feedback in Session 3, the cause into the rule
+
+#### [day2#verification-rule] Level 2 and above in full, one in four at level 1, two model-code drafts a week
+
+*A rule that fits*
+
+| Week | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- |
+| Full check of every draft | 19.7 | 18.4 | 22.1 | 16.2 |
+| Under the rule (hours) | 11.3 | 14.7 | 13.4 | 11.7 |
+| The rule without the cap | 15.8 | 14.7 | 17.9 | 11.7 |
+
+> **Against 16 hours.** The rule fits every week, with at least 1.3 hours to spare. Without the cap on model code, week 7 would need 17.9.
+
+#### [day2#queue-not-shortcut] Drafts wait in a visible queue; they are not checked faster
+
+*When demand still exceeds the hours*
+
+- Over capacity, drafts wait in order of level, and none is released unchecked
+- The monitor: share of checks under 40% of the time needed with no finding
+- Above 10% in a week, the head of unit reviews that analyst's last five drafts
+
+- **Standard S-12.** Assisted drafts are verified within the unit's weekly hours: all at level 2 and above, a random sample at level 1.
+
+#### [day2#check-capacity] Demand is over the hours
 
 *Checkpoint*
 
-**Question:** An analyst's assisted analysis has a disclosure line and correct figures when you recompute them, but no prompts and no verification record. He says he checked everything. What does the audit record?
+**Question:** The unit budgets 16 verification hours a week. Demand is now 20 hours, and one check in seven takes a fifth of the time it needs and finds nothing. What do you change first?
 
-- A. No breach: the figures are right
-- B. A breach of the disclosure rule
-- C. A breach of the keep rules: no prompts and no record
-- D. A breach of the verify rule only
+- A. Ask analysts to verify faster until the backlog clears
+- B. Sample level 1 drafts and cap model-code drafts, keeping full checks from level 2
+- C. Stop verifying level 1 drafts, and keep the hours for the rest
+- D. Release drafts over capacity with a line saying they are unverified
 
-#### [day2#lab-2-2] Audit five assisted analyses
+#### [day2#lab-2-2] Verification hours for assisted drafts
 
 Lab 2.2 · 25 min
 
-Check five assistant-drafted analyses from the unit's log against the rules for AI-assisted work, recompute the one headline that can be recomputed, and record each breach with its rule.
+From eight weeks of assisted drafts, compare verification demand with the 16 hours budgeted, find checks that became rubber stamps, and write a verification rule, with a cap and a monitor, whose demand fits.
 
-[D2_2_audit_assisted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_audit_assisted.ipynb)
+[D2_2_verification_capacity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_2_verification_capacity.ipynb)
 
-- [ ] Read the rules and the log (4 min)
-- [ ] Check each record against the rules (9 min)
-- [ ] Recompute one headline number (7 min)
-- [ ] Write the audit table (5 min)
-- [ ] ✱ Stretch: Propose the one rule change the audit suggests
+- [ ] Demand against capacity, week by week (6 min)
+- [ ] Signs of rubber-stamping (6 min)
+- [ ] A rule whose demand fits (8 min)
+- [ ] Write the rule and its monitor (5 min)
+- [ ] ✱ Stretch: Work out the backlog if nothing changes
 
 ### Session 3: Feedback that builds skill
 
@@ -339,6 +362,8 @@ The new analyst's skills profile, 1 to 4 (synthetic, Lab 2.3).
 | 2 | Verify every assisted number before review | Three complete verification records |
 | 3 | State uncertainty, working unaided | An unaided analysis that passes level 2 review |
 
+> **One goal a month.** Each month has one goal, and its evidence is work that a reviewer can check against the unit's own checklist.
+
 #### [day2#unaided-in-plan] An analyst who checks assistants must still do the work alone
 
 *Keeping the skill*
@@ -394,6 +419,8 @@ Turn review findings on a new analyst's notebook into a feedback note that names
 | 2 | 14 | 4 | any non-junior peer |
 | 3 | 12 | 10 | a senior |
 | 4 | 4 | 16 + 8 | a senior and a second reviewer |
+
+> **The bill.** Next quarter needs 272 review hours: 56 at level 2, 120 at level 3 and 96 at level 4. Seniors must give 184 of them.
 
 #### [day2#senior-bottleneck] Seniors are needed for 184 hours and have 150
 
@@ -467,11 +494,11 @@ Plan a quarter's review load and pairings for a team of twelve: assign 40 planne
 *Day 2 · wrap-up*
 
 - **Calibrate.** Review alone, compare, and turn each big gap into a sentence of the checklist.
-- **Audit evidence.** No record, no compliance; recompute the headline where the record is missing.
+- **Verify within capacity.** Plan verification hours for assisted drafts; when they run short, drafts wait and the monitor shows shrinking checks.
 - **Develop people.** Three findings with their reasoning, a plan with evidence and unaided practice, and a rota that trains.
 
 #### [day2#next] Day 3: Work with sponsors
 
 *Next*
 
-Tomorrow the sponsors arrive: a deadline that moves, an evidence threshold to agree before the analysis, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.
+Tomorrow the sponsors arrive: a deadline that moves, a KPI two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.

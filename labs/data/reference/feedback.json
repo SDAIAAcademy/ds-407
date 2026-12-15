@@ -21,7 +21,7 @@
       "goal": "Verify every assisted number before review",
       "activity": "A verification table in each assisted analysis",
       "evidence": "Three analyses with complete verification records",
-      "support": "The audit checklist and a monthly check"
+      "support": "The verification rule and a monthly check"
     },
     {
       "month": 3,

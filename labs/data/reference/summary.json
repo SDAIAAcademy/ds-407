@@ -21,7 +21,6 @@
     "q2_duplicates": 1080,
     "q2_rows_released": 8100
   },
-  "a3_recomputed_pct": 47.7,
   "people": {
     "review_hours": {
       "1": 0,
@@ -35,6 +34,142 @@
     "mean_jobs": 10.7,
     "p95_jobs": 18,
     "surge_mean": 15.4
+  },
+  "manual": {
+    "ranking": [
+      {
+        "id": "M1",
+        "errors": 3,
+        "time_sar": 1200,
+        "error_sar": 18000,
+        "yearly_sar": 19200,
+        "automate_sar": 1800,
+        "payback_months": 1.1
+      },
+      {
+        "id": "M3",
+        "errors": 1,
+        "time_sar": 600,
+        "error_sar": 12000,
+        "yearly_sar": 12600,
+        "automate_sar": 1500,
+        "payback_months": 1.4
+      },
+      {
+        "id": "M7",
+        "errors": 4,
+        "time_sar": 600,
+        "error_sar": 6000,
+        "yearly_sar": 6600,
+        "automate_sar": 900,
+        "payback_months": 1.6
+      },
+      {
+        "id": "M4",
+        "errors": 2,
+        "time_sar": 900,
+        "error_sar": 4800,
+        "yearly_sar": 5700,
+        "automate_sar": 900,
+        "payback_months": 1.9
+      },
+      {
+        "id": "M2",
+        "errors": 5,
+        "time_sar": 6500,
+        "error_sar": 4500,
+        "yearly_sar": 11000,
+        "automate_sar": 3000,
+        "payback_months": 3.3
+      },
+      {
+        "id": "M5",
+        "errors": 0,
+        "time_sar": 1300,
+        "error_sar": 0,
+        "yearly_sar": 1300,
+        "automate_sar": 600,
+        "payback_months": 5.5
+      },
+      {
+        "id": "M8",
+        "errors": 2,
+        "time_sar": 1800,
+        "error_sar": 8000,
+        "yearly_sar": 9800,
+        "automate_sar": 12000,
+        "payback_months": 14.7
+      },
+      {
+        "id": "M6",
+        "errors": 1,
+        "time_sar": 600,
+        "error_sar": 3000,
+        "yearly_sar": 3600,
+        "automate_sar": 4800,
+        "payback_months": 16.0
+      }
+    ],
+    "differ": [
+      4,
+      9
+    ]
+  },
+  "reruns": {
+    "hours_lost": {
+      "manual step": 9.8,
+      "README drift": 5.1,
+      "missing input": 5.0,
+      "no lock file": 2.5,
+      "absolute path": 1.3,
+      "undefined column": 1.2,
+      "no seed": 1.1
+    },
+    "top_80": [
+      "manual step",
+      "README drift",
+      "missing input",
+      "no lock file"
+    ]
+  },
+  "drafts": {
+    "demand": {
+      "1": 10.0,
+      "2": 12.3,
+      "3": 9.7,
+      "4": 11.2,
+      "5": 19.7,
+      "6": 18.4,
+      "7": 22.1,
+      "8": 16.2
+    },
+    "rushed": 39,
+    "rule": {
+      "1": 8.1,
+      "2": 10.9,
+      "3": 7.7,
+      "4": 9.2,
+      "5": 11.3,
+      "6": 14.7,
+      "7": 13.4,
+      "8": 11.7
+    }
+  },
+  "kpi": {
+    "marine operations": 14.09,
+    "commercial affairs": 13.26,
+    "weather_only": 13.54
+  },
+  "method": {
+    "formula_c4": 10.19,
+    "formula_c5": 2.36,
+    "random_mean": 10.13,
+    "random_interval": [
+      9.78,
+      10.48
+    ],
+    "booked_mean_c4": 2.59,
+    "booked_mean_c5": 0.44
   },
   "under_assured": [
     "R03",

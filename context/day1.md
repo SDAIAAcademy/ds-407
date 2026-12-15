@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-407/slides/day1.html"
 
 ## Day 1: Set the standard
 
-An assurance standard, a team checklist, re-runs as a rule and rules for assisted work
+An assurance standard, manual steps automated, re-runs as a policy and rules for assisted work
 
 #### [day1#title] Set the standard
 
 *SDAIA Academy · Leading Analytical Work: Review, Standards and Stakeholders*
 
-Day 1: An assurance standard, a team checklist, re-runs as a rule and rules for assisted work
+Day 1: An assurance standard, manual steps automated, re-runs as a policy and rules for assisted work
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-407
 
@@ -28,18 +28,18 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Assurance proportionate to risk**: Four roles, business risk as effect and likelihood, and four assurance levels a peer can apply
-- **Session 2 · A team review checklist**: From a personal checklist to the unit's: adapt a published one, item by item, and tie each item to a level
-- **Session 3 · Reproducibility as a team rule**: Re-run before reading: the failures a re-run finds and the repository rules that prevent them
+- **Session 2 · Automating error-prone manual steps**: Find the manual steps where errors enter, rank them by yearly cost against the cost to automate, and switch only after a parallel run
+- **Session 3 · Reproducibility as a team rule**: From a quarter of re-run failures to a repository policy: a rule for each costly kind, its evidence and how it is enforced
 - **Session 4 · Rules for AI-assisted analysis**: What an analyst verifies, discloses and keeps when an assistant drafts the work
 
 #### [day1#the-unit] Twelve analysts, four sponsors, and no shared rule for checking
 
 *The case*
 
-- **Ras Sahil Ports Authority**: four terminals, marine pilots and tugs, a board that decides tariffs and capital
+- **A fictional port authority**: four terminals, marine pilots and tugs, a board that decides tariffs and capital
 - The analytics unit serves marine operations, commercial affairs, finance and staffing
 - Three senior analysts, six mid-level, three juniors
-- More and more drafts start with **Musawwada**, the unit's drafting assistant
+- More and more drafts start with the unit's **drafting assistant**
 
 - **You are the head of the unit.** Your job is no longer to review one analysis well: it is to make every analysis reviewed well enough, by someone, on time.
 
@@ -157,103 +157,137 @@ Read the unit's log of 30 requests, write the assurance matrix with its escalato
 - [ ] Compare with the second reviewer and tighten one definition (6 min)
 - [ ] ✱ Stretch: Add the sign-off rules: who may approve at each level
 
-### Session 2: A team review checklist
+### Session 2: Automating error-prone manual steps
 
-#### [day1#s2] A team review checklist
+#### [day1#s2] Automating error-prone manual steps
 
 *Session 2*
 
-- Adapt a published checklist to the unit's work instead of adopting it whole
-- Write each item as a question answered with evidence
-- Tie each item to the assurance levels, with a privacy and classification check in every level
+- Trace the errors in recurring outputs to the manual steps that let them in
+- Rank manual steps by the yearly cost of their time and errors against the cost to automate
+- Prove an automated step with a parallel run on months whose figures are known
 
-#### [day1#personal-to-team] Your personal checklist becomes the unit's, tied to the levels
+#### [day1#manual-step-errors] Three errors in four came from a step done by hand
 
-*From DS-310*
-
-- **In DS-310.** Five areas, question fit to communication, scored 0 to 2 by one reviewer on one analysis.
-- **Here.** The same five areas as yes-or-no items with named evidence, each required from a level, used by twelve people the same way.
-
-> **Recap only.** How to score one analysis is DS-310's; this session decides what the whole unit checks, and when.
-
-#### [day1#adapt-not-adopt] REFORMS: 32 items in 8 modules, written for others' work
-
-*Start from a published checklist*
-
-- Reporting standards for machine-learning-based science, by a consensus of 19 researchers
-- Modules from study goals and reproducibility to leakage and generalisability
-- Its authors say not every item fits every study: decide which are relevant
-
-- **Adapt, do not adopt.** Most of the unit's work is counts and comparisons. A checklist of 32 machine-learning items gets skipped on every dashboard request.
-
-#### [day1#modules-to-areas] No REFORMS module covers communication: the unit writes those items
-
-*Mapping*
+*Last year's error log*
 
 | Item | Value |
 | --- | --- |
-| Data | 15 items |
-| Method | 9 |
-| Inference | 5 |
-| Question fit | 3 |
-| Communication | 0 |
+| M2 copy sheets | 5 |
+| M7 filter dates | 4 |
+| M1 drop transshipment | 3 |
+| M4, M8 | 2 each |
+| M3, M6 | 1 each |
 
-The 32 REFORMS items by the review area of their module (Lab 1.2, task 1).
+**18 of 24** errors last year came from eight manual steps between a source and a recurring figure
 
-#### [day1#item-shape] An item is a yes-or-no question with the evidence that answers it
+#### [day1#two-costs] A manual step costs time every run, and errors now and then
 
-*One item*
+*What a manual step costs*
 
-| Weak | Usable |
-| --- | --- |
-| Is the work reproducible? | Does it re-run from the repository, with the lock file and README alone, to the reported numbers? **Evidence:** the re-run log |
-| Are the data good? | Are excluded and missing records counted, with the reason for each exclusion? **Evidence:** a count per step |
-| Is the comparison valid? | Is the comparison fair: a baseline, a control group, the same period? **Evidence:** the comparison cell |
+- **Time.** Runs a year × minutes a run, at the unit's rate of 300 SAR an hour
+- **Errors.** Errors last year × the cost of one: rework, a correction, a wrong decision
+- **Payback.** Cost to automate ÷ yearly cost, in months
 
-#### [day1#levels-per-item] Six items at level 1, eleven from level 2
+> **The guidance.** The government Analysis Function's strategy for reproducible pipelines names removing manual steps as a way to make analysis cheaper and more reliable.
+
+#### [day1#rank-by-payback] M2 takes the most time; M1 pays back first
+
+*The ranking*
+
+| Step | Time (SAR) | Errors (SAR) | To automate (SAR) | Payback |
+| --- | --- | --- | --- | --- |
+| M1 drop transshipment by hand | 1,200 | 18,000 | 1,800 | 1.1 months |
+| M3 retype tariff totals | 600 | 12,000 | 1,500 | 1.4 |
+| M7 filter dates by hand | 600 | 6,000 | 900 | 1.6 |
+| M2 copy four terminal sheets | 6,500 | 4,500 | 3,000 | 3.3 |
+| M8 match files by vessel name | 1,800 | 8,000 | 12,000 | 14.7 |
+
+#### [day1#not-every-step] Two steps do not pay back within a year: they stay manual, with a check
 
 *Proportionate again*
 
-- **Level 1**: question, sources, exclusions, fair comparison, numbers match, privacy
-- **Level 2** adds: decision rule first, duplicates, re-run, uncertainty, where it does not hold
-- **Level 3** adds the model item, when there is a model
+- **M8 · match files by vessel name.** 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.
+- **M6 · annual chart labels.** Once a year, two hours. Payback 16 months.
 
-**12** items in the Lab 1.2 checklist, drawing on 18 of the 32 REFORMS items
+> **The rule.** A step stays manual only with a written check: a second person compares the matched count, or the labels, before release.
 
-#### [day1#privacy-item] Nothing leaves the unit before the privacy and classification check
+#### [day1#one-filter] In code, the hand edit becomes one line that runs the same every month
 
-*Every level*
+*Automating M1*
 
-- **The item.** Before anything leaves the unit: is it free of personal data, and is its classification marked and respected?
+```python
+# file: monthly dwell
+imports = boxes[boxes.move_type == "import"]
+dwell = (imports.groupby("month")
+         .dwell_days.mean().round(2))
+```
 
-- Required from **level 1**: a dashboard leaks as easily as a board paper
-- Classification under the NDMO Data Classification Policy
-- Personal data under the Personal Data Protection Law
+- Before: an analyst deleted transshipment rows in a spreadsheet
+- Three times last year some were left in; twice the figure was released
+- After: the definition of the figure is in the code, where a reviewer can read it
 
-#### [day1#check-every-level] Which item belongs in every level?
+#### [day1#parallel-run] Ten months agree; the two that differ are errors already in the log
+
+*Before switching*
+
+| Month | Released by hand | Automated | Explained by |
+| --- | --- | --- | --- |
+| 1 to 3, 5 to 8, 10 to 12 | equal to the second decimal |  |  |
+| 4 | 4.97 days | 4.42 days | an M1 error found after release |
+| 9 | 4.63 days | 4.48 days | an M1 error found after release |
+
+> **A parallel run.** The new step runs beside the old one on every month whose figure is known; each difference is explained before the old step stops.
+
+#### [day1#wrong-automation] A plausible wrong filter agrees with none of the twelve months
+
+*What the parallel run catches*
+
+```python
+# file: first attempt
+imports = boxes[boxes.move_type != "export"]
+# keeps transshipment: 0 of 12 months agree
+```
+
+- It runs, with no error, and gives figures that look right
+- Only the comparison with known months shows it
+- Automation moves the risk into code: the parallel run tests the code
+
+#### [day1#switch-over] The switch-over is a decision with an owner, not a quiet change
+
+*The decision record*
+
+- The step, its errors and its payback
+- What the parallel run compared and how many months agreed
+- How long both run together, and when the manual step stops
+- Who owns the code, and who signs the switch
+
+- **Owners.** A senior analyst owns the code. The head of unit signs the switch-over after two more months of agreement.
+
+#### [day1#check-automate-first] Which step first?
 
 *Checkpoint*
 
-**Question:** Your checklist must stay short at level 1, the self-check that most dashboard requests get. Which of these items is required from level 1?
+**Question:** A weekly copy step takes 22 hours a year and caused five cheap errors. A monthly filter takes four hours a year, but its three errors cost 18,000 SAR. Automating the filter costs 1,800 SAR. Which do you automate first?
 
-- A. The output is free of personal data and its classification is marked
-- B. The model is tested on data it never saw
-- C. A reviewer re-runs it from the repository
-- D. Every number has an interval
+- A. The weekly copy step, because it takes the most time
+- B. The monthly filter, because it pays back in about one month
+- C. The weekly copy step, because it caused the most errors
+- D. Neither, until every step can be automated together
 
-#### [day1#lab-1-2] A checklist adapted from REFORMS
+#### [day1#lab-1-2] Which manual step to automate first
 
 Lab 1.2 · 25 min
 
-Draft a checklist from question to conclusion by adapting a published reproducibility checklist (REFORMS, 32 items): keep, rewrite or drop each item, add the privacy and classification check, and set the level at which each item applies.
+From last year's error log, count the errors of each manual step, rank the eight steps by payback, automate the monthly cargo-dwell filter and run it beside twelve released months, and write the decision record.
 
-[D1_2_team_checklist.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_team_checklist.ipynb)
+[D1_2_automate_manual_steps.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_2_automate_manual_steps.ipynb)
 
-- [ ] Map the 32 items to the five review areas (6 min)
-- [ ] Keep, rewrite or drop each item (8 min)
-- [ ] Add the privacy and classification item (4 min)
-- [ ] Set the level of each item and test the length (7 min)
-- [ ] ✱ Stretch: Add one item for work an assistant drafted
+- [ ] Count the errors by step (5 min)
+- [ ] Yearly cost and payback, then rank (7 min)
+- [ ] Automate one step and run it in parallel (8 min)
+- [ ] Write the automation decision (5 min)
+- [ ] ✱ Stretch: Choose the second step, and say why not the one that takes the most time
 
 ### Session 3: Reproducibility as a team rule
 
@@ -261,109 +295,111 @@ Draft a checklist from question to conclusion by adapting a published reproducib
 
 *Session 3*
 
-- Re-run an analysis from its repository before reading its conclusions
-- Classify reproduction failures by kind
-- Write repository rules that make a re-run routine
+- Rank re-run failures by the hours they cost, not by how often they occur
+- Write repository rules a reviewer can check, each with its evidence
+- Choose how each rule is enforced, by template, automated check or reviewer item, from its cost and what it can see
 
-#### [day1#rerun-rule] From level 2, the reviewer re-runs the analysis before reading it
+#### [day1#rerun-rule] Each analyst knows how to keep a repository that re-runs; the unit needs a rule
 
-*A team rule*
+*Recall DS-206 and DS-310*
 
-1. **1 · Clone** the repository, nothing else
-2. **2 · Follow the README** exactly as written
-3. **3 · Log** each failure, its kind, the fix
-4. **4 · Compare** the figure with the report
+- **Already learned.** DS-206: frozen inputs, a run log, relative paths, a README and a data dictionary. DS-310: re-run before you read.
+- **This session.** From level 2 the reviewer re-runs every analysis (standard S-3). The re-run log shows which habits fail, and the policy follows from it.
 
-> **Recap from DS-310.** Re-run first, so the prose does not set your expectations. Here it becomes a rule with a log as its evidence.
+#### [day1#quarter-of-reruns] 23 of 40 re-runs failed at least once, and the failures cost 26 hours
 
-#### [day1#dwell-repo] A senior analyst's repository, as he sent it
+*Last quarter*
 
-*Lab 1.3*
+**38** failures logged by reviewers, each with its kind and the minutes it cost
+
+- Every re-run is logged, as the standard asks
+- The log names seven kinds of failure
+- Twenty-six hours is three days of a senior reviewer, every quarter
+
+#### [day1#hours-not-counts] The most frequent failure costs the least: rules follow the hours
+
+*The Pareto*
+
+| Item | Value |
+| --- | --- |
+| Manual step (4) | 9.8 h |
+| README drift (6) | 5.1 h |
+| Missing input (5) | 5.0 h |
+| No lock file (7) | 2.5 h |
+| Absolute path (9) | 1.3 h |
+| Undefined column, no seed | 1.2, 1.1 h |
+
+Hours lost by kind of failure, with the count of failures in brackets (Lab 1.3, task 1).
+
+#### [day1#rule-shape] A rule names what the repository holds, and the evidence a reviewer checks
+
+*One rule*
+
+| Weak | Checkable | Evidence |
+| --- | --- | --- |
+| Keep the README up to date | The README names only files the repository holds; its numbers are written by the code | Each file and number found |
+| Document your data | A data dictionary defines every column of every input and output | The dictionary file |
+| Avoid manual work | Every step from source to figure is in the code | Each figure traced to its line |
+
+#### [day1#three-mechanisms] Three ways to enforce a rule, each with its cost
+
+*Enforcement*
+
+- **Template repository.** Four hours once. Folders, lock file and dictionary in place; covers new repositories only.
+- **Automated check.** About three hours per check, then free on every commit. Sees only what is in the files.
+- **Reviewer item.** Nothing to set up, five minutes on every re-run. Catches what needs judgement.
+
+#### [day1#what-a-script-sees] A script finds five kinds in the cargo-dwell repository; it cannot see a manual step
+
+*The automated check*
 
 ```text
-# file: cargo_dwell/
-README.md
-dwell.py
-requirements.txt     pandas
-report.md            4.60 days
-data/
-  containers_q3.csv
+# file: repo_lint(cargo_dwell)
+absolute path   dwell.py line 4
+missing input   reads data/berth_lookup.csv
+no seed         a random sample, no seed
+no lock file    no pinned versions
+README drift    names containers.csv
 ```
 
-- The author is a senior analyst; the figure goes in the quarterly note
-- The README says: put `containers.csv` in `data/`, install, run
-- Nothing is wrong that the author would notice: it runs on his laptop
+- A repository a senior analyst sent last quarter
+- Every finding is in the files, so a machine can find it
+- A hand edit leaves no trace in the files: only a reviewer who traces each figure finds it
 
-#### [day1#five-failures] Five failures before the script ran to the end
+#### [day1#rerun-cost] Nineteen hours of setup; about eighteen hours saved every quarter after
 
-*The re-run log*
+*The policy pays*
 
-| # | What failed | Kind |
-| --- | --- | --- |
-| 1 | A path to a folder on the author's own computer | path |
-| 2 | README names `containers.csv`; the file is `containers_q3.csv` | documentation |
-| 3 | `berth_lookup.csv` is read but not in the repository | missing input |
-| 4 | `DataFrame.append` is gone in pandas 2; no version pinned | library version |
-| 5 | Two runs, two figures: an unseeded sample of 2,000 | randomness |
+- Five automated checks, a template, one reviewer item
+- The first quarter roughly breaks even
+- The policy moves the cost from the reviewer to the analyst, where it is smallest
 
-#### [day1#the-silent-gap] It ran, and gave 5.18 days against the reported 4.60
+- **Your call as head of unit.** A repository that fails the automated check goes back to its analyst before the review starts. The review clock starts when it passes.
 
-*The sixth failure*
-
-```python
-# file: dwell.py
-imports = boxes[boxes.move_type != "export"]
-```
-
-- The filter keeps **transshipment** with imports
-- The report removed transshipment by hand, in a spreadsheet
-- No file records that step: only the gap shows it
-- Filter on imports in code: 4.60, reproduced
-
-> **What goes wrong.** The manual step is the dangerous one: no error, a plausible number, and a reviewer who reads before re-running never sees it.
-
-#### [day1#failure-kinds] One repository rule for each kind of failure
-
-*Rules from the log*
-
-- **Paths and inputs.** Relative paths only; every input in the repository or named with its owner
-- **Environment.** A lock file (`uv.lock`) and the one command that installs from it
-- **Determinism.** A fixed seed in code; no step outside the code
-
-#### [day1#rerun-cost] A re-run is the cheapest check that finds the most expensive errors
-
-*The cost*
-
-- With the rules followed, a re-run is one command and a comparison
-- Without them, it is the 25 minutes of Lab 1.3
-- The rules move the cost from the reviewer to the analyst, where it is smallest
-
-- **Your call as head of unit.** A repository that does not re-run goes back to its analyst before the review starts. The review clock starts when it runs.
-
-#### [day1#check-dangerous-failure] Which failure is most dangerous to the unit?
+#### [day1#check-enforce-manual] How is the manual-step rule enforced?
 
 *Checkpoint*
 
-**Question:** A re-run of a colleague's repository meets four problems. Which one most threatens the quality of what the unit releases?
+**Question:** The policy says every step from source to figure is in the code. Manual steps cost 9.8 hours last quarter. How should the unit enforce this rule?
 
-- A. The script crashes on a missing file
-- B. An old library call fails with an error
-- C. The README names the wrong file
-- D. A step done by hand that no file records
+- A. An automated check that runs on every commit
+- B. A template repository for new analyses
+- C. A reviewer item: trace each reported figure to the line of code that makes it
+- D. A sentence in every README reminding analysts of the rule
 
-#### [day1#lab-1-3] Re-run a senior analyst's repository
+#### [day1#lab-1-3] Rules from a quarter of re-runs
 
 Lab 1.3 · 25 min
 
-Re-run a colleague's cargo-dwell analysis from its repository, record every step that failed and its kind, and reproduce the reported figure.
+Turn the unit's record of 40 re-runs into a repository policy: hours lost by kind, a checkable rule for each, how each is enforced (with an automated check run on a colleague's repository), and the hours the policy saves.
 
-[D1_3_rerun_repository.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_rerun_repository.ipynb)
+[D1_3_repository_policy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D1_3_repository_policy.ipynb)
 
-- [ ] Follow the README exactly (5 min)
-- [ ] Log each failure with its kind (8 min)
-- [ ] Fix a copy until it runs (7 min)
-- [ ] Reproduce the reported figure or explain the gap (5 min)
-- [ ] ✱ Stretch: Write the repository rule that would have prevented each failure
+- [ ] Hours lost by kind (5 min)
+- [ ] A rule for each costly kind, with its evidence (8 min)
+- [ ] How each rule is enforced, and the automated check (7 min)
+- [ ] Hours saved, and the policy (5 min)
+- [ ] ✱ Stretch: Choose the rule to drop if the policy is too long
 
 ### Session 4: Rules for AI-assisted analysis
 
@@ -379,7 +415,7 @@ Re-run a colleague's cargo-dwell analysis from its repository, record every step
 
 *Why rules now*
 
-- Musawwada drafts code, numbers and summaries in seconds
+- The drafting assistant produces code, numbers and summaries in seconds
 - A fluent draft looks reviewed; it is not
 - The national guidelines put the duty to verify on the **user**
 
@@ -464,11 +500,11 @@ Write what analysts must verify, disclose and keep as evidence when an assistant
 *Day 1 · wrap-up*
 
 - **Proportionate.** The level comes from the effect of an error and the complexity, with written definitions a peer applies the same way.
-- **Re-run first.** From level 2 the reviewer re-runs from the repository and logs every failure; the log writes the repository rules.
+- **Automate by payback.** Automate the manual steps that pay back within a year, and run them in parallel before switching. The re-run log writes the repository policy.
 - **Checkable rules.** Assisted work is verified, disclosed and kept, and only public data goes to an assistant.
 
 #### [day1#next] Day 2: Review and develop
 
 *Next*
 
-Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and checklist; the labs also supply reference versions.
+Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and rules; the labs also supply reference versions, and the unit's checklist.

@@ -1,0 +1,25 @@
+error_id,month,output,cause,step_id,found,what
+E17,1,Quarterly tug usage,manual step,M8,in review,"match two files by vessel name, by eye"
+E13,2,Monthly crane downtime,manual step,M7,in review,filter the month's dates by hand
+E04,3,Weekly berth occupancy,manual step,M2,after release,copy the four terminal sheets into one workbook
+E12,3,Annual statistics,manual step,M6,in review,update chart labels and footnotes by hand
+E18,3,Quarterly tug usage,manual step,M8,in review,"match two files by vessel name, by eye"
+E01,4,Monthly cargo-dwell note,manual step,M1,after release,remove transshipment boxes by hand in a spreadsheet
+E05,4,Weekly berth occupancy,manual step,M2,after release,copy the four terminal sheets into one workbook
+E14,4,Monthly crane downtime,manual step,M7,after release,filter the month's dates by hand
+E06,5,Weekly berth occupancy,manual step,M2,in review,copy the four terminal sheets into one workbook
+E10,5,Monthly pilot hours,manual step,M4,in review,convert roster times to local time by hand
+E20,5,Tariff scenarios,method,,in review,a scenario used last year's volumes
+E02,6,Monthly cargo-dwell note,manual step,M1,in review,remove transshipment boxes by hand in a spreadsheet
+E11,6,Monthly pilot hours,manual step,M4,in review,convert roster times to local time by hand
+E24,6,Annual statistics,data,,in review,a duplicated vessel call
+E19,7,Weekly berth occupancy,method,,in review,a two-week average reported as weekly
+E07,8,Weekly berth occupancy,manual step,M2,after release,copy the four terminal sheets into one workbook
+E03,9,Monthly cargo-dwell note,manual step,M1,after release,remove transshipment boxes by hand in a spreadsheet
+E22,9,Gate no-shows,data,,in review,a source table loaded before its late records arrived
+E23,9,Monthly crane downtime,communication,,in review,a chart axis that did not start at zero
+E08,11,Weekly berth occupancy,manual step,M2,in review,copy the four terminal sheets into one workbook
+E09,11,Quarterly tariff revenue,manual step,M3,in review,retype the totals into the board paper's table
+E15,11,Monthly crane downtime,manual step,M7,in review,filter the month's dates by hand
+E21,11,Pilot fatigue note,inference,,in review,a difference of two shifts called a trend
+E16,12,Monthly crane downtime,manual step,M7,in review,filter the month's dates by hand
