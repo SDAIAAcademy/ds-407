@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2"]
 # ///
-"""Write the synthetic data of the case organisation, a fictional port authority on the Gulf coast, into labs/data/
+"""Write the synthetic data of the case organisation, a fictional port authority with four terminals, into labs/data/
 (seed 407).
 
 Everything here is invented: the authority, its people, its vessels and every number. The same files come out on

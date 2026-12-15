@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 1 (Assurance proportionate to risk) · 25 min.
 #
-# You are the head of the analytics unit of a fictional port authority on the Gulf coast (the case organisation). Last year the unit decided the
+# You are the head of the analytics unit of a fictional port authority with four terminals (the case organisation). Last year the unit decided the
 # assurance of each request case by case. You read the log of 30 requests, write the standard that sets the level
 # from the effect of an error and the complexity of the work, grade six new requests with it, and test it the only
 # way that counts: does a second reviewer, working alone with your standard, reach the same levels?

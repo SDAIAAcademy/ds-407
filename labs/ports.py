@@ -1,6 +1,6 @@
 """Helpers shared by every lab of Leading Analytical Work: Review, Standards and Stakeholders (DS-407).
 
-The case: a fictional port authority on the Gulf coast (the case organisation) and its analytics unit of twelve analysts. All data
+The case: a fictional port authority with four terminals (the case organisation) and its analytics unit of twelve analysts. All data
 is synthetic (prepare_data.py, seed 407).
 
     import ports as U

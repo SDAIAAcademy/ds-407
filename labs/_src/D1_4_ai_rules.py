@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 4 (Rules for AI-assisted analysis) · 25 min.
 #
-# You head the analytics unit of a fictional port authority on the Gulf coast (the case organisation).
+# You head the analytics unit of a fictional port authority with four terminals (the case organisation).
 # More and more of the unit's work starts as a draft by the unit's drafting assistant. The national Generative AI
 # Guidelines for Government set duties for every user; your unit needs them as rules an analyst can follow and a
 # reviewer can check: what is **verified**, what is **disclosed**, what process evidence is **kept**, what **data**

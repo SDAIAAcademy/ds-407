@@ -1,7 +1,7 @@
 # Leading Analytical Work: Review, Standards and Stakeholders: labs
 
 Notebooks for the SDAIA Academy course **DS-407 Leading Analytical Work: Review, Standards and Stakeholders**. Every
-lab works on **a fictional port authority on the Gulf coast** (the case organisation) and its analytics unit of twelve analysts. Each
+lab works on **a fictional port authority with four terminals** (the case organisation) and its analytics unit of twelve analysts. Each
 lab starts from files supplied in `data/`, so none depends on an earlier lab, and each has a solution in `solutions/`.
 All data is synthetic and generated with a fixed seed by `prepare_data.py`.
 
