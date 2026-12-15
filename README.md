@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-407 · Level 400
 
 Set the unit's quality standard, run review as a system, and hold the line on evidence with sponsors
 
-Participants lead the analytics unit of a fictional port authority on the Gulf coast (the case organisation): twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard, decide which manual steps to automate, turn a quarter of re-runs into repository rules, set the unit's rules for AI-assisted work and the hours to verify it, review colleagues' analyses and turn findings into feedback, agree a KPI definition with the domain teams that own it, and negotiate scope and deadline with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.
+Participants lead the analytics unit of a fictional port authority with four terminals (the case organisation): twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard, decide which manual steps to automate, turn a quarter of re-runs into repository rules, set the unit's rules for AI-assisted work and the hours to verify it, review colleagues' analyses and turn findings into feedback, agree a KPI definition with the domain teams that own it, and negotiate scope and deadline with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -18,11 +18,11 @@ Participants lead the analytics unit of a fictional port authority on the Gulf c
 
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
-| LO1 | Design a proportionate quality-assurance standard for analytical work, with assurance levels, a review checklist and sign-off rules, given the unit's log of 30 requests with their uses and risks | Performance | a standard with which a peer, working independently, assigns the same assurance levels to six new requests |
+| LO1 | Design a proportionate quality-assurance standard for analytical work, with assurance levels, sign-off rules, repository rules and a payback rule for automating manual steps, given the unit's log of 30 requests with their uses and risks, its error log and its record of re-runs | Performance | a standard with which a peer, working independently, assigns the same assurance levels to six new requests |
 | LO2 | Review analyses by others, including assistant-drafted ones, rank findings by their effect on the decision and calibrate severity with a second reviewer, given three seeded-flaw analysis repositories | Performance | review notes that find the seeded critical flaws, and a severity agreement table with the second reviewer |
-| LO3 | Design rules for AI-assisted analysis covering verification, disclosure and the process evidence each analyst keeps, and audit the unit's work against them, given the national generative AI guidelines and a log of the unit's assisted analyses | Performance | a one-page rule set and an audit of five assisted analyses against it |
+| LO3 | Design rules for AI-assisted analysis covering verification, disclosure and the process evidence each analyst keeps, and plan the verification capacity they need, given the national generative AI guidelines and the unit's log of assisted drafts | Performance | a one-page rule set and a verification rule whose weekly demand fits the unit's hours |
 | LO4 | Prepare feedback and a development plan for an analyst from review findings, given a reviewed notebook and the analyst's skills profile | Applied | a feedback note and three-month plan that a peer judges specific |
-| LO5 | Lead a negotiation with a sponsor on scope, deadline and evidence threshold and record the agreement, given a role-played sponsor whose constraints change during the meeting | Performance | an analysis agreement and an observer's rubric score |
+| LO5 | Lead a negotiation with a sponsor on scope and deadline, and agree a KPI definition with the domain teams that own it, recording both, given a role-played sponsor whose constraints change during the meeting and two teams' definitions of one KPI | Performance | a scope agreement, a signed KPI definition card and an observer's rubric score |
 | LO6 | Decide how to respond to pressure to change or suppress a finding, and record the reasons, given a scripted request to remove an unfavourable subgroup result | Performance | a decision record citing the unit's standard and the ethics principles |
 
 <!-- academy:units -->
@@ -38,7 +38,7 @@ Participants lead the analytics unit of a fictional port authority on the Gulf c
 
 ## Case study
 
-**A fictional port authority on the Gulf coast.** The port authority is the case organisation; its analytics unit of twelve analysts serves marine operations, commercial affairs, finance and staffing, with more and more work starting as a draft by the unit's drafting assistant. Participants, as the unit's head, write the assurance standard from a log of 30 requests, adapt a published checklist, re-run a colleague's cargo-dwell repository, set rules for assisted work and audit five assisted analyses, calibrate severity with a second reviewer on a seeded-flaw berth-delay analysis, write feedback and a review rota, and negotiate scope, evidence and a pressured subgroup finding with two role-played sponsors. The capstone is the quality-assurance pack for the marine pilot staffing analysis. All data is synthetic and generated with a fixed seed.
+**A fictional port authority.** The port authority is the case organisation; its analytics unit of twelve analysts serves marine operations, commercial affairs, finance and staffing, with more and more work starting as a draft by the unit's drafting assistant. Participants, as the unit's head, write the assurance standard from a log of 30 requests, choose which manual step to automate from a year of errors, write repository rules from a quarter of re-runs, set rules for assisted work and the hours to verify it, calibrate severity with a second reviewer on a seeded-flaw berth-delay analysis, write feedback and a review rota, agree a KPI definition and test a queueing method new to the unit, and negotiate scope and a pressured subgroup finding with two role-played sponsors. The capstone is the quality-assurance pack for the marine pilot staffing analysis. All data is synthetic and generated with a fixed seed.
 
 The roles: the head of the analytics unit (the participant's role); two senior analysts, the second reviewer (A01) and the analyst whose repositories are re-run (A02); a new analyst (A10); the director of marine operations and the deputy chief executive for commercial affairs, the two sponsors; the data protection officer. The case names nobody: people appear by role, analysts by code (A01 to A12) and vessel masters by code. All are invented roles in a fictional authority.
 
@@ -65,9 +65,9 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 ## Capstone
 
-A quality-assurance pack for one high-risk analysis (applied standard, review report, analysis agreement, board quality statement), submitted as a repository, followed by a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor
+A quality-assurance pack for one high-risk analysis (applied standard, review report, scope and definition agreement, board quality statement), submitted as a repository, followed by a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor
 
-**Submission:** A public GitHub repository link holding the pack (the applied standard, the review report, the analysis agreement and the board quality statement) with its commit history; then a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor, observed against a rubric.
+**Submission:** A public GitHub repository link holding the pack (the applied standard, the review report, the scope and definition agreement and the board quality statement) with its commit history; then a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor, observed against a rubric.
 
 The brief and the practice version of the analysis are in [`labs/capstone/`](labs/capstone/README.md). The capstone pack is 50% of the assessment, the chaired meeting 30% and a supervised review without AI assistance 20%; passing is 70% overall and at least 60% on each component.
 
@@ -83,6 +83,7 @@ Three teaching days of four 50-minute sessions: about 20 minutes of concepts, a 
 ## Prerequisites
 
 - DS-310 Problem Framing and Analytical Review
+- DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce
 - Has reviewed an analysis written by someone else and written comments the author acted on
 - Uses version control for analysis code
 
