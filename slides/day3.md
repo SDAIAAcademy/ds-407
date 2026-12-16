@@ -53,6 +53,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Offer options when a request cannot be met as asked
 - Record what was agreed and what was not
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#the-ask] "I need the slot-booking result for the board in a week"
 
 *The request*
@@ -157,6 +159,8 @@ Role-play the director of marine operations, who wants the berth-allocation resu
 - Explain why two teams' figures for one KPI differ, from their definitions
 - Agree a KPI definition owned and signed by the domain team, with change control
 - Test a new method on a known answer and plan an expert review before its first result is used
+
+Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#two-figures] Last year's berth waiting: 14.09 hours a call, or 13.26
 
@@ -291,6 +295,8 @@ Compute last year's berth waiting under the two teams' definitions, write the de
 - Respond with options that keep the finding
 - Record a decision with its reasons and references
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#the-email] "Please take the feeder table out of the paper"
 
 *The request*
@@ -387,6 +393,8 @@ Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from
 - Write a quality statement a board can read
 - Correct a released figure quickly and openly
 - Link a correction to the change in process
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#quality-statement] A quality statement a board reads in a minute
 

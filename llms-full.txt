@@ -69,6 +69,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Grade a request by the effect of an error and the complexity of the work
 - Assign an assurance level with a matrix a peer applies the same way
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#log-shows] The errors readers found came from work checked too little for its use
 
 *Last year's log*
@@ -182,6 +184,8 @@ Read the unit's log of 30 requests, write the assurance matrix with its escalato
 - Trace the errors in recurring outputs to the manual steps that let them in
 - Rank manual steps by the yearly cost of their time and errors against the cost to automate
 - Prove an automated step with a parallel run on months whose figures are known
+
+Course map: Day 1 of 3, session 2 of 4
 
 #### [day1#manual-step-errors] Three errors in four came from a step done by hand
 
@@ -315,6 +319,8 @@ From last year's error log, count the errors of each manual step, rank the eight
 - Write repository rules a reviewer can check, each with its evidence
 - Choose how each rule is enforced, by template, automated check or reviewer item, from its cost and what it can see
 
+Course map: Day 1 of 3, session 3 of 4
+
 #### [day1#rerun-rule] Each analyst knows how to keep a repository that re-runs; the unit needs a rule
 
 *Recall DS-206 and DS-310*
@@ -426,6 +432,8 @@ Turn the unit's record of 40 re-runs into a repository policy: hours lost by kin
 - Turn the national generative AI guidelines into rules for analytical work
 - Specify the process evidence each analyst keeps
 - Test a rule set on real cases before adopting it
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#assisted-share] When an assistant drafts the analysis, the analyst's duty does not move
 
@@ -567,6 +575,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Measure agreement between two reviewers, beyond chance
 - Turn disagreements into clearer checklist wording
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#the-draft] "Slot booking has halved waiting at T2. Extend it to all terminals."
 
 *The draft*
@@ -694,6 +704,8 @@ Review a seeded-flaw berth-delay analysis independently with a partner (AI-off),
 - Recognise rubber-stamping in verification records
 - Set a verification rule, with a cap and a monitor, whose demand fits capacity
 
+Course map: Day 2 of 3, session 2 of 4
+
 #### [day2#assisted-volume] In week 5 the assistant opened to every analyst, and drafts nearly doubled
 
 *Eight weeks of drafts*
@@ -819,6 +831,8 @@ From eight weeks of assisted drafts, compare verification demand with the 16 hou
 - Write feedback that names the reasoning, not only the error
 - Plan development with goals, evidence and unaided practice
 
+Course map: Day 2 of 3, session 3 of 4
+
 #### [day2#seven-to-three] Seven findings is a review; three is feedback
 
 *From review to feedback*
@@ -922,6 +936,8 @@ Turn review findings on a new analyst's notebook into a feedback note that names
 - Estimate a quarter's review hours from assurance levels
 - Assign reviewers under separation and seniority rules
 - Use review pairings to develop analysts
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#levels-to-hours] Assurance levels turn into review hours
 
@@ -1059,6 +1075,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Offer options when a request cannot be met as asked
 - Record what was agreed and what was not
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#the-ask] "I need the slot-booking result for the board in a week"
 
 *The request*
@@ -1163,6 +1181,8 @@ Role-play the director of marine operations, who wants the berth-allocation resu
 - Explain why two teams' figures for one KPI differ, from their definitions
 - Agree a KPI definition owned and signed by the domain team, with change control
 - Test a new method on a known answer and plan an expert review before its first result is used
+
+Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#two-figures] Last year's berth waiting: 14.09 hours a call, or 13.26
 
@@ -1297,6 +1317,8 @@ Compute last year's berth waiting under the two teams' definitions, write the de
 - Respond with options that keep the finding
 - Record a decision with its reasons and references
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#the-email] "Please take the feeder table out of the paper"
 
 *The request*
@@ -1393,6 +1415,8 @@ Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from
 - Write a quality statement a board can read
 - Correct a released figure quickly and openly
 - Link a correction to the change in process
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#quality-statement] A quality statement a board reads in a minute
 

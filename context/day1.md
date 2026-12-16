@@ -53,6 +53,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Grade a request by the effect of an error and the complexity of the work
 - Assign an assurance level with a matrix a peer applies the same way
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#log-shows] The errors readers found came from work checked too little for its use
 
 *Last year's log*
@@ -166,6 +168,8 @@ Read the unit's log of 30 requests, write the assurance matrix with its escalato
 - Trace the errors in recurring outputs to the manual steps that let them in
 - Rank manual steps by the yearly cost of their time and errors against the cost to automate
 - Prove an automated step with a parallel run on months whose figures are known
+
+Course map: Day 1 of 3, session 2 of 4
 
 #### [day1#manual-step-errors] Three errors in four came from a step done by hand
 
@@ -299,6 +303,8 @@ From last year's error log, count the errors of each manual step, rank the eight
 - Write repository rules a reviewer can check, each with its evidence
 - Choose how each rule is enforced, by template, automated check or reviewer item, from its cost and what it can see
 
+Course map: Day 1 of 3, session 3 of 4
+
 #### [day1#rerun-rule] Each analyst knows how to keep a repository that re-runs; the unit needs a rule
 
 *Recall DS-206 and DS-310*
@@ -410,6 +416,8 @@ Turn the unit's record of 40 re-runs into a repository policy: hours lost by kin
 - Turn the national generative AI guidelines into rules for analytical work
 - Specify the process evidence each analyst keeps
 - Test a rule set on real cases before adopting it
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#assisted-share] When an assistant drafts the analysis, the analyst's duty does not move
 

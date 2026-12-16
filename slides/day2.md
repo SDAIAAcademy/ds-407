@@ -53,6 +53,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Measure agreement between two reviewers, beyond chance
 - Turn disagreements into clearer checklist wording
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#the-draft] "Slot booking has halved waiting at T2. Extend it to all terminals."
 
 *The draft*
@@ -180,6 +182,8 @@ Review a seeded-flaw berth-delay analysis independently with a partner (AI-off),
 - Recognise rubber-stamping in verification records
 - Set a verification rule, with a cap and a monitor, whose demand fits capacity
 
+Course map: Day 2 of 3, session 2 of 4
+
 #### [day2#assisted-volume] In week 5 the assistant opened to every analyst, and drafts nearly doubled
 
 *Eight weeks of drafts*
@@ -305,6 +309,8 @@ From eight weeks of assisted drafts, compare verification demand with the 16 hou
 - Write feedback that names the reasoning, not only the error
 - Plan development with goals, evidence and unaided practice
 
+Course map: Day 2 of 3, session 3 of 4
+
 #### [day2#seven-to-three] Seven findings is a review; three is feedback
 
 *From review to feedback*
@@ -408,6 +414,8 @@ Turn review findings on a new analyst's notebook into a feedback note that names
 - Estimate a quarter's review hours from assurance levels
 - Assign reviewers under separation and seniority rules
 - Use review pairings to develop analysts
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#levels-to-hours] Assurance levels turn into review hours
 

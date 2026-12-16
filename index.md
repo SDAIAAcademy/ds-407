@@ -175,4 +175,4 @@ A quality-assurance pack for one high-risk analysis (applied standard, review re
 
 SDAIA Academy · Data Science Track · Leading Analytical Work: Review, Standards and Stakeholders
 
-Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit b7e8983
+Course version 2027.2.0 · engine 1.1.1 · built 2026-12-15 · commit b7e8983
