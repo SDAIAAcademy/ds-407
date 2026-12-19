@@ -3,22 +3,37 @@
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Four sessions, four artefacts of the unit's quality system: an assurance standard, a decision on which manual step to automate first, a repository policy from a quarter of re-runs, and rules for assisted work. Every lab starts from supplied files: nobody needs a result from an earlier lab today.</p></aside>
+  <aside class="notes"><p>Four sessions, four pieces of the unit's quality system: a standard for checking, a decision on which manual step to automate first, a repository policy from a quarter of re-runs, and rules for assisted work. Every lab starts from supplied files: nobody needs a result from an earlier lab today.</p></aside>
+</section>
+
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The whole course on one slide; about a minute, from left to right. Day 1 writes the unit's standard and rules. Day 2 runs them: two reviewers on one analysis, the hours to verify assisted drafts, feedback, a review rota. Day 3 takes them to the people who ask for the work. On the capstone day each participant assures one high-risk analysis and chairs its review meeting. Do not explain the words in the session titles now: each is introduced on the slide that first needs it. Every session opens with this map, marked "You are here".</p></aside>
+</section>
+
+<section class="slide" id="course-assumes" data-label="Refresher">
+  <div class="kicker">Refresher</div>
+  <h2>Three ideas this course takes as known</h2>
+  <ul class="bullets">
+    <li class="frag">A <dfn data-term="repository|repositories">repository</dfn> holds an analysis: its code, its inputs, a README that explains them, and every saved version.</li>
+    <li class="frag">To <dfn data-term="re-run|re-runs|re-ran">re-run</dfn> an analysis is to run it again from its repository and compare the figures with the report.</li>
+    <li class="frag">A <dfn>generative AI</dfn> assistant drafts code, numbers and text that can read well and still be wrong.</li>
+  </ul>
+  <aside class="notes"><p>Two minutes: a refresher, not a lesson. Before each press, say the term and ask for it in the room's own words, then show the line. Press 1: the repository. Press 2: the re-run. Press 3: the generative AI assistant. The three lines are all Day 1 needs; depth on repositories, re-runs and assistants is in DS-206, and on reviewing one analysis in DS-310.</p></aside>
 </section>
 
 <section class="slide" id="the-unit" data-lo="LO1">
   <div class="kicker">The case</div>
-  <h2>Twelve analysts, four sponsors, and no shared rule for checking</h2>
+  <h2>An analytics unit of twelve, and you lead it</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li><b>A fictional port authority</b>: four terminals, marine pilots and tugs, a board that decides tariffs and capital</li>
-      <li>The analytics unit serves marine operations, commercial affairs, finance and staffing</li>
-      <li>Three senior analysts, six mid-level, three juniors</li>
-      <li>More and more drafts start with the unit's <b>drafting assistant</b></li>
+      <li class="frag" data-frag="a">Marine operations, commercial affairs, finance and staffing send the unit requests</li>
+      <li class="frag" data-frag="b">Three senior analysts, six mid-level, three juniors</li>
+      <li class="frag" data-frag="b">More and more drafts start with the unit's <b>drafting assistant</b></li>
     </ul>
-    <div class="card c-teal"><h4>You are the head of the unit</h4><p class="small mb0">Your job is no longer to review one analysis well: it is to make every analysis reviewed well enough, by someone, on time.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>Your job</h4><p class="small mb0">No longer to review one analysis well: to have every analysis reviewed well enough, by someone, on time. Today the unit has no shared rule for that.</p></div>
   </div>
-  <aside class="notes"><p>All data and people are invented. The roles that return: the second reviewer (A01, a senior analyst), the senior analyst whose repositories we re-run (A02), the new analyst (A10), the director of marine operations and the deputy chief executive for commercial affairs (sponsors, Day 3), and the data protection officer. The case names nobody: people appear by role, analysts and vessel masters by code.</p></aside>
+  <aside class="notes"><p>Press 1: who sends requests. Press 2: the twelve analysts and their assistant. Press 3: the job of the head of unit, the participant's role all week.</p><p>All data and people are invented. The roles that return: the second reviewer (A01, a senior analyst), the senior analyst whose repositories we re-run (A02), the new analyst (A10), the director of marine operations and the deputy chief executive for commercial affairs (Day 3), and the data protection officer. The case names nobody: people appear by role, analysts and vessel masters by code.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -27,45 +42,41 @@
 
 <section class="slide" id="log-shows" data-lo="LO1">
   <div class="kicker">Last year's log</div>
-  <h2>The errors readers found came from work checked too little for its use</h2>
-  <div class="cols cols-2">
-    <div class="stack">
-      <div class="stat"><div class="big">5 of 10</div><div class="lbl">under-assured requests had an error found after release</div></div>
-      <div class="stat"><div class="big">1 of 20</div><div class="lbl">of the others did</div></div>
-    </div>
-    <ul class="bullets">
-      <li>"Under-assured": a lower level than the standard you write in Lab 1.1 requires</li>
-      <li>A board paper on a fee change got a self-check; so did a public dwell statistic</li>
-      <li>Two crane-downtime requests, alike in every way, got level 1 and level 3</li>
-    </ul>
+  <h2>30 requests: how often did a reader find an error after release?</h2>
+  <p class="lead"><dfn>Assurance</dfn> is the checking an analysis gets before anyone uses it. Ten of the 30 got less than their use called for: a board paper on a fee, a public figure on cargo dwell (the days a container stays in port).</p>
+  <div class="cols cols-3">
+    <div class="stat frag"><div class="big">5 of 10</div><div class="lbl">under-assured requests had an error found after release</div></div>
+    <div class="stat frag"><div class="big">1 of 20</div><div class="lbl">of the others did</div></div>
+    <div class="card c-amber frag"><h4>Two crane requests</h4><p class="small mb0">Alike in every way. One got a self-check, the other an independent review.</p></div>
   </div>
-  <aside class="notes"><p>From Lab 1.1, the log of 30 requests (synthetic). Ask: what does R07 against R19 tell you? The level depended on who asked and who was free. That is the problem a standard solves: the same request gets the same checking, whoever handles it.</p></aside>
+  <aside class="notes"><p>Read the two sentences, then ask each table to write two numbers: of the ten that got too little checking, how many had an error found by a reader? And of the other twenty? Press 1: five of ten. Press 2: one of twenty. "Under-assured" means a lower level than the standard of Lab 1.1 requires. Press 3: requests R07 and R19. Say it: the checking depended on who asked and who was free. A standard gives the same request the same checking, whoever handles it.</p><p>From Lab 1.1, the log of 30 requests (synthetic).</p></aside>
 </section>
 
 <section class="slide" id="four-roles" data-lo="LO1">
-  <div class="kicker">Who does what</div>
-  <h2>Four roles, and the assurer is never the analyst</h2>
+  <div class="kicker">Four roles</div>
+  <h2>Who asks, who does, who checks, who signs?</h2>
   <div class="cols cols-4">
-    <div class="card c-navy"><h4>Commissioner</h4><p class="small mb0">Asks for the analysis and owns the decision it serves</p></div>
-    <div class="card c-teal"><h4>Analyst</h4><p class="small mb0">Does the work and checks it first</p></div>
-    <div class="card c-cyan"><h4>Assurer</h4><p class="small mb0">Checks it independently, to the level required</p></div>
-    <div class="card c-purple"><h4>Approver</h4><p class="small mb0">Signs off that it is fit for its use</p></div>
+    <div class="card c-navy frag" data-frag="a"><h4><dfn data-term="commissioner|sponsor">Commissioner</dfn></h4><p class="small mb0">Asks for the analysis and owns the decision it serves; also called the sponsor</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>Analyst</h4><p class="small mb0">Does the work and checks it first</p></div>
+    <div class="card c-cyan frag" data-frag="b"><h4><dfn>Assurer</dfn></h4><p class="small mb0">Checks it independently, to the level required</p></div>
+    <div class="card c-purple frag" data-frag="c"><h4><dfn>Approver</dfn></h4><p class="small mb0">Signs off that it is fit for its use</p></div>
   </div>
-  <div class="callout note mt"><b>From the AQuA Book.</b> The UK government's guide to quality analysis (2025 edition) names these four roles and requires the assurer to be independent of the analyst; the degree of separation grows with the importance of the output.</div>
-  <aside class="notes"><p>The AQuA Book is a published guide, not a Saudi rule: we borrow its structure because it is the most complete public framework for analytical assurance. In a unit of twelve, one person often holds two roles; the rule is that nobody assures or approves their own analysis.</p><p>Sources: HM Government Analysis Function, The AQuA Book (2025), glossary and section 3.</p></aside>
+  <div class="callout note mt frag" data-frag="d"><b>The assurer is never the analyst.</b> The AQuA Book, the UK government's guide to quality analysis (2025), names these roles; the more important the output, the greater the separation.</div>
+  <aside class="notes"><p>Press 1: the commissioner and the analyst. Press 2: the assurer. Press 3: the approver. After each, ask who does this in the participants' own units; many have no name for the third or fourth. Press 4: the rule of independence and its source.</p><p>The AQuA Book is a published guide, not a Saudi rule: we borrow its structure because it is the most complete public framework for analytical assurance. In a unit of twelve, one person often holds two roles; the rule is that nobody assures or approves their own analysis.</p><p>Sources: HM Government Analysis Function, The AQuA Book (2025), glossary and section 3.</p></aside>
 </section>
 
 <section class="slide" id="risk-two-axes" data-lo="LO1">
-  <div class="kicker">Proportionate</div>
-  <h2>Assurance grows with the effect of an error and the complexity of the work</h2>
+  <div class="kicker">The matrix</div>
+  <h2>How much checking does a request deserve?</h2>
+  <p class="small">Four levels: 1 is a self-check, 4 is two independent reviewers.</p>
   <div class="matrix" style="grid-template-columns: 180px repeat(3, 1fr)">
     <div class="lbl">effect \ complexity</div><div class="lbl">low</div><div class="lbl">medium</div><div class="lbl">high</div>
-    <div class="lbl">high</div><div>3</div><div>3</div><div>4</div>
-    <div class="lbl">medium</div><div>2</div><div>2</div><div>3</div>
-    <div class="lbl">low</div><div>1</div><div>1</div><div>2</div>
+    <div class="lbl">high</div><div class="frag" data-frag="a">3</div><div class="frag" data-frag="a">3</div><div class="frag" data-frag="a">4</div>
+    <div class="lbl">medium</div><div class="frag" data-frag="b">2</div><div class="frag" data-frag="b">2</div><div class="frag" data-frag="b">3</div>
+    <div class="lbl">low</div><div class="frag" data-frag="b">1</div><div class="frag" data-frag="b">1</div><div class="frag" data-frag="b">2</div>
   </div>
-  <p class="caption">The reference matrix of Lab 1.1. Business risk is the effect of an error and its likelihood; complexity raises the likelihood.</p>
-  <aside class="notes"><p>Read one row: a high-effect request (a board, tariff, capital or safety decision) never gets less than level 3. Complexity moves a request up only at the edges. Participants will argue for other cells: good, as long as a peer can apply them.</p><p>Sources: The AQuA Book (2025), section 3, proportionate assurance and the risk matrix.</p></aside>
+  <p class="caption frag" data-frag="c"><dfn>Proportionate assurance</dfn>: more checking where an error does more harm (effect) or is more likely (complexity).</p>
+  <aside class="notes"><p>Explain the two axes: the effect of an error, and the complexity of the work. Ask: "A simple count decides a fee at the board. High effect, low complexity: which level?" Take a vote. Press 1: the top row. A high-effect request (a board, tariff, capital or safety decision) never gets less than level 3, however simple. Press 2: the other rows; complexity moves a request up only at the edges. Press 3: the name for this, proportionate assurance.</p><p>The AQuA Book calls the pair business risk: the effect of an error and its likelihood, and complexity raises the likelihood. This is the reference matrix of Lab 1.1. Participants will argue for other cells: good, as long as a peer can apply them.</p><p>Sources: The AQuA Book (2025), section 3, proportionate assurance and the risk matrix.</p></aside>
 </section>
 
 <section class="slide" id="four-levels" data-lo="LO1">
@@ -73,41 +84,42 @@
   <h2>Each level names who checks, who re-runs and who signs</h2>
   <table class="t small">
     <tr><th>Level</th><th>Assurer</th><th>Re-run</th><th>Approver</th></tr>
-    <tr><td><b>1</b> Self-check</td><td>The analyst, with the checklist</td><td>By the analyst</td><td>The requester's manager</td></tr>
-    <tr><td><b>2</b> Peer review</td><td>Another analyst of the unit</td><td>By the reviewer</td><td>A senior analyst</td></tr>
-    <tr><td><b>3</b> Independent review</td><td>A senior analyst who took no part</td><td>By the reviewer, from the repository</td><td>The head of the unit</td></tr>
-    <tr><td><b>4</b> Second opinion</td><td>A senior analyst and a second reviewer</td><td>By both</td><td>Head of unit and requesting director</td></tr>
+    <tr><td><b>1</b> Self-check</td><td class="frag" data-frag="a">The analyst, with the checklist</td><td class="frag" data-frag="a">By the analyst</td><td class="frag" data-frag="a">The requester's manager</td></tr>
+    <tr><td><b>2</b> Peer review</td><td class="frag" data-frag="b">Another analyst of the unit</td><td class="frag" data-frag="b">By the reviewer</td><td class="frag" data-frag="b">A senior analyst</td></tr>
+    <tr><td><b>3</b> Independent review</td><td class="frag" data-frag="c">A senior analyst who took no part</td><td class="frag" data-frag="c">By the reviewer, from the repository</td><td class="frag" data-frag="c">The head of the unit</td></tr>
+    <tr><td><b>4</b> Second opinion</td><td class="frag" data-frag="d">A senior analyst and a second reviewer</td><td class="frag" data-frag="d">By both</td><td class="frag" data-frag="d">Head of unit and requesting director</td></tr>
   </table>
-  <aside class="notes"><p>Levels are defined by people and evidence, not by adjectives like "thorough". Ask: which level costs the unit most hours? Level 4 is rare by design: in next quarter's pipeline, 4 of 40 analyses (Lab 2.4).</p></aside>
+  <aside class="notes"><p>One press a level. Press 1: level 1. Press 2: level 2. Before press 3 ask: "A paper for the board: who should sign it?" Press 3: the head of the unit, at level 3. Press 4: level 4, where the requesting director signs too.</p><p>Levels are defined by people and evidence, not by adjectives like "thorough". Level 4 is rare by design: in next quarter's pipeline, 4 of 40 analyses (Lab 2.4).</p></aside>
 </section>
 
 <section class="slide" id="escalators" data-lo="LO1">
-  <div class="kicker">Escalators</div>
-  <h2>Two uses add a level, whatever the matrix says</h2>
+  <div class="kicker">Beyond the matrix</div>
+  <h2>Two uses add a level: the <dfn data-term="escalator|escalators">escalators</dfn></h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Public release</h4><p class="small mb0">The figure leaves the authority: a bulletin, a ministry indicator, a regulator's return. A published error cannot be quietly corrected.</p></div>
-    <div class="card c-amber"><h4>Safety use</h4><p class="small mb0">The result sets safety staffing (pilots on duty), a navigation limit or a safety rule. The effect of an error falls on people, not on a budget.</p></div>
+    <div class="card c-coral frag"><h4>Public release</h4><p class="small mb0">The figure leaves the authority: a bulletin, a ministry indicator. A published error cannot be quietly corrected.</p></div>
+    <div class="card c-amber frag"><h4>Safety use</h4><p class="small mb0">The result sets pilots on duty, a navigation limit or a safety rule. An error falls on people, not on a budget.</p></div>
   </div>
-  <div class="callout tip mt"><b>Personal data</b> does not raise the level. It adds a check by the data protection officer before the output leaves the unit.</div>
-  <aside class="notes"><p>Why not raise the level for personal data? The level is about whether the answer is right; personal data is about whether it may leave at all. Mixing the two makes every HR count a level 3. Keep them separate: the unit's checklist has a privacy and classification item at every level (standard S-4).</p><p>Safety use means the result sets who or what keeps people safe: pilots on duty, a navigation limit, a safety rule. A berth count used to set the coming month's berth windows (N1) is not a safety use.</p></aside>
+  <div class="callout tip mt frag"><b>Personal data</b> does not raise the level. It adds a check by the data protection officer before the output leaves the unit.</div>
+  <aside class="notes"><p>Ask: "Which two uses would you treat more strictly than the matrix does?" Press 1: public release. Press 2: safety use. Then ask: "A staff count for human resources holds personal data. Does its level rise?" Press 3: no, another check is added.</p><p>The level is about whether the answer is right; personal data is about whether it may leave at all. Mixing the two makes every staff count a level 3. The unit's checklist has a privacy and classification item at every level (standard S-4). A berth count used to set the coming month's berth windows (N1) is not a safety use.</p></aside>
 </section>
 
 <section class="slide" id="definitions-matter" data-lo="LO1">
-  <div class="kicker">The test of a standard</div>
-  <h2>A peer applies your words, not your intentions</h2>
+  <div class="kicker">Testing the standard</div>
+  <h2>Will a colleague reach the same level with your definition?</h2>
+  <p class="lead">A first draft: "Medium effect: a moderate impact."</p>
   <div class="flow">
-    <div class="step c-teal"><b>1 · You grade</b>effect, complexity, public, safety for six new requests</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · A peer grades</b>the same six, alone, with your definitions</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Compare levels</b>every difference points at a definition</div>
+    <div class="step c-teal frag" data-frag="a"><b>1 · You grade</b>effect, complexity, public, safety for six new requests</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>2 · A peer grades</b>the same six, alone, with your definitions</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>3 · Compare levels</b>every difference points at a definition</div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> "Medium effect: a moderate impact." Two readers, two levels. Write what an error would change: "an operational decision for a month or more".</div>
-  <aside class="notes"><p>This is the evidence of outcome 1: a peer, working independently, assigns the same levels to six new requests. The usual culprit is "public": is a ministry indicator public? Is the annual statistics book? Decide and write it.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>A peer applies your words, not your intentions.</b> Write what an error would change: "an operational decision for a month or more".</div>
+  <aside class="notes"><p>Ask everyone to grade one request from their own unit with the draft sentence, then compare with a neighbour. Press 1: the test, graded twice. Press 2: the comparison. Ask: "How would you rewrite the sentence?" Press 3: say what an error would change.</p><p>This is the evidence of outcome 1: a peer, working independently, assigns the same levels to six new requests. The usual culprit is "public": tell the room that a ministry indicator and the annual statistics book are the two cases people read differently, and that the standard must decide both in writing.</p></aside>
 </section>
 
 <section class="slide" id="six-requests" data-lo="LO1">
-  <div class="kicker">The six new requests</div>
+  <div class="kicker">For the lab</div>
   <h2>Six requests the unit received this month</h2>
   <table class="t small">
     <tr><th>Id</th><th>Request</th><th>Use</th></tr>
@@ -118,7 +130,7 @@
     <tr><td>N5</td><td>Staff survey summary for human resources</td><td>Internal note, personal data</td></tr>
     <tr><td>N6</td><td>Evaluation of the berth-allocation pilot: continue or stop</td><td>Board decision</td></tr>
   </table>
-  <aside class="notes"><p>Reference levels, with the reference standard: N1 2, N2 3, N3 4, N4 3, N5 1 with the data protection officer's check, N6 3. Do not give them before the lab. N6 returns on Day 3: it is the analysis the sponsors argue about.</p></aside>
+  <aside class="notes"><p>Read the list aloud; Lab 1.1 grades it. Do not discuss levels before the lab. For you only, the levels with the reference standard: N1 2, N2 3, N3 4, N4 3, N5 1 with the data protection officer's check, N6 3. N6 returns on Day 3.</p></aside>
 </section>
 
 <section class="slide" id="check-public-statistic" data-lo="LO1">
@@ -147,114 +159,114 @@
 
 <section class="slide" id="manual-step-errors" data-lo="LO1">
   <div class="kicker">Last year's error log</div>
-  <h2>Three errors in four came from a step done by hand</h2>
+  <h2>24 errors: how many came from a step done by hand?</h2>
   <div class="cols cols-2">
-    <div class="bars">
+    <div class="stat frag" data-frag="a"><div class="big">18 of 24</div><div class="lbl">came from the eight manual steps between a source and a recurring figure</div></div>
+    <div class="bars frag" data-frag="b">
       <div class="row"><span>M2 copy sheets</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5</span></div>
       <div class="row"><span>M7 filter dates</span><div class="bar c-teal" style="--w:80%"></div><span class="val">4</span></div>
       <div class="row"><span>M1 drop transshipment</span><div class="bar c-coral" style="--w:60%"></div><span class="val">3</span></div>
       <div class="row"><span>M4, M8</span><div class="bar c-cyan" style="--w:40%"></div><span class="val">2 each</span></div>
       <div class="row"><span>M3, M6</span><div class="bar c-cyan" style="--w:20%"></div><span class="val">1 each</span></div>
     </div>
-    <div class="stat"><div class="big">18 of 24</div><div class="lbl">errors last year came from eight manual steps between a source and a recurring figure</div></div>
   </div>
-  <aside class="notes"><p>Synthetic error log of Lab 1.2. The other six errors were method, data, inference and communication errors: review catches those. A manual step repeats its risk every run, for as long as the figure is produced.</p><p>DS-206 teaches each analyst to keep steps in code. This session is the head of unit's question: which of the unit's recurring steps to automate first, and how to switch safely.</p></aside>
+  <p class="caption frag" data-frag="b">Transshipment: containers that change ship here and never enter the country.</p>
+  <aside class="notes"><p>Ask for a number from each table: how many of the 24? Press 1: 18, three in four. Press 2: which steps. A manual step repeats its risk every run, for as long as the figure is produced.</p><p>Synthetic error log of Lab 1.2. The other six errors were method, data, inference and communication errors: review catches those. Keeping steps in code is each analyst's craft (depth in DS-206); this session is the head of unit's question: which recurring step to automate first, and how to switch safely.</p></aside>
 </section>
 
 <section class="slide" id="two-costs" data-lo="LO1">
   <div class="kicker">What a manual step costs</div>
   <h2>A manual step costs time every run, and errors now and then</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Time</h4><p class="small mb0">Runs a year × minutes a run, at the unit's rate of 300 SAR an hour</p></div>
-    <div class="card c-coral"><h4>Errors</h4><p class="small mb0">Errors last year × the cost of one: rework, a correction, a wrong decision</p></div>
-    <div class="card c-purple"><h4>Payback</h4><p class="small mb0">Cost to automate ÷ yearly cost, in months</p></div>
+    <div class="card c-teal frag"><h4>Time</h4><p class="small mb0">Runs a year × minutes a run, at 300 Saudi riyals (SAR) an hour</p></div>
+    <div class="card c-coral frag"><h4>Errors</h4><p class="small mb0">Errors last year × the cost of one: rework, a correction, a wrong decision</p></div>
+    <div class="card c-purple frag"><h4><dfn>Payback</dfn></h4><p class="small mb0">The months until the saving covers the cost: cost to automate ÷ yearly cost × 12</p></div>
   </div>
-  <div class="callout note mt"><b>The guidance.</b> The government Analysis Function's strategy for reproducible pipelines names removing manual steps as a way to make analysis cheaper and more reliable.</div>
-  <aside class="notes"><p>The hour rate and the costs per error are invented for the case. In a real unit the cost of an error is the hardest number: use the rework hours recorded in the error log, and a judgement for errors that reached a decision.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
+  <aside class="notes"><p>Press 1: time. Press 2: errors. Ask: "Which number on these two cards would be hardest to find in your own unit?" Usually the cost of one error: use the rework hours in the error log, and a judgement for errors that reached a decision. Press 3: payback, which puts both costs against the cost to automate.</p><p>The hour rate and the costs per error are invented for the case. The UK government's Analysis Function gives the same advice in its strategy for reproducible pipelines: remove manual steps, and analysis becomes cheaper and more reliable.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
 </section>
 
 <section class="slide" id="rank-by-payback" data-lo="LO1">
   <div class="kicker">The ranking</div>
-  <h2>M2 takes the most time; M1 pays back first</h2>
+  <h2>Which step would you automate first?</h2>
   <table class="t small">
-    <tr><th>Step</th><th>Time (SAR)</th><th>Errors (SAR)</th><th>To automate (SAR)</th><th>Payback</th></tr>
-    <tr class="hl"><td>M1 drop transshipment by hand</td><td>1,200</td><td>18,000</td><td>1,800</td><td>1.1 months</td></tr>
-    <tr><td>M3 retype tariff totals</td><td>600</td><td>12,000</td><td>1,500</td><td>1.4</td></tr>
-    <tr><td>M7 filter dates by hand</td><td>600</td><td>6,000</td><td>900</td><td>1.6</td></tr>
-    <tr><td>M2 copy four terminal sheets</td><td>6,500</td><td>4,500</td><td>3,000</td><td>3.3</td></tr>
-    <tr><td>M8 match files by vessel name</td><td>1,800</td><td>8,000</td><td>12,000</td><td>14.7</td></tr>
+    <tr><th>Step</th><th>Time (SAR)</th><th>Errors (SAR)</th><th>To automate (SAR)</th><th>Payback (months)</th></tr>
+    <tr><td>M1 drop transshipment by hand</td><td>1,200</td><td>18,000</td><td>1,800</td><td class="frag" data-frag="a">1.1</td></tr>
+    <tr><td>M2 copy four terminal sheets</td><td>6,500</td><td>4,500</td><td>3,000</td><td class="frag" data-frag="a">3.3</td></tr>
+    <tr><td>M3 retype tariff totals</td><td>600</td><td>12,000</td><td>1,500</td><td class="frag" data-frag="a">1.4</td></tr>
+    <tr><td>M7 filter dates by hand</td><td>600</td><td>6,000</td><td>900</td><td class="frag" data-frag="a">1.6</td></tr>
+    <tr><td>M8 match files by vessel name</td><td>1,800</td><td>8,000</td><td>12,000</td><td class="frag" data-frag="a">14.7</td></tr>
   </table>
-  <aside class="notes"><p>Five of the eight steps, from the Lab 1.2 solution run. M2 runs every week and takes 22 hours a year, but its errors are cheap. M1 runs monthly, and its errors reached released figures.</p></aside>
+  <p class="frag" data-frag="b"><b>M2 takes the most time; M1 pays back first.</b></p>
+  <aside class="notes"><p>Ask the heading and take a show of hands; most rooms pick M2, the step that takes the most time. Give pairs a minute to compute one payback. Press 1: the five paybacks. Press 2: the conclusion.</p><p>Five of the eight steps, from the Lab 1.2 solution run, in the order of their numbers. M2 runs every week and takes 22 hours a year, but its errors are cheap. M1 runs monthly, and its errors reached released figures.</p></aside>
 </section>
 
 <section class="slide" id="not-every-step" data-lo="LO1">
-  <div class="kicker">Proportionate again</div>
-  <h2>Two steps do not pay back within a year: they stay manual, with a check</h2>
+  <div class="kicker">The slow ones</div>
+  <h2>What do you do with a step that pays back slowly?</h2>
   <div class="cols cols-2">
-    <div class="card c-amber"><h4>M8 · match files by vessel name</h4><p class="small mb0">40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.</p></div>
-    <div class="card c-amber"><h4>M6 · annual chart labels</h4><p class="small mb0">Once a year, two hours. Payback 16 months.</p></div>
+    <div class="card c-cyan"><h4>M8 · match files by vessel name</h4><p class="small mb0">40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.</p></div>
+    <div class="card c-cyan"><h4>M6 · annual chart labels</h4><p class="small mb0">Once a year, two hours. Payback 16 months.</p></div>
   </div>
-  <div class="callout tip mt"><b>The rule.</b> A step stays manual only with a written check: a second person compares the matched count, or the labels, before release.</div>
-  <aside class="notes"><p>The threshold of one year is the unit's standard (S-11 in the reference standard). Some units choose six months; the point is that the threshold is written down, so the choice is the same next year. The Analysis Function's minimum pipeline also allows a manual step only when it is documented.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
+  <div class="callout note mt frag"><b>The limit is one year.</b> Both steps stay manual.</div>
+  <div class="callout tip mt frag"><b>With a written check.</b> A second person compares the matched count, or the labels, before release.</div>
+  <aside class="notes"><p>Ask the heading: automate anyway, leave it alone, or something else? Press 1: the limit. Press 2: a step stays manual only with a written check.</p><p>The threshold of one year is the unit's standard (S-11 in the reference standard). Some units choose six months; the point is that the threshold is written down, so the choice is the same next year. The Analysis Function's minimum pipeline also allows a manual step only when it is documented.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
 </section>
 
 <section class="slide" id="one-filter" data-lo="LO1">
   <div class="kicker">Automating M1</div>
-  <h2>In code, the hand edit becomes one line that runs the same every month</h2>
+  <h2>Step M1, by hand and then in code</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="monthly dwell"><code class="language-python">imports = boxes[boxes.move_type == "import"]
+    <ul class="bullets">
+      <li>Every month an analyst deleted the transshipment rows in a spreadsheet</li>
+      <li class="frag" data-frag="a">Three times last year some rows were left in</li>
+      <li class="frag" data-frag="b">In code, the definition is one line a reviewer can read, the same every month</li>
+    </ul>
+    <pre class="code frag" data-frag="b" data-file="monthly dwell"><code class="language-python">imports = boxes[boxes.move_type == "import"]
 dwell = (imports.groupby("month")
          .dwell_days.mean().round(2))</code></pre>
-    <ul class="bullets">
-      <li>Before: an analyst deleted transshipment rows in a spreadsheet</li>
-      <li>Three times last year some were left in; twice the figure was released</li>
-      <li>After: the definition of the figure is in the code, where a reviewer can read it</li>
-    </ul>
   </div>
-  <aside class="notes"><p>The monthly extract has about 2,100 boxes a year. Ask: what would a reviewer have seen before? A spreadsheet with fewer rows and no record of which rows went.</p></aside>
+  <aside class="notes"><p>Ask: "You review this figure. What does the spreadsheet show you about the deleted rows?" Nothing: fewer rows, and no record of which ones went. Press 1: what that cost. Press 2: the same step in code.</p><p>The monthly extract has about 2,100 boxes a year.</p></aside>
 </section>
 
 <section class="slide" id="parallel-run" data-lo="LO1">
   <div class="kicker">Before switching</div>
-  <h2>Ten months agree; the two that differ are errors already in the log</h2>
+  <h2>Twelve months were released by hand. In how many will the code agree?</h2>
   <table class="t small">
-    <tr><th>Month</th><th>Released by hand</th><th>Automated</th><th>Explained by</th></tr>
-    <tr><td>1 to 3, 5 to 8, 10 to 12</td><td colspan="2">equal to the second decimal</td><td></td></tr>
-    <tr class="hl"><td>4</td><td>4.97 days</td><td>4.42 days</td><td>an M1 error found after release</td></tr>
-    <tr class="hl"><td>9</td><td>4.63 days</td><td>4.48 days</td><td>an M1 error found after release</td></tr>
+    <tr><th>Month</th><th>Released by hand</th><th>Automated</th><th><span class="frag" data-frag="b">Explained by</span></th></tr>
+    <tr class="frag" data-frag="a"><td>1 to 3, 5 to 8, 10 to 12</td><td colspan="2">equal to the second decimal</td><td></td></tr>
+    <tr class="hl frag" data-frag="b"><td>4</td><td>4.97 days</td><td>4.42 days</td><td>an M1 error found after release</td></tr>
+    <tr class="hl frag" data-frag="b"><td>9</td><td>4.63 days</td><td>4.48 days</td><td>an M1 error found after release</td></tr>
   </table>
-  <div class="callout note mt"><b>A parallel run.</b> The new step runs beside the old one on every month whose figure is known; each difference is explained before the old step stops.</div>
-  <aside class="notes"><p>From the Lab 1.2 solution run. The month 6 error was caught in review, so the released figure for month 6 was right and agrees. An unexplained difference would stop the switch until you know which side is wrong.</p></aside>
+  <div class="callout note mt frag" data-frag="c"><b>A <dfn>parallel run</dfn>.</b> The new step runs beside the old one on every month whose figure is known; each difference is explained before the old step stops.</div>
+  <aside class="notes"><p>Ask the heading. Many say nine, because three hand errors were just mentioned. Press 1: ten months agree. Press 2: the two that differ are errors already in the log; the third, in month 6, was caught in review, so its released figure was right. Press 3: the name of the method.</p><p>From the Lab 1.2 solution run. An unexplained difference would stop the switch until you know which side is wrong.</p></aside>
 </section>
 
 <section class="slide" id="wrong-automation" data-lo="LO1">
-  <div class="kicker">What the parallel run catches</div>
-  <h2>A plausible wrong filter agrees with none of the twelve months</h2>
+  <div class="kicker">A first attempt</div>
+  <h2>This filter runs without an error. Is it right?</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="first attempt"><code class="language-python">imports = boxes[boxes.move_type != "export"]
-# keeps transshipment: 0 of 12 months agree</code></pre>
+    <pre class="code" data-file="first attempt"><code class="language-python">imports = boxes[boxes.move_type != "export"]</code></pre>
     <ul class="bullets">
-      <li>It runs, with no error, and gives figures that look right</li>
-      <li>Only the comparison with known months shows it</li>
-      <li>Automation moves the risk into code: the parallel run tests the code</li>
+      <li class="frag">It keeps transshipment: 0 of 12 months agree</li>
+      <li class="frag">Its figures look right; only the comparison with known months shows the fault</li>
+      <li class="frag">Automation moves the risk into code: the parallel run tests the code</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the same silent failure a manual step causes, now in code. The difference is that code can be tested once and then runs the same way; a hand edit has to be right every month.</p></aside>
+  <aside class="notes"><p>Ask the heading, and give the room a moment to compare the line with the one two slides back. Press 1: what it keeps, and the result. Press 2: how you would know. Press 3: the lesson.</p><p>This is the same silent failure a manual step causes, now in code. The difference is that code can be tested once and then runs the same way; a hand edit has to be right every month.</p></aside>
 </section>
 
 <section class="slide" id="switch-over" data-lo="LO1">
   <div class="kicker">The decision record</div>
-  <h2>The switch-over is a decision with an owner, not a quiet change</h2>
+  <h2>What do you write down before the manual step stops?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The step, its errors and its payback</li>
-      <li>What the parallel run compared and how many months agreed</li>
-      <li>How long both run together, and when the manual step stops</li>
-      <li>Who owns the code, and who signs the switch</li>
+      <li class="frag" data-frag="a">The step, its errors and its payback</li>
+      <li class="frag" data-frag="a">What the parallel run compared, and how many months agreed</li>
+      <li class="frag" data-frag="b">How long both run together, and when the manual step stops</li>
     </ul>
-    <div class="card c-teal"><h4>Owners</h4><p class="small mb0">A senior analyst owns the code. The head of unit signs the switch-over after two more months of agreement.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>A decision with an owner</h4><p class="small mb0">A senior analyst owns the code. The head of unit signs the switch after two more months of agreement.</p></div>
   </div>
-  <aside class="notes"><p>The record is what the next head of unit reads when the figure changes. Without it, a change of method looks like a change in the port.</p></aside>
+  <aside class="notes"><p>Ask the heading; think of the next head of unit, who reads this when the figure changes. Press 1: the evidence. Press 2: the dates. Press 3: who owns the code and who signs. Without the record, a change of method looks like a change in the port.</p></aside>
 </section>
 
 <section class="slide" id="check-automate-first" data-lo="LO1">
@@ -282,97 +294,96 @@ dwell = (imports.groupby("month")
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="rerun-rule" data-lo="LO1 LO2">
-  <div class="kicker">Recall DS-206 and DS-310</div>
-  <h2>Each analyst knows how to keep a repository that re-runs; the unit needs a rule</h2>
-  <div class="cols cols-2">
-    <div class="card c-cyan"><h4>Already learned</h4><p class="small mb0">DS-206: frozen inputs, a run log, relative paths, a README and a data dictionary. DS-310: re-run before you read.</p></div>
-    <div class="card c-teal"><h4>This session</h4><p class="small mb0">From level 2 the reviewer re-runs every analysis (standard S-3). The re-run log shows which habits fail, and the policy follows from it.</p></div>
-  </div>
-  <aside class="notes"><p>One slide of recall. If someone has not taken DS-206, the habits are listed on the card; the lab does not ask anyone to fix a repository.</p></aside>
+  <div class="kicker">From habits to a policy</div>
+  <h2>Every analyst has habits; the unit needs one policy</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn data-term="lock file|lock files">lock file</dfn> pins package versions; a <dfn>seed</dfn> makes random steps repeat; an <dfn data-term="absolute path|absolute paths">absolute path</dfn> works only on its author's laptop.</div>
+  <div class="card c-teal mt frag"><h4>At unit scale</h4><p class="small mb0">From level 2 the reviewer re-runs every analysis (standard S-3). The log of those re-runs shows which habits fail; the policy follows.</p></div>
+  <aside class="notes"><p>Read the recap: it is all the room needs, and the lab asks nobody to fix a repository; depth is in DS-206. Press 1: what changes for a head of unit. One analyst can work from habit; twelve need a written rule, and the log says which rules.</p></aside>
 </section>
 
 <section class="slide" id="quarter-of-reruns" data-lo="LO1">
   <div class="kicker">Last quarter</div>
-  <h2>23 of 40 re-runs failed at least once, and the failures cost 26 hours</h2>
+  <h2>40 analyses were re-run: how many failed at least once?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">38</div><div class="lbl">failures logged by reviewers, each with its kind and the minutes it cost</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">23</div><div class="lbl">of 40, with 38 failures in all</div></div>
     <ul class="bullets">
-      <li>Every re-run is logged, as the standard asks</li>
-      <li>The log names seven kinds of failure</li>
-      <li>Twenty-six hours is three days of a senior reviewer, every quarter</li>
+      <li>Reviewers log every failure: its kind, and the minutes it cost</li>
+      <li class="frag" data-frag="b">Together 26 hours: three days of a senior reviewer, every quarter</li>
+      <li class="frag" data-frag="c">Seven kinds. One is <dfn>README drift</dfn>: the README names files or numbers the repository no longer holds</li>
     </ul>
   </div>
-  <aside class="notes"><p>Synthetic re-run record of Lab 1.3. The log is the evidence base for the policy: without it, the policy is a list of good intentions.</p></aside>
+  <aside class="notes"><p>Ask the heading; take numbers. Press 1: 23 of 40. Press 2: the cost in hours. Press 3: seven kinds of failure, and the one whose name needs explaining.</p><p>Synthetic re-run record of Lab 1.3. The log is the evidence for the policy: without it, the policy is a list of good intentions.</p></aside>
 </section>
 
 <section class="slide" id="hours-not-counts" data-lo="LO1">
-  <div class="kicker">The Pareto</div>
-  <h2>The most frequent failure costs the least: rules follow the hours</h2>
+  <div class="kicker">Count and cost</div>
+  <h2>Which kind of failure cost the most hours?</h2>
   <div class="bars">
-    <div class="row"><span>Manual step (4)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">9.8 h</span></div>
-    <div class="row"><span>README drift (6)</span><div class="bar c-amber" style="--w:52%"></div><span class="val">5.1 h</span></div>
-    <div class="row"><span>Missing input (5)</span><div class="bar c-amber" style="--w:51%"></div><span class="val">5.0 h</span></div>
-    <div class="row"><span>No lock file (7)</span><div class="bar c-cyan" style="--w:26%"></div><span class="val">2.5 h</span></div>
-    <div class="row"><span>Absolute path (9)</span><div class="bar c-teal" style="--w:13%"></div><span class="val">1.3 h</span></div>
-    <div class="row"><span>Undefined column, no seed</span><div class="bar c-teal" style="--w:12%"></div><span class="val">1.2, 1.1 h</span></div>
+    <div class="row"><span>Absolute path (9)</span><div class="bar c-teal frag" data-frag="a" style="--w:13%"></div><span class="val frag" data-frag="a">1.3 h</span></div>
+    <div class="row"><span>No lock file (7)</span><div class="bar c-cyan frag" data-frag="a" style="--w:26%"></div><span class="val frag" data-frag="a">2.5 h</span></div>
+    <div class="row"><span>README drift (6)</span><div class="bar c-amber frag" data-frag="a" style="--w:52%"></div><span class="val frag" data-frag="a">5.1 h</span></div>
+    <div class="row"><span>Missing input (5)</span><div class="bar c-amber frag" data-frag="a" style="--w:51%"></div><span class="val frag" data-frag="a">5.0 h</span></div>
+    <div class="row"><span>Manual step (4)</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">9.8 h</span></div>
+    <div class="row"><span>Undefined column (4), no seed (3)</span><div class="bar c-teal frag" data-frag="a" style="--w:12%"></div><span class="val frag" data-frag="a">1.2, 1.1 h</span></div>
   </div>
-  <p class="caption">Hours lost by kind of failure, with the count of failures in brackets (Lab 1.3, task 1).</p>
-  <aside class="notes"><p>Absolute paths failed nine times but each cost a few minutes. The four manual steps cost two to three hours each, because the reviewer had to find a hand edit that no file records.</p></aside>
+  <p class="caption">In brackets: the count of failures.</p>
+  <p class="frag" data-frag="b"><b>The rules follow the hours, not the counts.</b></p>
+  <aside class="notes"><p>Ask the heading; the counts are on screen, the hours are not. Press 1: the hours. Absolute paths failed nine times but each cost a few minutes. The four manual steps cost two to three hours each, because the reviewer had to find a hand edit that no file records. Press 2: the rule for the policy.</p><p>From Lab 1.3, task 1.</p></aside>
 </section>
 
 <section class="slide" id="rule-shape" data-lo="LO1">
   <div class="kicker">One rule</div>
-  <h2>A rule names what the repository holds, and the evidence a reviewer checks</h2>
+  <h2>Turn each wish into a rule two reviewers read the same way</h2>
   <table class="t small">
-    <tr><th>Weak</th><th>Checkable</th><th>Evidence</th></tr>
-    <tr><td>Keep the README up to date</td><td>The README names only files the repository holds; its numbers are written by the code</td><td>Each file and number found</td></tr>
-    <tr><td>Document your data</td><td>A data dictionary defines every column of every input and output</td><td>The dictionary file</td></tr>
-    <tr><td>Avoid manual work</td><td>Every step from source to figure is in the code</td><td>Each figure traced to its line</td></tr>
+    <tr><th>A wish</th><th>A rule</th><th>Evidence</th></tr>
+    <tr><td>Keep the README up to date</td><td class="frag" data-frag="a">The README names only files the repository holds; its numbers are written by the code</td><td class="frag" data-frag="a">Each file and number found</td></tr>
+    <tr><td>Document your data</td><td class="frag" data-frag="b">A data dictionary defines every column of every input and output</td><td class="frag" data-frag="b">The dictionary file</td></tr>
+    <tr><td>Avoid manual work</td><td class="frag" data-frag="c">Every step from source to figure is in the code</td><td class="frag" data-frag="c">Each figure traced to its line</td></tr>
   </table>
-  <aside class="notes"><p>The same test as Lab 1.1's definitions: two reviewers reading the rule must reach the same verdict on the same repository.</p></aside>
+  <aside class="notes"><p>Before each press, ask one table to rewrite the wish: what must the repository hold, and what would the reviewer look at? Press 1: the README. Press 2: the data. Press 3: manual work. The same test as Lab 1.1's definitions: two reviewers reading the rule must reach the same verdict on the same repository.</p></aside>
 </section>
 
 <section class="slide" id="three-mechanisms" data-lo="LO1">
   <div class="kicker">Enforcement</div>
   <h2>Three ways to enforce a rule, each with its cost</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Template repository</h4><p class="small mb0">Four hours once. Folders, lock file and dictionary in place; covers new repositories only.</p></div>
-    <div class="card c-cyan"><h4>Automated check</h4><p class="small mb0">About three hours per check, then free on every commit. Sees only what is in the files.</p></div>
-    <div class="card c-purple"><h4>Reviewer item</h4><p class="small mb0">Nothing to set up, five minutes on every re-run. Catches what needs judgement.</p></div>
+    <div class="card c-teal frag"><h4>Template repository</h4><p class="small mb0">Four hours once. Folders, lock file and dictionary in place; covers new repositories only.</p></div>
+    <div class="card c-cyan frag"><h4>Automated check</h4><p class="small mb0">About three hours per check, then free on every commit. Sees only what is in the files.</p></div>
+    <div class="card c-purple frag"><h4>Reviewer item</h4><p class="small mb0">Nothing to set up, five minutes on every re-run. Catches what needs judgement.</p></div>
   </div>
-  <aside class="notes"><p>The costs are the case's; the shape is general. The Analysis Function's minimum pipeline asks for version control and peer review, and then points teams to continuous integration, dependency management and input validation: the automated checks of this slide.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
+  <aside class="notes"><p>Press 1: the template. Press 2: the automated check. Press 3: the reviewer item. After the third, ask which of the three the participants' own units use today.</p><p>The costs are the case's; the shape is general. The Analysis Function's minimum pipeline asks for version control and peer review, and then points teams to continuous integration, dependency management and input validation: the automated checks of this slide.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
 </section>
 
 <section class="slide" id="what-a-script-sees" data-lo="LO1 LO2">
   <div class="kicker">The automated check</div>
-  <h2>A script finds five kinds in the cargo-dwell repository; it cannot see a manual step</h2>
+  <h2>How many of the seven kinds can a script find?</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="repo_lint(cargo_dwell)"><code class="language-text">absolute path   dwell.py line 4
+    <pre class="code frag" data-frag="a" data-file="repo_lint(cargo_dwell)"><code class="language-text">absolute path   dwell.py line 4
 missing input   reads data/berth_lookup.csv
 no seed         a random sample, no seed
 no lock file    no pinned versions
 README drift    names containers.csv</code></pre>
     <ul class="bullets">
-      <li>A repository a senior analyst sent last quarter</li>
-      <li>Every finding is in the files, so a machine can find it</li>
-      <li>A hand edit leaves no trace in the files: only a reviewer who traces each figure finds it</li>
+      <li>The cargo-dwell repository, sent by a senior analyst last quarter</li>
+      <li class="frag" data-frag="a">Five kinds, all visible in the files</li>
+      <li class="frag" data-frag="b">A manual step leaves no trace there: only a reviewer who traces each figure finds it</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the Lab 1.3 solution run of <code>U.repo_lint</code>, a check of about thirty lines. Ask: which rules can it enforce? Five of seven. The manual step and the meaning of a column need a person.</p></aside>
+  <aside class="notes"><p>Ask the heading, then ask which ones a script would miss. Press 1: what it finds, five kinds. Press 2: what it cannot see. The meaning of a column also needs a person: a script sees a missing dictionary, not a vague definition.</p><p>From the Lab 1.3 solution run of <code>U.repo_lint</code>, a check of about thirty lines.</p></aside>
 </section>
 
 <section class="slide" id="rerun-cost" data-lo="LO1">
-  <div class="kicker">The policy pays</div>
-  <h2>Nineteen hours of setup; about eighteen hours saved every quarter after</h2>
+  <div class="kicker">Cost and saving</div>
+  <h2>19 hours of setup: what does the policy save each quarter?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Five automated checks, a template, one reviewer item</li>
-      <li>The first quarter roughly breaks even</li>
-      <li>The policy moves the cost from the reviewer to the analyst, where it is smallest</li>
+      <li class="frag" data-frag="a">About 18 of the 26 hours; the first quarter roughly breaks even</li>
+      <li class="frag" data-frag="b">The cost moves from the reviewer to the analyst, where it is smallest</li>
     </ul>
-    <div class="card c-amber"><h4>Your call as head of unit</h4><p class="small mb0">A repository that fails the automated check goes back to its analyst before the review starts. The review clock starts when it passes.</p></div>
+    <div class="card c-amber frag" data-frag="c"><h4>Your call as head of unit</h4><p class="small mb0">A repository that fails the automated check goes back to its analyst. The review starts when it passes.</p></div>
   </div>
-  <aside class="notes"><p>From the Lab 1.3 solution run: 18.4 hours saved a quarter against 19 hours of setup. Expect pushback ("we do not have time"): the time is spent anyway, by reviewers, on failures that recur.</p></aside>
+  <aside class="notes"><p>Ask the heading: 26 hours were lost last quarter; how many would these rules save? Press 1: the saving. Press 2: who pays now. Press 3: the decision only the head of unit can take.</p><p>From the Lab 1.3 solution run: 18.4 hours saved a quarter against 19 hours of setup. Expect pushback ("we do not have time"): the time is spent anyway, by reviewers, on failures that recur.</p></aside>
 </section>
 
 <section class="slide" id="check-enforce-manual" data-lo="LO1">
@@ -401,42 +412,30 @@ README drift    names containers.csv</code></pre>
 
 <section class="slide" id="assisted-share" data-lo="LO3">
   <div class="kicker">Why rules now</div>
-  <h2>When an assistant drafts the analysis, the analyst's duty does not move</h2>
+  <h2>The assistant drafted it. Who answers for it?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The drafting assistant produces code, numbers and summaries in seconds</li>
-      <li>A fluent draft looks reviewed; it is not</li>
-      <li>The national guidelines put the duty to verify on the <b>user</b></li>
+      <li class="frag" data-frag="a">The analyst: the national guidelines put the duty to verify on the <b>user</b></li>
     </ul>
-    <div class="card c-teal"><h4>What a unit needs</h4><p class="small mb0">Rules an analyst can follow before the deadline and a reviewer can check from the files.</p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>What a unit needs</h4><p class="small mb0">Rules an analyst can follow before the deadline and a reviewer can check from the files.</p></div>
   </div>
-  <aside class="notes"><p>The SDAIA Generative AI Guidelines for Government state that results should be human-reviewed and that users verify outputs, especially for official reports. The rules turn "verify" into who does what and what record shows it.</p><p>Sources: SDAIA, Generative AI Guidelines for Government, scope and Appendix 2.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the user's duty does not move. A fluent draft looks reviewed, and it is not. Press 2: what the unit adds.</p><p>The SDAIA Generative AI Guidelines for Government state that results should be human-reviewed and that users verify outputs, especially for official reports. The rules turn "verify" into who does what and what record shows it.</p><p>Sources: SDAIA, Generative AI Guidelines for Government, scope and Appendix 2.</p></aside>
 </section>
 
 <section class="slide" id="guideline-duties" data-lo="LO3">
   <div class="kicker">The national guidelines</div>
   <h2>Five duties the unit's rules must carry</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn data-term="classification level|classification">classification level</dfn> says how much harm a leak would do; public is the lowest, restricted the next. Anonymised data identifies nobody.</div>
   <table class="t small">
     <tr><th>Duty, in our words</th><th>Where</th></tr>
-    <tr><td>Check generated content for accuracy before it is used</td><td>3.2 Reliability and Safety</td></tr>
-    <tr><td>Tell recipients when content was created with generative AI</td><td>3.3 Transparency and Interpretability</td></tr>
-    <tr><td>Enter no data classified restricted or higher; public data only</td><td>3.5 Privacy and Security</td></tr>
-    <tr><td>Keep a clear record of an analysis done with generative AI</td><td>Practical guidelines: analysing data</td></tr>
-    <tr><td>Verify outputs and generated code before use</td><td>Appendix 2: checklist</td></tr>
+    <tr class="frag" data-frag="a"><td>Check generated content for accuracy before it is used</td><td>3.2 Reliability and Safety</td></tr>
+    <tr class="frag" data-frag="a"><td>Tell recipients when content was created with generative AI</td><td>3.3 Transparency and Interpretability</td></tr>
+    <tr class="frag" data-frag="b"><td>Enter public data only; nothing classified restricted or higher</td><td>3.5 Privacy and Security</td></tr>
+    <tr class="frag" data-frag="c"><td>Keep a clear record of an analysis done with generative AI</td><td>Practical guidelines: analysing data</td></tr>
+    <tr class="frag" data-frag="c"><td>Verify outputs and generated code before use</td><td>Appendix 2: checklist</td></tr>
   </table>
-  <aside class="notes"><p>Paraphrased from the guideline; the lab's digest gives seven duties with their sections. Ask participants to read the official text for the wording. Do not quote clause numbers beyond these section titles.</p><p>Sources: SDAIA, Generative AI Guidelines for Government, sections 3.2, 3.3, 3.5, practical guidelines and Appendix 2.</p></aside>
-</section>
-
-<section class="slide" id="four-rule-kinds" data-lo="LO3">
-  <div class="kicker">The rule set</div>
-  <h2>Verify, disclose, keep, and what data may go in</h2>
-  <div class="cols cols-4">
-    <div class="card c-teal"><h4>Verify</h4><p class="small mb0">Re-run every assisted number in your own code before it enters a draft</p></div>
-    <div class="card c-cyan"><h4>Disclose</h4><p class="small mb0">A line on the deliverable: which tool, which parts, who verified</p></div>
-    <div class="card c-purple"><h4>Keep</h4><p class="small mb0">Prompts, outputs and a verification record in the repository</p></div>
-    <div class="card c-coral"><h4>Data</h4><p class="small mb0">Public or anonymised data only, approved tools only</p></div>
-  </div>
-  <aside class="notes"><p>Each card is one or two rules in the reference set (V1 to V3, D1 and D2, K1 and K2, C1 and C2). The "keep" rules are the process evidence the catalog asks for: an auditor on Day 2 checks them.</p></aside>
+  <aside class="notes"><p>Press 1: accuracy and telling recipients. Before press 2 ask: "Which data may an analyst type into the assistant?" Press 2: public data only, whichever tool. Press 3: the record, and verifying code as well as text.</p><p>Paraphrased from the guideline; the lab's digest gives seven duties with their sections. Ask participants to read the official text for the wording. Do not quote clause numbers beyond these section titles. Depth on classification is in FN-106.</p><p>Sources: SDAIA, Generative AI Guidelines for Government, sections 3.2, 3.3, 3.5, practical guidelines and Appendix 2.</p></aside>
 </section>
 
 <section class="slide" id="checkable-rule" data-lo="LO3">
@@ -444,41 +443,52 @@ README drift    names containers.csv</code></pre>
   <h2>A rule a reviewer cannot check from the files is a wish</h2>
   <table class="t small">
     <tr><th>A wish</th><th>A rule</th></tr>
-    <tr><td>Use the assistant responsibly</td><td>Re-run every number it produced, in your own code, before it enters a draft</td></tr>
-    <tr><td>Be transparent about AI use</td><td>Every deliverable with assisted content carries a disclosure line: tool, parts, verifier</td></tr>
-    <tr><td>Protect sensitive data where possible</td><td>Only public or anonymised data goes to a hosted assistant</td></tr>
+    <tr><td>Use the assistant responsibly</td><td class="frag">Re-run every number it produced, in your own code, before it enters a draft</td></tr>
+    <tr><td>Be transparent about AI use</td><td class="frag">Every deliverable with assisted content carries a <dfn>disclosure line</dfn>: tool, parts, verifier</td></tr>
+    <tr><td>Protect sensitive data where possible</td><td class="frag">Only public or anonymised data goes to a hosted assistant</td></tr>
   </table>
-  <aside class="notes"><p>The lab's problems check flags vague words ("be careful", "where possible") and rules with no record behind them. One page: at most 350 words. The reference set is 176.</p></aside>
+  <aside class="notes"><p>Before presses 1 and 2, ask a pair to rewrite the wish: who does what, when, and what in the files shows it? The duties on the last slide say what to aim at, not how a reviewer would check it. Press 1: the numbers. Press 2: the disclosure line. Press 3: the data rule; do not ask for this one, since the last slide gave it.</p><p>The lab's problems check flags vague words ("be careful", "where possible") and rules with no record behind them. One page: at most 350 words. The reference set is 176.</p></aside>
+</section>
+
+<section class="slide" id="four-rule-kinds" data-lo="LO3">
+  <div class="kicker">The rule set</div>
+  <h2>Four kinds of rule, and the record each leaves</h2>
+  <div class="cols cols-4">
+    <div class="card c-teal frag" data-frag="a"><h4>Verify</h4><p class="small mb0">Assisted numbers re-run, assisted code read and run</p></div>
+    <div class="card c-cyan frag" data-frag="a"><h4>Disclose</h4><p class="small mb0">The disclosure line; the reviewer told before the review</p></div>
+    <div class="card c-purple frag" data-frag="b"><h4>Keep</h4><p class="small mb0"><dfn>Process evidence</dfn>: the prompts, the outputs, and a verification record of each number, its re-run value and who re-ran it</p></div>
+    <div class="card c-coral frag" data-frag="c"><h4>Data</h4><p class="small mb0">Public or anonymised data only, approved tools only</p></div>
+  </div>
+  <aside class="notes"><p>Press 1: verify and disclose. Before press 2 ask: "An auditor asks how this draft was made. What can you put on the table?" Press 2: the process evidence, kept in the repository. Press 3: the data rules.</p><p>Each card is one to three rules in the reference set (V1 to V3, D1 and D2, K1 and K2, C1 and C2).</p></aside>
 </section>
 
 <section class="slide" id="eight-scenarios" data-lo="LO3">
   <div class="kicker">Test before adopting</div>
-  <h2>Eight scenarios from the unit decide whether the rules work</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>Allowed</h4><p class="small mb0">Explaining an error message; the approved tool on public statistics, prompts kept</p></div>
-    <div class="card c-amber"><h4>Needs action</h4><p class="small mb0">Code checked by hand but no record kept; an analyst who never works unaided</p></div>
-    <div class="card c-coral"><h4>Breach</h4><p class="small mb0">A pilot roster pasted in; no disclosure on a board paper; an unchecked 18%; an unapproved tool</p></div>
-  </div>
-  <aside class="notes"><p>A scenario your rules cannot decide shows a gap. The usual gap is S7: nothing in a verify-disclose-keep set covers an analyst who has lost the skill to check. That is the stretch: an unaided-practice rule.</p></aside>
+  <h2>Allowed, needs action, or a breach?</h2>
+  <table class="t small">
+    <tr><th>What the analyst did</th><th>Under the rules</th></tr>
+    <tr><td>Used the approved tool on public statistics; prompts and outputs kept</td><td class="frag" data-frag="a">Allowed</td></tr>
+    <tr><td>Ran the assistant's code and checked three numbers by hand; kept the run only</td><td class="frag" data-frag="b">Needs action: keep prompts and a verification record</td></tr>
+    <tr><td>Sent a board paper with an assisted summary and no word about it</td><td class="frag" data-frag="c">Breach: no disclosure line</td></tr>
+    <tr><td>Tried a free chatbot found online on anonymised data</td><td class="frag" data-frag="c">Breach: not an approved tool</td></tr>
+  </table>
+  <div class="callout tip mt frag" data-frag="d"><b>The test.</b> A case your rules cannot decide shows a gap.</div>
+  <aside class="notes"><p>Vote on each row before its press; ask which rule decides it. Press 1: allowed. Press 2: needs action. Press 3: two breaches. Press 4: why a unit tests its rules before it adopts them.</p><p>Four of the lab's eight scenarios (S6, S4, S3 and S8). Leave the other four to the lab.</p></aside>
 </section>
 
 <section class="slide" id="unaided-practice" data-lo="LO3 LO4">
-  <div class="kicker">Keeping the skill</div>
-  <h2>Who cannot do the work unaided cannot tell when the draft is wrong</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Verification needs the skill the assistant replaces</li>
-      <li>One analysis a quarter without an assistant, reviewed like any other</li>
-      <li>The supervised check of this course is AI-off for the same reason</li>
-    </ul>
-    <div class="callout note"><b>Day 2.</b> The same idea returns in development plans: every plan keeps unaided practice in the work.</div>
-  </div>
-  <aside class="notes"><p>This is a rule about people, not tools. Expect the objection that it wastes time: one analysis a quarter is a small price for reviewers who can still spot an assistant's wrong number.</p></aside>
+  <div class="kicker">A gap in the rules</div>
+  <h2>An analyst never works without the assistant. Is that a problem?</h2>
+  <ul class="bullets">
+    <li class="frag">Checking needs the skill the assistant replaces: who cannot do the work cannot see that a draft is wrong</li>
+    <li class="frag">So one more rule, <dfn>unaided practice</dfn>: one analysis a quarter without an assistant, reviewed like any other</li>
+  </ul>
+  <aside class="notes"><p>Ask the heading: none of the four kinds of rule covers this analyst. Press 1: why it matters. Press 2: the rule. The course does the same: the capstone day has a supervised review without AI.</p><p>This is a rule about people, not tools, and it is the stretch of Lab 1.4 (scenario S7). Expect the objection that it wastes time: one analysis a quarter is a small price for reviewers who can still spot an assistant's wrong number. The idea returns on Day 2, in development plans.</p></aside>
 </section>
 
 <section class="slide" id="check-restricted-data" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
-  <h2>An approved assistant and a restricted file</h2>
+  <h2>An approved assistant and the pilot roster</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
     <p class="lead">An analyst pastes the night pilot roster, with pilots' names and shifts, into the authority's approved hosted assistant to find fatigue risks. She plans to disclose it and re-run every number. Under the rules, what is it?</p>
     <div class="opts">
@@ -500,16 +510,16 @@ README drift    names containers.csv</code></pre>
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Proportionate</h4><p class="small mb0">The level comes from the effect of an error and the complexity, with written definitions a peer applies the same way.</p></div>
-    <div class="card c-coral"><h4>Automate by payback</h4><p class="small mb0">Automate the manual steps that pay back within a year, and run them in parallel before switching. The re-run log writes the repository policy.</p></div>
-    <div class="card c-purple"><h4>Checkable rules</h4><p class="small mb0">Assisted work is verified, disclosed and kept, and only public data goes to an assistant.</p></div>
+    <div class="card c-teal frag"><h4>Proportionate</h4><p class="small mb0">The level comes from effect and complexity, in definitions a peer applies the same way.</p></div>
+    <div class="card c-coral frag"><h4>Automate by payback</h4><p class="small mb0">Automate what pays back within a year, after a parallel run. The re-run log writes the repository policy.</p></div>
+    <div class="card c-purple frag"><h4>Checkable rules</h4><p class="small mb0">Assisted work is verified, disclosed and kept; the data rules hold for every tool.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant to name the definition they would tighten first in their own unit.</p></aside>
+  <aside class="notes"><p>Ask each table for one thing it would take back to its own unit. Press 1: the standard. Press 2: automation and the repository policy. Press 3: the rules for assisted work. Then ask each participant to name the definition they would tighten first at home.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Review and develop</h2>
-  <p class="lead">Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and rules; the labs also supply reference versions, and the unit's checklist.</p>
+  <p class="lead">Tomorrow starts with a review, without AI. Bring your Day 1 standard and rules.</p>
   <aside class="notes"><p>Nothing to install. Unfinished Day 1 labs can be finished at home; Day 2 starts from supplied files.</p></aside>
 </section>
