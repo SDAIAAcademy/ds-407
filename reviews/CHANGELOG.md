@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.3.0 (2026-12-20)
+
+The teaching pace of the slides: ideas arrive one at a time, each term is introduced before it is used, and the course stands alone. What the course teaches has not changed.
+
+- Added: `course-map` and `course-assumes` (a refresher of three ideas) on Day 1. Recap lines replace the slides that recalled other courses.
+- Changed: most slides now show the question first and the answer, the figure or the conclusion in steps; the speaker notes say what each step shows. Headings that gave the answer are now neutral.
+- Changed: 36 terms have a definition where they first appear; `course.json` lists them.
+- Changed: `checkable-rule` now comes before `four-rule-kinds`; `eight-scenarios` shows four cases and leaves the other four to Lab 1.4; `vague-feedback` uses another finding than the checkpoint that follows it.
+- Fixed: `hours-not-counts` no longer says that the most frequent failure costs the least; two rarer kinds cost slightly less.
+- Changed: one sentence of text in Lab 3.2. No figure, answer key, outcome, slide id or lab code changed.
+
 ## 2027.2.0 (2026-12-14)
 
 Source: the alignment review of the 2027 Data Science path, which gives each topic one owning course. The individual review checklist is taught in DS-310, verification of assisted work in DS-206, metric definitions in DS-307 and pre-committed analysis plans in DS-205 and DS-310; this course now teaches the head of unit's side of each.
