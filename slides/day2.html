@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 2 runs the system Day 1 designed: two reviewers on one analysis, the hours to verify assisted drafts, feedback to a new analyst, and a quarter's review rota. The first review is AI-off: say so now, before laptops open.</p></aside>
+  <aside class="notes"><p>Day 2 runs the system Day 1 designed: two reviewers on one analysis, the hours to verify assisted drafts, feedback to a new analyst, and a quarter's review rota. The first review is done without AI (the lab calls it AI-off): say so now, before laptops open.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
@@ -30,112 +30,115 @@
   <div class="kicker">The draft</div>
   <h2>"Slot booking has halved waiting at T2. Extend it to all terminals."</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="analysis.py output"><code class="language-text">mean wait, months 13 to 24:
+    <ul class="bullets">
+      <li>The berth-allocation pilot: from month 13, ships book a slot at terminal T2</li>
+      <li>The director of marine operations wants it extended</li>
+      <li>Two reviewers work alone: you and the second reviewer, a senior analyst</li>
+    </ul>
+    <pre class="code frag" data-file="analysis.py output"><code class="language-text">mean wait, months 13 to 24:
   T2 7.5 h, other terminals 12.9 h
 reduction at T2: 42%
 T2 before 10.7 h, after 7.5 h</code></pre>
-    <ul class="bullets">
-      <li>The berth-allocation pilot: slot booking at T2 from month 13</li>
-      <li>The director of marine operations wants it extended</li>
-      <li>Two reviewers review it alone: you and the second reviewer, a senior analyst</li>
-    </ul>
   </div>
-  <aside class="notes"><p>The re-run output of Lab 2.1, synthetic data. The text says "halved"; the output says 42%. Ask the room to hold that thought: it is one finding of six, and not the most important.</p></aside>
+  <aside class="notes"><p>Read the draft's claim aloud and ask: "What would you look for first in the output?" Press 1: the output. The text says "halved"; the output says 42%. It is one finding of six, and not the most important: ask the room to hold that thought.</p><p>The re-run output of Lab 2.1, synthetic data.</p></aside>
 </section>
 
 <section class="slide" id="severity-scale" data-lo="LO2">
-  <div class="kicker">Severity</div>
+  <div class="kicker">One scale for two reviewers</div>
   <h2>Rate a finding by what it does to the decision, not by how you found it</h2>
+  <p class="lead"><dfn>Severity</dfn> says how much a finding matters. The unit's standard (S-5) writes the scale down, so that two reviewers can reach the same rating.</p>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>3 · Critical</h4><p class="small mb0">The decision changes, or the output cannot leave the unit</p></div>
-    <div class="card c-amber"><h4>2 · Major</h4><p class="small mb0">The size or the confidence of the result changes, not the decision</p></div>
-    <div class="card c-cyan"><h4>1 · Minor</h4><p class="small mb0">Presentation: a label, a chart, a name</p></div>
+    <div class="card c-coral frag"><h4>3 · Critical</h4><p class="small mb0">The decision changes, or the output cannot leave the unit</p></div>
+    <div class="card c-amber frag"><h4>2 · Major</h4><p class="small mb0">The size or the confidence of the result changes, not the decision</p></div>
+    <div class="card c-cyan frag"><h4>1 · Minor</h4><p class="small mb0">Presentation: a label, a chart, a name</p></div>
   </div>
-  <div class="callout note mt"><b>Recap from DS-310.</b> Ranking flaws by consequence is the individual reviewer's skill. Today two reviewers must reach the same rating, and the unit's standard (S-5) writes the scale down.</div>
-  <aside class="notes"><p>The "or the output cannot leave the unit" clause is the unit's own rule: it makes a privacy finding critical whatever its effect on the decision. It is the one most reviewers forget.</p></aside>
+  <aside class="notes"><p>Tell this one; the voting comes on the next slide. Press 1: critical. Press 2: major. Press 3: minor.</p><p>The "or the output cannot leave the unit" clause is the unit's own rule: it makes a privacy finding critical whatever its effect on the decision. It is the one most reviewers forget. Ranking flaws by consequence for one review is DS-310's subject; depth is there.</p></aside>
 </section>
 
 <section class="slide" id="six-flaws" data-lo="LO2">
   <div class="kicker">The reference review</div>
-  <h2>Six findings, two of them critical</h2>
+  <h2>How would you rate these six findings?</h2>
   <table class="t small">
     <tr><th>Finding</th><th class="num">Severity</th></tr>
-    <tr><td>C1 · T2 compared with others after the change only; T2 was already fastest</td><td class="num">3</td></tr>
-    <tr><td>P1 · Vessel masters' codes and mobile numbers in table 5</td><td class="num">3</td></tr>
-    <tr><td>C2 · Diverted calls dropped; at T2 they rose from 17 to 35</td><td class="num">2</td></tr>
-    <tr><td>M1 · "Halved" in the text; 42% in the output</td><td class="num">2</td></tr>
-    <tr><td>M2 · Weather closures in T2's before period</td><td class="num">1</td></tr>
-    <tr><td>m1 · Table 4 labelled minutes; the values are hours</td><td class="num">1</td></tr>
+    <tr><td>C1 · T2 compared with others after the change only; T2 was already fastest</td><td class="num frag" data-frag="a">3</td></tr>
+    <tr><td>C2 · Calls diverted to other ports dropped; at T2 they rose from 17 to 35</td><td class="num frag" data-frag="b">2</td></tr>
+    <tr><td>M1 · "Halved" in the text; 42% in the output</td><td class="num frag" data-frag="b">2</td></tr>
+    <tr><td>M2 · Weather closures in T2's before period</td><td class="num frag" data-frag="c">1</td></tr>
+    <tr><td>P1 · Vessel masters' codes and mobile numbers in table 5</td><td class="num frag" data-frag="a">3</td></tr>
+    <tr><td>m1 · Table 4 labelled minutes; the values are hours</td><td class="num frag" data-frag="c">1</td></tr>
   </table>
-  <aside class="notes"><p>From the Lab 2.1 answer key. 33 of the 35 diverted calls after the change are feeder vessels: that returns on Day 3 as the subgroup a sponsor wants dropped.</p></aside>
+  <aside class="notes"><p>Each participant writes six ratings before the first press. The letters and numbers are only names from the review file. Press 1: the two critical findings, C1 and P1. Press 2: the two major ones, C2 and M1. Press 3: the two minor ones, M2 and m1. Do not argue each rating: the next slide shows how to settle one.</p><p>From the Lab 2.1 answer key. 33 of the 35 diverted calls after the change are feeder vessels, small local lines: that returns on Day 3.</p></aside>
 </section>
 
 <section class="slide" id="fix-one-at-a-time" data-lo="LO2">
   <div class="kicker">Measuring the effect</div>
-  <h2>Fix a flaw and re-run: the decision flips on C1</h2>
+  <h2>How much of the 5.36 hours is left after each fix?</h2>
   <div class="bars">
     <div class="row"><span>As written</span><div class="bar c-coral" style="--w:100%"></div><span class="val">-5.36 h</span></div>
-    <div class="row"><span>C1 fixed</span><div class="bar c-amber" style="--w:26%"></div><span class="val">-1.37 h</span></div>
-    <div class="row"><span>C1 and C2 fixed</span><div class="bar c-cyan" style="--w:18%"></div><span class="val">-0.94 h</span></div>
-    <div class="row"><span>C1, C2 and M2 fixed</span><div class="bar c-teal" style="--w:15%"></div><span class="val">-0.78 h</span></div>
+    <div class="row"><span>C1 fixed</span><div class="bar c-amber frag" data-frag="a" style="--w:26%"></div><span class="val frag" data-frag="a">-1.37 h</span></div>
+    <div class="row"><span>C1 and C2 fixed</span><div class="bar c-cyan frag" data-frag="b" style="--w:18%"></div><span class="val frag" data-frag="b">-0.94 h</span></div>
+    <div class="row"><span>C1, C2 and M2 fixed</span><div class="bar c-teal frag" data-frag="b" style="--w:15%"></div><span class="val frag" data-frag="b">-0.78 h</span></div>
   </div>
-  <p class="caption">Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch). The draft recommends extending at -2 hours or more; after C1 it does not.</p>
-  <aside class="notes"><p>This is how severity stops being an opinion: re-run with the flaw fixed. C1 alone moves the effect from -5.36 to -1.37 and the decision changes: critical. C2 moves it further but does not flip it on its own: major.</p></aside>
+  <p class="caption">Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch). The draft recommends extending if waiting falls by 2 hours or more.</p>
+  <div class="callout tip mt frag" data-frag="c"><b>Fix one flaw, re-run, look at the decision.</b> C1 alone takes the fall below 2 hours: the decision changes, so C1 is critical.</div>
+  <aside class="notes"><p>Ask for a guess: with only C1 fixed, how many hours are left? Press 1: 1.37. Press 2: the other fixes move it further. Press 3: how severity stops being an opinion. C2 moves the effect but does not flip the decision on its own: major.</p></aside>
 </section>
 
 <section class="slide" id="alone-then-compare" data-lo="LO2">
   <div class="kicker">The method</div>
-  <h2>Review alone, then compare, then discuss only the big gaps</h2>
+  <h2>Two reviewers, one analysis, four steps</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Alone</b>re-run, list findings, rate, AI-off</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Compare</b>one table, both ratings, the gap</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Discuss</b>gaps of two levels only</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Revise</b>the checklist sentence that allowed the gap</div>
+    <div class="step c-teal frag" data-frag="a"><b>1 · Alone</b>re-run, list findings, rate, without AI</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>2 · Compare</b>one table, both ratings, the gap</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-purple frag" data-frag="c"><b>3 · Discuss</b>gaps of two levels only</div>
+    <div class="arrow frag" data-frag="d">→</div>
+    <div class="step c-coral frag" data-frag="d"><b>4 · Revise</b>the checklist sentence that allowed the gap</div>
   </div>
-  <aside class="notes"><p>Why AI-off for the first pass? A reviewer who asks an assistant first anchors on its list. The catalog sets this policy for Day 2's first-pass reviews and the supervised check.</p></aside>
+  <p class="frag" data-frag="d">Done on a shared analysis, this is <dfn data-term="calibration|calibrate|calibrating">calibration</dfn>: bringing reviewers to the same scale.</p>
+  <aside class="notes"><p>Press 1: each reviewer alone. A reviewer who asks an assistant or a colleague first anchors on that list. Press 2: one table. Before press 3 ask: "You have fifteen minutes together and six findings. Which do you talk about?" Press 3: only the gaps of two levels. Press 4: change the checklist sentence, and the name for the whole method.</p></aside>
 </section>
 
 <section class="slide" id="agreement-table" data-lo="LO2">
   <div class="kicker">Two reviewers</div>
-  <h2>Half the ratings agree; the biggest gap is the privacy finding</h2>
+  <h2>On which finding will the second reviewer differ most?</h2>
   <table class="t small">
     <tr><th>Finding</th><th class="num">You</th><th class="num">Reviewer</th><th class="num">Gap</th></tr>
-    <tr><td>C1</td><td class="num">3</td><td class="num">3</td><td class="num">0</td></tr>
-    <tr><td>C2</td><td class="num">2</td><td class="num">3</td><td class="num">1</td></tr>
-    <tr><td>M1</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
-    <tr><td>M2</td><td class="num">1</td><td class="num">2</td><td class="num">1</td></tr>
-    <tr class="hl"><td>P1</td><td class="num">3</td><td class="num">1</td><td class="num">2</td></tr>
-    <tr><td>m1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+    <tr><td>C1 · no comparison before the change</td><td class="num">3</td><td class="num frag" data-frag="a">3</td><td class="num frag" data-frag="b">0</td></tr>
+    <tr><td>C2 · diverted calls dropped</td><td class="num">2</td><td class="num frag" data-frag="a">3</td><td class="num frag" data-frag="b">1</td></tr>
+    <tr><td>M1 · "halved"</td><td class="num">2</td><td class="num frag" data-frag="a">2</td><td class="num frag" data-frag="b">0</td></tr>
+    <tr><td>M2 · weather closures</td><td class="num">1</td><td class="num frag" data-frag="a">2</td><td class="num frag" data-frag="b">1</td></tr>
+    <tr><td>P1 · mobile numbers</td><td class="num">3</td><td class="num frag" data-frag="a">1</td><td class="num frag" data-frag="b">2</td></tr>
+    <tr><td>m1 · minutes for hours</td><td class="num">1</td><td class="num frag" data-frag="a">1</td><td class="num frag" data-frag="b">0</td></tr>
   </table>
-  <aside class="notes"><p>The second reviewer rated P1 by its effect on the decision, which is none. True, and beside the point: by the standard the output cannot leave the unit. His C2 rating is the opposite error: he rates higher because diversions feel serious, though fixing C2 alone does not flip the decision.</p></aside>
+  <p class="frag" data-frag="c"><b>Three of six agree.</b> The second reviewer rated P1 by its effect on the decision, which is none; by the standard, the output cannot leave the unit.</p>
+  <aside class="notes"><p>Ask the heading and take votes. Press 1: the second reviewer's ratings. Press 2: the gaps. Press 3: why P1 splits them.</p><p>The C2 rating is the opposite error: rated higher because diversions feel serious, though fixing C2 alone does not flip the decision.</p></aside>
 </section>
 
 <section class="slide" id="kappa" data-lo="LO2">
-  <div class="kicker">Beyond chance</div>
-  <h2>50% agreement is a weighted kappa of 0.25</h2>
+  <div class="kicker">How much agreement?</div>
+  <h2>Three of six ratings agree. Would you be content with that?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">0.25</div><div class="lbl">weighted kappa, six findings (Lab 2.1)</div></div>
     <ul class="bullets">
-      <li>Kappa removes the agreement two reviewers reach by chance</li>
-      <li>Weighted kappa counts a gap of two as worse than a gap of one</li>
-      <li>1 is perfect agreement; 0 is no better than chance</li>
-      <li>Track it each quarter on a shared analysis</li>
+      <li class="frag" data-frag="a">Two reviewers agree on some ratings by chance alone</li>
+      <li class="frag" data-frag="b"><dfn data-term="weighted kappa|kappa">Weighted kappa</dfn> removes that part, and counts a gap of two as worse than a gap of one</li>
+      <li class="frag" data-frag="b">1 is perfect agreement; 0 is no better than chance</li>
+      <li class="frag" data-frag="d">Track it each quarter on a shared analysis</li>
     </ul>
+    <div class="stat frag" data-frag="c"><div class="big">0.25</div><div class="lbl">weighted kappa, six findings (Lab 2.1)</div></div>
   </div>
-  <aside class="notes"><p>Cohen (1968) introduced weighted kappa for ordered ratings. With six findings the number is noisy: use it as a trend over quarters, not a grade for one review. The point for the room: half agreement sounds acceptable; corrected for chance it is weak.</p><p>Sources: Cohen (1968), Weighted kappa, Psychological Bulletin.</p></aside>
+  <aside class="notes"><p>Take a show of hands on the heading. Press 1: the problem with counting matches. Press 2: the measure that corrects for it. Press 3: 0.25 here: half agreement sounds acceptable; corrected for chance it is weak. Press 4: how to use it.</p><p>Cohen (1968) introduced weighted kappa for ordered ratings. With six findings the number is noisy: use it as a trend over quarters, not a grade for one review.</p><p>Sources: Cohen (1968), Weighted kappa, Psychological Bulletin.</p></aside>
 </section>
 
 <section class="slide" id="disagreement-to-wording" data-lo="LO1 LO2">
-  <div class="kicker">The output of calibration</div>
+  <div class="kicker">After the discussion</div>
   <h2>Each big gap becomes a sentence in the checklist</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>P1, before</h4><p class="small mb0">Is the output free of personal data, and is its classification marked?</p></div>
-    <div class="card c-teal"><h4>P1, after</h4><p class="small mb0">The same question, plus the anchor: a breach is critical whatever its effect on the decision, because the output cannot leave the unit.</p></div>
+    <div class="card c-cyan"><h4>P1, before</h4><p class="small mb0">Is the output free of personal data, and is its classification marked?</p></div>
+    <div class="card c-teal frag"><h4>P1, after</h4><p class="small mb0">The same question, plus the anchor: a breach is critical whatever its effect on the decision, because the output cannot leave the unit.</p></div>
   </div>
-  <aside class="notes"><p>Calibration that ends in a discussion is forgotten by next quarter. Calibration that ends in a changed sentence stays. Ask each pair for the sentence they would add for their own biggest gap.</p></aside>
+  <aside class="notes"><p>Ask each pair to write the sentence that is missing from the left card: after it, no reviewer could rate a privacy finding 1. Press 1: the unit's version.</p><p>An anchor is a sentence that ties a kind of finding to one rating. Calibration that ends in a discussion is forgotten by next quarter. Calibration that ends in a changed sentence stays.</p></aside>
 </section>
 
 <section class="slide" id="check-kappa" data-lo="LO2">
@@ -164,112 +167,119 @@ T2 before 10.7 h, after 7.5 h</code></pre>
 
 <section class="slide" id="assisted-volume" data-lo="LO3">
   <div class="kicker">Eight weeks of drafts</div>
-  <h2>In week 5 the assistant opened to every analyst, and drafts nearly doubled</h2>
+  <h2>In week 5 the assistant opened to every analyst</h2>
   <div class="bars">
     <div class="row"><span>Weeks 1 to 4</span><div class="bar c-teal" style="--w:48%"></div><span class="val">22 to 26 a week</span></div>
-    <div class="row"><span>Week 5</span><div class="bar c-amber" style="--w:88%"></div><span class="val">44</span></div>
-    <div class="row"><span>Week 6</span><div class="bar c-amber" style="--w:96%"></div><span class="val">48</span></div>
-    <div class="row"><span>Week 7</span><div class="bar c-coral" style="--w:100%"></div><span class="val">50</span></div>
-    <div class="row"><span>Week 8</span><div class="bar c-amber" style="--w:94%"></div><span class="val">47</span></div>
+    <div class="row"><span>Week 5</span><div class="bar c-amber frag" data-frag="a" style="--w:88%"></div><span class="val frag" data-frag="a">44</span></div>
+    <div class="row"><span>Week 6</span><div class="bar c-amber frag" data-frag="b" style="--w:96%"></div><span class="val frag" data-frag="b">48</span></div>
+    <div class="row"><span>Week 7</span><div class="bar c-coral frag" data-frag="b" style="--w:100%"></div><span class="val frag" data-frag="b">50</span></div>
+    <div class="row"><span>Week 8</span><div class="bar c-amber frag" data-frag="b" style="--w:94%"></div><span class="val frag" data-frag="b">47</span></div>
   </div>
   <p class="caption">Drafts by the drafting assistant per week, from the unit's log (Lab 2.2).</p>
-  <aside class="notes"><p>Synthetic log of Lab 2.2. The rules of Day 1 say every assisted number is verified before it leaves the unit. The rules did not change in week 5; the volume did. This session asks whether the unit can still keep its own rule.</p></aside>
+  <aside class="notes"><p>Ask: "How many drafts in week 5?" Press 1: 44, nearly double. Press 2: it stays there.</p><p>Synthetic log of Lab 2.2. The rules of Day 1 say every assisted number is verified before it leaves the unit. The rules did not change in week 5; the volume did. This session asks whether the unit can still keep its own rule.</p></aside>
 </section>
 
 <section class="slide" id="verify-minutes" data-lo="LO3">
   <div class="kicker">What verification takes</div>
-  <h2>Each kind of draft needs its own verification time</h2>
+  <h2>How long does a full check of one draft take?</h2>
+  <p class="small">A full check re-runs every number, and reads and runs every line of code.</p>
   <table class="t small">
     <tr><th>Draft</th><th>Level</th><th>Full check</th><th>Share of drafts</th></tr>
-    <tr><td>Dashboard refresh</td><td>1</td><td>10 minutes</td><td>35%</td></tr>
-    <tr><td>Ad-hoc count</td><td>1</td><td>15 minutes</td><td>30%</td></tr>
-    <tr><td>Briefing note</td><td>2</td><td>30 minutes</td><td>20%</td></tr>
-    <tr><td>Board figure</td><td>3</td><td>60 minutes</td><td>9%</td></tr>
-    <tr><td>Model code</td><td>3</td><td>90 minutes</td><td>6%</td></tr>
+    <tr><td>Dashboard refresh</td><td>1</td><td class="frag" data-frag="a">10 minutes</td><td class="frag" data-frag="b">35%</td></tr>
+    <tr><td>Ad-hoc count</td><td>1</td><td class="frag" data-frag="a">15 minutes</td><td class="frag" data-frag="b">30%</td></tr>
+    <tr><td>Briefing note</td><td>2</td><td class="frag" data-frag="a">30 minutes</td><td class="frag" data-frag="b">20%</td></tr>
+    <tr><td>Board figure</td><td>3</td><td class="frag" data-frag="a">60 minutes</td><td class="frag" data-frag="b">9%</td></tr>
+    <tr><td>Model code</td><td>3</td><td class="frag" data-frag="a">90 minutes</td><td class="frag" data-frag="b">6%</td></tr>
   </table>
-  <aside class="notes"><p>A full check re-runs each number and, for code, reads and runs every line, as the national generative AI guidelines ask for outputs and generated code. The minutes are the unit's own estimates from weeks 1 to 4, when checks were done in full.</p><p>Sources: SDAIA, Generative Artificial Intelligence Guidelines for Government, Appendix 2.</p></aside>
+  <aside class="notes"><p>Ask tables to guess the minutes for a dashboard refresh and for model code. Press 1: the minutes. Press 2: the share of each kind: two drafts in three are at level 1.</p><p>The national generative AI guidelines ask users to verify outputs and generated code. The minutes are the unit's own estimates from weeks 1 to 4, when checks were done in full.</p><p>Sources: SDAIA, Generative Artificial Intelligence Guidelines for Government, Appendix 2.</p></aside>
 </section>
 
 <section class="slide" id="demand-capacity" data-lo="LO3">
-  <div class="kicker">Demand against capacity</div>
-  <h2>Demand passed the 16 budgeted hours in week 5, and the backlog reached 12 hours</h2>
+  <div class="kicker">Demand and hours</div>
+  <h2>The unit has 16 hours a week for checking. Is it enough?</h2>
+  <p class="small">Those hours are its <dfn>verification capacity</dfn>.</p>
   <table class="t small">
     <tr><th>Week</th><th>1 to 4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
-    <tr><td>Hours a full check of every draft needs</td><td>10 to 12</td><td>19.7</td><td>18.4</td><td>22.1</td><td>16.2</td></tr>
-    <tr class="hl"><td>Backlog at the end of the week</td><td>0</td><td>3.7</td><td>6.1</td><td>12.2</td><td>12.4</td></tr>
+    <tr><td>Hours a full check of every draft needs</td><td class="frag" data-frag="a">10 to 12</td><td class="frag" data-frag="a">19.7</td><td class="frag" data-frag="a">18.4</td><td class="frag" data-frag="a">22.1</td><td class="frag" data-frag="a">16.2</td></tr>
+    <tr><td>Hours left over at the end of the week</td><td class="frag" data-frag="b">0</td><td class="frag" data-frag="b">3.7</td><td class="frag" data-frag="b">6.1</td><td class="frag" data-frag="b">12.2</td><td class="frag" data-frag="b">12.4</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Nobody reports a backlog of verification. It disappears into shorter checks.</div>
-  <aside class="notes"><p>From the Lab 2.2 solution run. Demand counts what full checks would take, not what was spent. Ask the room: where did the twelve hours go? The next slide answers.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> Nobody reports this backlog. It disappears into shorter checks.</div>
+  <aside class="notes"><p>Press 1: demand, from week 5 above 16 hours. Before press 2 ask: "How many hours behind is the unit at the end of week 8?" Give a minute to add it up. Press 2: 12.4 hours. Press 3: what happened to them.</p><p>From the Lab 2.2 solution run. Demand counts what full checks would take, not what was spent. Planning one analyst's own checking week is in DS-206; here the sum is for the whole unit.</p></aside>
 </section>
 
 <section class="slide" id="rubber-stamps" data-lo="LO3 LO2">
   <div class="kicker">Signs in the log</div>
-  <h2>When time ran short, checks got short and found nothing</h2>
+  <h2>39 short checks: how many problems did they find?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">39</div><div class="lbl">checks in weeks 6 to 8 took under 40% of the time they need, and found nothing</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">0</div><div class="lbl">problems found in the 39</div></div>
     <ul class="bullets">
+      <li>In weeks 6 to 8, 39 checks took under 40% of the time they need</li>
       <li>Full checks found something in 23% of drafts</li>
-      <li>The short checks found something in none</li>
-      <li>15 of the 39 were at level 2 or 3: notes, board figures, code</li>
+      <li class="frag" data-frag="b">15 of the 39 were at level 2 or 3: notes, board figures, code</li>
+      <li class="frag" data-frag="c">A check in name only is a <dfn data-term="rubber stamp|rubber stamps|rubber stamping">rubber stamp</dfn></li>
     </ul>
   </div>
-  <aside class="notes"><p>A check that finds nothing is not proof that nothing was there. Compare the finding rate with full checks: if one draft in five has a problem, 39 drafts with no finding at all is a sign that nobody looked.</p></aside>
+  <aside class="notes"><p>Ask for two numbers: at the rate of full checks, how many of the 39 should hold a problem, and how many did the checkers report? About nine expected. Press 1: none reported. Press 2: where they were. Press 3: the name.</p><p>A check that finds nothing is not proof that nothing was there. If one draft in five has a problem, 39 drafts with no finding at all is a sign that nobody looked.</p></aside>
 </section>
 
 <section class="slide" id="automation-bias" data-lo="LO3">
-  <div class="kicker">Recall DS-206, at team scale</div>
-  <h2>Trust in the tool grows as checking shrinks, and load makes it worse</h2>
-  <div class="cols cols-2">
-    <div class="card c-cyan"><h4>Already learned</h4><p class="small mb0">DS-206: confidence in the assistant goes with less checking; each analyst verifies by a second path and plans their own week's checking time.</p></div>
-    <div class="card c-amber"><h4>What the head of unit adds</h4><p class="small mb0">The same sum for the whole unit. Complacency grows when other work competes for attention; training does not prevent it, hours that fit the volume and a monitor do.</p></div>
+  <div class="kicker">Why it happens</div>
+  <h2>Would a reminder to be careful fix this?</h2>
+  <div class="callout recap"><b>Recap.</b> <dfn>Automation bias</dfn>: the more people trust a tool, the less they check it.</div>
+  <div class="cols cols-2 mt">
+    <div class="card c-amber frag"><h4>No</h4><p class="small mb0">It appears in novices and experts alike; training and instructions do not prevent it. It grows when other work competes for attention.</p></div>
+    <div class="card c-teal frag"><h4>What the head of unit changes</h4><p class="small mb0">The load and the signal: hours that fit the volume, and a monitor that shows when checks shrink.</p></div>
   </div>
-  <aside class="notes"><p>One slide of recall. Parasuraman and Manzey's review found automation bias in novices and experts alike, not prevented by training or instructions, and complacency under several competing tasks: weeks 5 to 8 of the unit. That is why the answer is capacity and monitoring, not a reminder to be careful.</p><p>Sources: Parasuraman and Manzey (2010), Human Factors.</p></aside>
+  <aside class="notes"><p>Read the recap line; it is all the room needs. Ask the heading. Press 1: what the research says. Press 2: what is left to change, the conditions.</p><p>Parasuraman and Manzey's review found automation bias in novices and experts alike, not prevented by training or instructions, and complacency under several competing tasks: weeks 5 to 8 of the unit. One analyst's own verification is in DS-206.</p><p>Sources: Parasuraman and Manzey (2010), Human Factors.</p></aside>
 </section>
 
 <section class="slide" id="who-rushed" data-lo="LO3 LO4">
-  <div class="kicker">A pattern, not a culprit</div>
-  <h2>Two analysts made half the short checks: a question for feedback, not blame</h2>
+  <div class="kicker">By analyst</div>
+  <h2>Who made the 39 short checks?</h2>
   <div class="cols cols-2">
-    <table class="t small">
+    <table class="t small frag" data-frag="a">
       <tr><th>Analyst</th><th>Short checks</th></tr>
       <tr><td>A11</td><td>12</td></tr>
       <tr><td>A07</td><td>7</td></tr>
       <tr><td>Eight others</td><td>20</td></tr>
     </table>
     <ul class="bullets">
-      <li>Every check either of them made in weeks 6 to 8 was a short one</li>
-      <li>Ask what they were asked to do that week before judging how they checked</li>
-      <li>The pattern goes into feedback in Session 3, the cause into the rule</li>
+      <li class="frag" data-frag="a">Every check A11 or A07 made in weeks 6 to 8 was a short one</li>
+      <li class="frag" data-frag="b">Ask what they were asked to do that week before judging how they checked</li>
+      <li class="frag" data-frag="c">The pattern goes into feedback (Session 3), the cause into the rule</li>
     </ul>
   </div>
-  <aside class="notes"><p>If the monitor becomes a hunt, analysts stop logging short checks and the log goes quiet. The point is the process: twelve analysts, sixteen hours, fifty drafts.</p></aside>
+  <aside class="notes"><p>Press 1: two analysts made half of them. Ask: "You are the head of unit. What is your first sentence to A11?" Collect two or three. Press 2: a question about the week, not a judgement. Press 3: where the two halves go.</p><p>If the monitor becomes a hunt, analysts stop logging short checks and the log goes quiet. The point is the process: twelve analysts, sixteen hours, fifty drafts.</p></aside>
 </section>
 
 <section class="slide" id="verification-rule" data-lo="LO3">
-  <div class="kicker">A rule that fits</div>
-  <h2>Level 2 and above in full, one in four at level 1, two model-code drafts a week</h2>
+  <div class="kicker">The choice</div>
+  <h2>What would you stop checking in full?</h2>
+  <ul class="bullets">
+    <li class="frag" data-frag="a">Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest</li>
+<li class="frag" data-frag="a">At most two model-code drafts a week</li>
+  </ul>
   <table class="t small">
-    <tr><th>Week</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
-    <tr><td>Full check of every draft</td><td>19.7</td><td>18.4</td><td>22.1</td><td>16.2</td></tr>
-    <tr class="hl"><td>Under the rule (hours)</td><td>11.3</td><td>14.7</td><td>13.4</td><td>11.7</td></tr>
-    <tr><td>The rule without the cap</td><td>15.8</td><td>14.7</td><td>17.9</td><td>11.7</td></tr>
+    <tr><th>Hours needed in week</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><td>Every draft in full</td><td>19.7</td><td>18.4</td><td>22.1</td><td>16.2</td></tr>
+    <tr class="frag" data-frag="b"><td><b>Under the rule</b></td><td>11.3</td><td>14.7</td><td>13.4</td><td>11.7</td></tr>
+    <tr class="frag" data-frag="c"><td>The rule without the cap</td><td>15.8</td><td>14.7</td><td>17.9</td><td>11.7</td></tr>
   </table>
-  <div class="callout note mt"><b>Against 16 hours.</b> The rule fits every week, with at least 1.3 hours to spare. Without the cap on model code, week 7 would need 17.9.</div>
-  <aside class="notes"><p>From the Lab 2.2 solution run. The level 1 drafts not sampled still get a two-minute check of the headline number. The cap matters in week 7: without it, the rule needs 17.9 hours. Model code past the cap waits a week.</p></aside>
+  <aside class="notes"><p>Ask the heading: 16 hours a week, and full checks of everything need up to 22. Press 1: the unit's rule. Press 2: it fits every week, with at least 1.3 hours to spare. Press 3: why the cap on model code: without it, week 7 would need 17.9.</p><p>From the Lab 2.2 solution run. The two-minute check looks at the headline number.</p></aside>
 </section>
 
 <section class="slide" id="queue-not-shortcut" data-lo="LO3">
-  <div class="kicker">When demand still exceeds the hours</div>
-  <h2>Drafts wait in a visible queue; they are not checked faster</h2>
+  <div class="kicker">Over the hours</div>
+  <h2>A week still needs more than 16 hours. What happens to the drafts?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Over capacity, drafts wait in order of level, and none is released unchecked</li>
-      <li>The monitor: share of checks under 40% of the time needed with no finding</li>
-      <li>Above 10% in a week, the head of unit reviews that analyst's last five drafts</li>
+      <li class="frag" data-frag="a">They wait in a visible queue, by level; none is released unchecked or checked faster</li>
+      <li class="frag" data-frag="b">The monitor: the share of checks under 40% of the time needed, with no finding</li>
+      <li class="frag" data-frag="c">Above 10% in a week, the head of unit reviews that analyst's last five drafts</li>
     </ul>
-    <div class="card c-teal"><h4>Standard S-12</h4><p class="small mb0">Assisted drafts are verified within the unit's weekly hours: all at level 2 and above, a random sample at level 1.</p></div>
+    <div class="card c-teal frag" data-frag="d"><h4>Standard S-12</h4><p class="small mb0">Assisted drafts are verified within the unit's weekly hours: all at level 2 and above, a random sample at level 1.</p></div>
   </div>
-  <aside class="notes"><p>A queue is visible and a shortcut is not. A growing queue is the evidence the head of unit takes to the director when asking for verification hours. Session 4 plans the senior reviewers' hours for whole analyses; this session plans the hours to verify drafts.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the queue. Press 2: the monitor. Press 3: what sets it off. Press 4: the clause that writes all this down.</p><p>A queue is visible and a shortcut is not. A growing queue is the evidence the head of unit takes to the director when asking for verification hours. Session 4 plans the senior reviewers' hours for whole analyses; this session plans the hours to verify drafts.</p></aside>
 </section>
 
 <section class="slide" id="check-capacity" data-lo="LO3">
@@ -298,84 +308,80 @@ T2 before 10.7 h, after 7.5 h</code></pre>
 
 <section class="slide" id="seven-to-three" data-lo="LO4">
   <div class="kicker">From review to feedback</div>
-  <h2>Seven findings is a review; three is feedback</h2>
+  <h2>Seven findings in her notebook: how many do you raise with her?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A new analyst joined six months ago; the second reviewer found seven things in her notebook</li>
-      <li>The review notes go to the analysis; the feedback goes to the analyst</li>
-      <li>Choose the three findings that show a pattern in her reasoning</li>
-      <li>Name one strength, specifically</li>
+      <li>She joined six months ago; the second reviewer found seven things</li>
+      <li class="frag" data-frag="a">All seven go in the review notes: they serve the analysis. Feedback serves the analyst</li>
+      <li class="frag" data-frag="b">Raise three that show a pattern in her reasoning, and name one strength</li>
     </ul>
-    <div class="card c-teal"><h4>Her three</h4><p class="small mb0">No comparison group (F2), the wrong population in an average (F1), assisted cells not verified (F7)</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>Her three</h4><p class="small mb0">No <dfn>comparison group</dfn>: no terminal without the change beside T2 (F2). The wrong population in an average (F1). Assisted cells not verified (F7).</p></div>
   </div>
-  <aside class="notes"><p>The minor findings (an axis, variable names) go in the review notes, not in the conversation. Three is a memory limit, not a rule of politeness.</p></aside>
+  <aside class="notes"><p>Ask the heading; "all of them" is the usual answer. Press 1: two documents, two purposes. Press 2: three. Press 3: the three chosen here.</p><p>The minor findings (an axis, variable names) go in the review notes, not in the conversation. Three is a memory limit, not a rule of politeness. The new analyst is A10.</p></aside>
 </section>
 
 <section class="slide" id="four-parts" data-lo="LO4">
-  <div class="kicker">One note</div>
+  <div class="kicker">One note, finding F2</div>
   <h2>Observation, effect, reasoning, next step</h2>
   <table class="t small">
-    <tr><th>Part</th><th>New analyst, F2</th></tr>
-    <tr><td><b>Observation</b></td><td>In cell 5 waiting at T2 is compared before and after, with no other terminal</td></tr>
-    <tr><td><b>Effect</b></td><td>Waiting fell everywhere in month 13, so most of the fall would have happened anyway</td></tr>
-    <tr><td><b>Reasoning</b></td><td>Before claiming a cause, ask what would have happened without it</td></tr>
-    <tr><td><b>Next</b></td><td>In your next comparison, write the comparison group in the first cell</td></tr>
+    <tr><th>Part</th><th>What you write</th></tr>
+    <tr><td><b>Observation</b></td><td class="frag">In cell 5 waiting at T2 is compared before and after, with no other terminal</td></tr>
+    <tr><td><b>Effect</b></td><td class="frag">Waiting fell everywhere in month 13, so most of the fall would have happened anyway</td></tr>
+    <tr><td><b>Reasoning</b></td><td class="frag">Before claiming a cause, ask what would have happened without it</td></tr>
+    <tr><td><b>Next</b></td><td class="frag">In your next comparison, write the comparison group in the first cell</td></tr>
   </table>
-  <aside class="notes"><p>The reasoning line is what builds skill: it names the question she did not ask herself, so she can ask it next time on a different problem. The catalog calls this feedback that names the reasoning.</p></aside>
+  <aside class="notes"><p>Ask each participant to write their first sentence to her about F2. Press 1: what was seen, and where; compare it with theirs. Press 2: what it did to the answer. Press 3: the question she did not ask herself. Press 4: one thing to do.</p><p>The reasoning line is what builds skill: she can ask the same question next time, on a different problem.</p></aside>
 </section>
 
 <section class="slide" id="vague-feedback" data-lo="LO4">
   <div class="kicker">Specific</div>
-  <h2>"Be more careful with comparisons" tells her nothing she can do</h2>
+  <h2>"Be more careful" tells her nothing she can do</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Vague</h4><p class="small mb0">Be more careful. Improve your rigour. Pay attention to the data. Good job on the charts.</p></div>
-    <div class="card c-teal"><h4>Specific</h4><p class="small mb0">Cell 3 averages imports with transshipment, 5.2 days. Print the counts by move type before every average.</p></div>
+    <div class="card c-coral"><h4>Vague</h4><p class="small mb0">Be more careful with the assistant. Improve your rigour. Pay attention to the data. Good job on the charts.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>Specific</h4><p class="small mb0">The assistant drafted cells 3 to 6. There is no disclosure line and no verification record. Write both before you ask for a review.</p></div>
   </div>
-  <div class="callout tip mt"><b>The peer test.</b> Would a colleague reading the note know what the new analyst should do differently next week? That is the evidence of outcome 4.</div>
-  <aside class="notes"><p>The lab's check flags vague words and notes without a cell or a number. Praise needs the same specificity: "the chart in cell 7 is easy to read" teaches; "good job" does not.</p></aside>
+  <div class="callout tip mt frag" data-frag="b"><b>The peer test.</b> Would a colleague reading the note know what she should do differently next week?</div>
+  <aside class="notes"><p>Ask pairs to replace the first sentence on the left. Give them the fact: the assistant drafted cells 3 to 6 of her notebook, and nothing in it says so (finding F7). Press 1: one specific version. Press 2: the test, which is the evidence of outcome 4.</p><p>The lab's check flags vague words and notes without a cell or a number. Praise needs the same specificity: "the chart in cell 7 is easy to read" teaches; "good job" does not.</p></aside>
 </section>
 
 <section class="slide" id="skills-profile" data-lo="LO4">
   <div class="kicker">The plan starts from the profile</div>
-  <h2>Her lowest skills are methods, inference and checking assisted work</h2>
+  <h2>Which skills will be her lowest?</h2>
   <div class="bars">
-    <div class="row"><span>Communication</span><div class="bar c-teal" style="--w:75%"></div><span class="val">3</span></div>
-    <div class="row"><span>Framing</span><div class="bar c-cyan" style="--w:50%"></div><span class="val">2</span></div>
-    <div class="row"><span>Data handling</span><div class="bar c-cyan" style="--w:50%"></div><span class="val">2</span></div>
-    <div class="row"><span>Reproducibility</span><div class="bar c-cyan" style="--w:50%"></div><span class="val">2</span></div>
-    <div class="row"><span>Methods</span><div class="bar c-coral" style="--w:25%"></div><span class="val">1</span></div>
-    <div class="row"><span>Inference</span><div class="bar c-coral" style="--w:25%"></div><span class="val">1</span></div>
-    <div class="row"><span>Assisted-work verification</span><div class="bar c-coral" style="--w:25%"></div><span class="val">1</span></div>
+    <div class="row"><span>Framing</span><div class="bar c-cyan frag" data-frag="a" style="--w:50%"></div><span class="val frag" data-frag="a">2</span></div>
+    <div class="row"><span>Data handling</span><div class="bar c-cyan frag" data-frag="a" style="--w:50%"></div><span class="val frag" data-frag="a">2</span></div>
+    <div class="row"><span>Methods</span><div class="bar c-coral frag" data-frag="b" style="--w:25%"></div><span class="val frag" data-frag="b">1</span></div>
+    <div class="row"><span>Inference</span><div class="bar c-coral frag" data-frag="b" style="--w:25%"></div><span class="val frag" data-frag="b">1</span></div>
+    <div class="row"><span>Communication</span><div class="bar c-teal frag" data-frag="a" style="--w:75%"></div><span class="val frag" data-frag="a">3</span></div>
+    <div class="row"><span>Reproducibility</span><div class="bar c-cyan frag" data-frag="a" style="--w:50%"></div><span class="val frag" data-frag="a">2</span></div>
+    <div class="row"><span>Assisted-work verification</span><div class="bar c-coral frag" data-frag="b" style="--w:25%"></div><span class="val frag" data-frag="b">1</span></div>
   </div>
-  <p class="caption">The new analyst's skills profile, 1 to 4 (synthetic, Lab 2.3).</p>
-  <aside class="notes"><p>The three findings line up with the three lowest skills: that is not a coincidence, and it is what makes the plan credible to her.</p></aside>
+  <p class="caption">Scored 1 to 4 (synthetic, Lab 2.3). Inference: saying how sure the data lets you be.</p>
+  <aside class="notes"><p>Remind the room of her three findings and ask the heading. Press 1: the four skills at 2 or 3. Press 2: the three at 1: methods, inference and verifying assisted work.</p><p>The findings line up with the lowest skills: that is not a coincidence, and it is what makes the plan credible to her.</p></aside>
 </section>
 
 <section class="slide" id="three-months" data-lo="LO4">
   <div class="kicker">The plan</div>
-  <h2>Three months, each with a goal, the evidence and the support</h2>
+  <h2>Three months, each with a goal and its evidence</h2>
   <table class="t small">
     <tr><th>Month</th><th>Goal</th><th>Evidence</th></tr>
-    <tr><td>1</td><td>A comparison group every time</td><td>Two analyses passed on checklist item M1</td></tr>
-    <tr><td>2</td><td>Verify every assisted number before review</td><td>Three complete verification records</td></tr>
-    <tr><td>3</td><td>State uncertainty, working unaided</td><td>An unaided analysis that passes level 2 review</td></tr>
+    <tr><td>1</td><td>A comparison group every time</td><td class="frag">Two analyses passed on checklist item M1</td></tr>
+    <tr><td>2</td><td>Verify every assisted number before review</td><td class="frag">Three complete verification records</td></tr>
+    <tr><td>3</td><td>State uncertainty, working unaided</td><td class="frag">An unaided analysis that passes level 2 review</td></tr>
   </table>
-  <div class="callout note mt"><b>One goal a month.</b> Each month has one goal, and its evidence is work that a reviewer can check against the unit's own checklist.</div>
-  <aside class="notes"><p>Support: pair review with the second reviewer in month 1, the unit's verification rule in month 2, a review by senior analyst A02 in month 3. The evidence column uses the unit's own checklist items, so progress is checked with the same tool as the work.</p></aside>
+  <div class="callout note mt frag"><b>One goal a month.</b> Its evidence is work a reviewer can check against the unit's own checklist.</div>
+  <aside class="notes"><p>Before each press ask: "What would show you that she got there?" Presses 1 to 3: the evidence for each month. Press 4: what the three have in common.</p><p>Support: pair review with the second reviewer in month 1, the unit's verification rule in month 2, a review by senior analyst A02 in month 3. Checklist item M1 asks whether the comparison is fair.</p></aside>
 </section>
 
 <section class="slide" id="unaided-in-plan" data-lo="LO4">
-  <div class="kicker">Keeping the skill</div>
-  <h2>An analyst who checks assistants must still do the work alone</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Her verification skill is 1 of 4: she cannot check what she cannot do</li>
-      <li>Month 3 is unaided: no assistant, the full analysis, a normal review</li>
-      <li>The rule set's U1 makes this a quarterly habit for everyone</li>
-    </ul>
-    <div class="callout note"><b>From the catalog.</b> Keeping unaided practice in the work is a topic of this course, not an option.</div>
-  </div>
-  <aside class="notes"><p>Expect pushback that unaided work is slower. It is, once a quarter; the alternative is a reviewer who cannot tell when an assistant is wrong.</p></aside>
+  <div class="kicker">The third month</div>
+  <h2>"Without the assistant I am slower." What do you answer?</h2>
+  <ul class="bullets">
+    <li class="frag">You verify assisted work, and that skill is 1 of 4: you cannot check what you cannot do</li>
+    <li class="frag">So month 3 is unaided practice: the full analysis, no assistant, a normal review</li>
+    <li class="frag">Everyone does it once a quarter (rule U1), not only new analysts</li>
+  </ul>
+  <aside class="notes"><p>Read the heading as the new analyst and let two people answer her. Press 1: the reason. Press 2: what she does. Press 3: she is not singled out.</p><p>It is slower, once a quarter; the alternative is a reviewer who cannot tell when an assistant is wrong.</p></aside>
 </section>
 
 <section class="slide" id="check-specific-note" data-lo="LO4">
@@ -404,71 +410,69 @@ T2 before 10.7 h, after 7.5 h</code></pre>
 
 <section class="slide" id="levels-to-hours" data-lo="LO1">
   <div class="kicker">Capacity</div>
-  <h2>Assurance levels turn into review hours</h2>
+  <h2>Which level will cost the unit the most review hours?</h2>
   <table class="t small">
-    <tr><th>Level</th><th class="num">Analyses next quarter</th><th class="num">Hours each</th><th>Who</th></tr>
-    <tr><td>1</td><td class="num">10</td><td class="num">0</td><td>the analyst</td></tr>
-    <tr><td>2</td><td class="num">14</td><td class="num">4</td><td>any non-junior peer</td></tr>
-    <tr><td>3</td><td class="num">12</td><td class="num">10</td><td>a senior</td></tr>
-    <tr><td>4</td><td class="num">4</td><td class="num">16 + 8</td><td>a senior and a second reviewer</td></tr>
+    <tr><th>Level</th><th class="num">Analyses next quarter</th><th class="num">Hours each</th><th>Who</th><th class="num">Total</th></tr>
+    <tr><td>1</td><td class="num">10</td><td class="num">0</td><td>the analyst</td><td class="num frag" data-frag="a">0</td></tr>
+    <tr><td>2</td><td class="num">14</td><td class="num">4</td><td>any non-junior peer</td><td class="num frag" data-frag="a">56</td></tr>
+    <tr><td>3</td><td class="num">12</td><td class="num">10</td><td>a senior</td><td class="num frag" data-frag="a">120</td></tr>
+    <tr><td>4</td><td class="num">4</td><td class="num">16 + 8</td><td>a senior and a second reviewer</td><td class="num frag" data-frag="a">96</td></tr>
   </table>
-  <div class="callout note mt"><b>The bill.</b> Next quarter needs 272 review hours: 56 at level 2, 120 at level 3 and 96 at level 4. Seniors must give 184 of them.</div>
-  <aside class="notes"><p>The hours are the unit's planning figures for the case, set on the Director's behalf; a real unit measures its own from last year's log. The point is that every level has a cost, so a standard without a rota is a wish.</p></aside>
+  <div class="callout note mt frag" data-frag="b"><b>The bill.</b> 272 review hours next quarter. Seniors must give 184 of them.</div>
+  <aside class="notes"><p>Ask the heading and let pairs work it out. Press 1: the totals; level 3, not level 4. Press 2: the bill, and the seniors' share: 120 hours at level 3 and 64 at level 4.</p><p>The hours are planning figures invented for the case; a real unit measures its own from last year's log. Every level has a cost, so a standard without a rota is a wish.</p></aside>
 </section>
 
 <section class="slide" id="senior-bottleneck" data-lo="LO1">
-  <div class="kicker">The bottleneck</div>
-  <h2>Seniors are needed for 184 hours and have 150</h2>
+  <div class="kicker">Three seniors</div>
+  <h2>Are there enough senior hours?</h2>
   <div class="cols cols-2">
-    <div class="stack">
-      <div class="stat"><div class="big">34 h</div><div class="lbl">short in senior review hours next quarter</div></div>
-    </div>
     <ul class="bullets">
-      <li>Three seniors, 60, 50 and 40 review hours</li>
-      <li>Six mid-level analysts have hours to spare</li>
-      <li>The rule keeps level 3 and 4 with seniors</li>
+      <li>The three seniors have 60, 50 and 40 review hours</li>
+      <li class="frag" data-frag="b">Six mid-level analysts have hours to spare</li>
+      <li class="frag" data-frag="b">The rule keeps levels 3 and 4 with seniors</li>
     </ul>
+    <div class="stat frag" data-frag="a"><div class="big">34 h</div><div class="lbl">short: 184 needed, 150 available</div></div>
   </div>
-  <aside class="notes"><p>From Lab 2.4. Ask the room for options before the next slide. The tempting one is to lower the level of a few analyses. That is the under-assurance that produced last year's errors.</p></aside>
+  <aside class="notes"><p>Ask: "By how much?" The room has the 184 from the last slide and adds up the rest. Press 1: 34 hours short. Press 2: hours exist elsewhere in the unit, but the rule does not let them be used.</p><p>From Lab 2.4.</p></aside>
 </section>
 
 <section class="slide" id="close-the-gap" data-lo="LO1 LO4">
   <div class="kicker">Options</div>
-  <h2>Close the gap without lowering a level</h2>
+  <h2>How would you find 34 senior hours?</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Co-sign</h4><p class="small mb0">A mid-level analyst reviews a level 3 analysis; a senior checks the review in 2 hours. Saves 8 senior hours.</p></div>
-    <div class="card c-cyan"><h4>Defer</h4><p class="small mb0">Move a level 3 analysis whose decision can wait to the next quarter, with the sponsor's agreement.</p></div>
-    <div class="card c-coral"><h4>Never</h4><p class="small mb0">Lower the level to fit the rota. The level comes from the risk, not the hours.</p></div>
+    <div class="card c-teal frag"><h4><dfn data-term="co-sign|co-signed">Co-sign</dfn></h4><p class="small mb0">A mid-level analyst reviews a level 3 analysis; a senior checks the review in 2 hours. Saves 8 senior hours.</p></div>
+    <div class="card c-cyan frag"><h4>Defer</h4><p class="small mb0">Move a level 3 analysis whose decision can wait to the next quarter, with the sponsor's agreement.</p></div>
+    <div class="card c-coral frag"><h4>Never</h4><p class="small mb0">Lower the level to fit the rota. The level comes from the risk, not the hours.</p></div>
   </div>
-  <aside class="notes"><p>Five co-signed reviews close 34 hours at 8 each, the fewest that work. Co-signing is also training: it builds the next level 3 reviewers, the only lasting fix.</p></aside>
+  <aside class="notes"><p>Ask the heading and write the room's options on the board. Someone will propose to lower a few levels: keep it on the board for press 3. Press 1: co-sign. Press 2: defer. Press 3: what is ruled out, because that is the under-assurance that produced last year's errors.</p><p>Five co-signed reviews close 34 hours at 8 each, the fewest that work. Co-signing is also training: it builds the next level 3 reviewers, the only lasting fix.</p></aside>
 </section>
 
 <section class="slide" id="the-rota" data-lo="LO1">
   <div class="kicker">The rota</div>
-  <h2>Every rule kept: A01 and A02 end at full capacity</h2>
+  <h2>Every rule is kept. Which senior has hours left?</h2>
   <div class="bars">
-    <div class="row"><span>A01 (senior)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">60 of 60 h</span></div>
-    <div class="row"><span>A02 (senior)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">50 of 50 h</span></div>
-    <div class="row"><span>A03 (senior)</span><div class="bar c-amber" style="--w:85%"></div><span class="val">34 of 40 h</span></div>
-    <div class="row"><span>A04 (mid)</span><div class="bar c-teal" style="--w:46%"></div><span class="val">32 of 70 h</span></div>
-    <div class="row"><span>A05 (mid)</span><div class="bar c-teal" style="--w:46%"></div><span class="val">32 of 70 h</span></div>
+    <div class="row"><span>A01 (senior)</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">60 of 60 h</span></div>
+    <div class="row"><span>A02 (senior)</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">50 of 50 h</span></div>
+    <div class="row"><span>A03 (senior)</span><div class="bar c-amber frag" data-frag="a" style="--w:85%"></div><span class="val frag" data-frag="a">34 of 40 h</span></div>
+    <div class="row"><span>A04 (mid)</span><div class="bar c-teal frag" data-frag="b" style="--w:46%"></div><span class="val frag" data-frag="b">32 of 70 h</span></div>
+    <div class="row"><span>A05 (mid)</span><div class="bar c-teal frag" data-frag="b" style="--w:46%"></div><span class="val frag" data-frag="b">32 of 70 h</span></div>
   </div>
   <p class="caption">Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.</p>
-  <aside class="notes"><p>A rota at 100% for two people has no slack for an urgent board request: say so to the room. The stretch asks which mid-level analyst trains as a level 3 reviewer next; A04 has the highest mean skill of the mid-level analysts.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: only A03, six hours. A rota at 100% for two people has no slack for an urgent board request: say so. Press 2: two of the mid-level analysts, both under half their hours.</p><p>The stretch asks which mid-level analyst trains as a level 3 reviewer next; A04 has the highest mean skill of the mid-level analysts.</p></aside>
 </section>
 
 <section class="slide" id="mentoring-pairs" data-lo="LO4">
   <div class="kicker">Mentoring</div>
-  <h2>Juniors shadow a mentor's reviews before they review</h2>
+  <h2>Juniors watch a mentor's reviews before they review</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Juniors do not review alone, but they watch reviews from their first month</li>
-      <li>One junior per mentor; the mentor reviews some of the junior's work when the rota allows</li>
-      <li>A10 with A01; A11 with A04; A12 with A05</li>
+      <li class="frag" data-frag="a">One junior per mentor; the mentor reviews some of the junior's work when the rota allows</li>
+      <li class="frag" data-frag="a">A10 with A01; A11 with A04; A12 with A05</li>
     </ul>
-    <div class="card c-purple"><h4>A trade-off to state</h4><p class="small mb0">A01 is at full capacity and mentors A10, the new analyst. Either the shadowing fits inside his reviews, or one of his reviews moves.</p></div>
+    <div class="card c-purple frag" data-frag="b"><h4>A trade-off to state</h4><p class="small mb0">A01 has no hours left and mentors A10, the new analyst. Either the shadowing fits inside A01's reviews, or one of those reviews moves.</p></div>
   </div>
-  <aside class="notes"><p>Shadowing costs no booked hours, but it does cost attention. The reference pairs put the new analyst (A10) with the second reviewer (A01) because her plan's month 1 is pair review with him: check that the rota allows it.</p></aside>
+  <aside class="notes"><p>Press 1: the rule and the pairs. Ask: "A01 mentors A10, and the last slide showed A01's load. What would you give up?" Press 2: the two honest choices.</p><p>Shadowing costs no booked hours, but it does cost attention. The reference pairs put A10 with A01 because month 1 of her plan is pair review with the second reviewer: check that the rota allows it.</p></aside>
 </section>
 
 <section class="slide" id="check-shortfall" data-lo="LO1">
@@ -495,16 +499,16 @@ T2 before 10.7 h, after 7.5 h</code></pre>
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Calibrate</h4><p class="small mb0">Review alone, compare, and turn each big gap into a sentence of the checklist.</p></div>
-    <div class="card c-coral"><h4>Verify within capacity</h4><p class="small mb0">Plan verification hours for assisted drafts; when they run short, drafts wait and the monitor shows shrinking checks.</p></div>
-    <div class="card c-purple"><h4>Develop people</h4><p class="small mb0">Three findings with their reasoning, a plan with evidence and unaided practice, and a rota that trains.</p></div>
+    <div class="card c-teal frag"><h4>Calibrate</h4><p class="small mb0">Review alone, compare, and turn each big gap into a sentence of the checklist.</p></div>
+    <div class="card c-coral frag"><h4>Verify within capacity</h4><p class="small mb0">Plan verification hours for assisted drafts; when they run short, drafts wait and the monitor shows shrinking checks.</p></div>
+    <div class="card c-purple frag"><h4>Develop people</h4><p class="small mb0">Three findings with their reasoning, a plan with evidence and unaided practice, and a rota that trains.</p></div>
   </div>
-  <aside class="notes"><p>Ask which of today's four artefacts they would introduce first in their own unit, and what would stop them.</p></aside>
+  <aside class="notes"><p>Ask which of today's four results (the changed checklist, the verification rule, the feedback and plan, the rota) they would introduce first in their own unit, and what would stop them. Press 1: calibration. Press 2: capacity. Press 3: people.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Work with sponsors</h2>
-  <p class="lead">Tomorrow the sponsors arrive: a deadline that moves, a KPI two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.</p>
+  <p class="lead">Tomorrow the sponsors arrive: a board deadline, a figure two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.</p>
   <aside class="notes"><p>Day 3 has two role-plays. Recruit observers for Lab 3.1 now: one per three participants. Print the role cards from <code>labs/data/roles.json</code> if a trainer will not play the sponsor.</p></aside>
 </section>
