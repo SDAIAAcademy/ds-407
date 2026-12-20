@@ -10,7 +10,7 @@
   "options": [
     {
       "option": "Remove the feeder table",
-      "effect": "The board decides without the condition it agreed."
+      "effect": "The board decides without a condition the signed plan sets."
     },
     {
       "option": "Keep the table as it is",

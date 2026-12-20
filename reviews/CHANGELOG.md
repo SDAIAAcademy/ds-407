@@ -1,5 +1,19 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+Corrections after a check of every figure against the labs. What the course teaches has not changed.
+
+- Fixed: `verification-rule`, Lab 2.2 and the answer key now say that the hours under the rule (at most 14.7 a week) leave out the model-code drafts over the cap. Counted at two a week, those drafts take week 6 to 16.2 hours, and five are still unchecked after week 8.
+- Fixed: `fix-one-at-a-time` takes the limit of 2 hours from the plan signed before the analysis; the draft sets no limit. `q-calib-02` says the same.
+- Fixed: `uncertainty-number`, `check-pressure` and Lab 3.3 say that the signed plan sets the condition; the board did not sign it.
+- Fixed: Labs 3.2 and 3.4 give 24 hours as the agreed value for a diverted call, not as its shortest possible wait.
+- Fixed: the first checkpoint answer of Lab 1.1; four of the five under-checked requests with an error had more than a self-check, but less than their use called for.
+- Fixed: the answer key gives the saving of Lab 1.3 as 18.2 hours a quarter (it said 18.4) and the reference rule set as 178 words (it said 176, as did the notes of `checkable-rule`).
+- Fixed: the reason under one option of `q-rota-01` and the explanation of `q-verify-02`.
+- Changed: `six-flaws` says why the weather closures are a minor finding in this draft; one wrong option of `q-press-04` is now clearly wrong; the explanation of `review-day1` is shorter.
+- No answer key, outcome, slide id, lab data or lab calculation changed.
+
 ## 2027.3.0 (2026-12-20)
 
 The teaching pace of the slides: ideas arrive one at a time, each term is introduced before it is used, and the course stands alone. What the course teaches has not changed.

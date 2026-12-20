@@ -201,7 +201,7 @@ print(signoff)
 # ## Checkpoint
 #
 # 1. Why does the log show more errors after release among under-assured requests?
-#    <details><summary>Answer</summary>They are the high-effect or public requests that got a self-check: the errors
+#    <details><summary>Answer</summary>They got less checking than their effect and their use called for: the errors
 #    nobody caught were found by the readers, after release.</details>
 # 2. R07 and R19 are the same kind of request. What did their levels show?
 #    <details><summary>Answer</summary>Level 1 and level 3 for the same profile: without a written standard, the

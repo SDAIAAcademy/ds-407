@@ -124,7 +124,8 @@ U.check(short.week.min() > 4, "they start only after demand passed capacity")
 # few minutes. You may also cap the model-code drafts a week; the rest wait for the next week.
 #
 # ✏️ **Exercise** · Choose `sample_every`, `quick_check_min` and `cap_model_code` so that no week needs more than
-# the capacity. `U.rule_hours` computes the hours a week under your rule.
+# the capacity. `U.rule_hours` computes the hours each week's own drafts need under your rule;
+# it leaves out the drafts that wait over the cap.
 
 # %%
 def choose_rule() -> dict:
@@ -141,7 +142,7 @@ except NotImplementedError:
 hours = U.rule_hours(d, **rule)
 print(pd.DataFrame({"week": hours.index, "demand_h": dem.demand_h.values, "rule_h": hours.values}).to_string(index=False))
 print("without the cap:", U.rule_hours(d, rule["sample_every"], rule["quick_check_min"]).to_dict())
-U.check(hours.max() <= CAP, f"every week fits in {CAP} hours")
+U.check(hours.max() <= CAP, f"each week's own drafts, up to the cap, fit in {CAP} hours")
 U.check(rule["sample_every"] <= 10, "level 1 drafts are still sampled, at least one in ten")
 
 # %% [markdown]
@@ -178,7 +179,7 @@ print("\n".join(probs) or "no problems")
 U.check(not probs, "the rule is complete")
 U.save("verification_rule.md", "# Verification of assisted drafts\n\n" +
        "\n".join(f"- **{k.replace('_', ' ')}**: {val}" for k, val in written.items()) +
-       f"\n\nDemand under the rule: at most {hours.max():.1f} hours a week, against {CAP}.\n")
+       f"\n\nUnder the rule, each week's own drafts need at most {hours.max():.1f} hours, against {CAP}. Drafts that wait over the cap are not counted.\n")
 
 # %% [markdown]
 # ## ✱ Stretch · The backlog if nothing changes

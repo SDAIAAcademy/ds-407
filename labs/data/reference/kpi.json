@@ -66,7 +66,7 @@
     "start_event": "Arrival at the anchorage",
     "end_event": "First line ashore at the berth",
     "exclusions": "None; weather closures are reported as well in a second line",
-    "diverted_calls": "Counted at 24 hours, the shortest wait that makes a vessel divert, and counted separately",
+    "diverted_calls": "Counted at 24 hours, the value agreed for a call whose wait was never recorded, and counted separately",
     "unit_and_aggregation": "Hours, mean per call, by month and terminal",
     "owner": "Director of marine operations",
     "signed_by": [

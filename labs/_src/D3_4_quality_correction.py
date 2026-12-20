@@ -63,7 +63,7 @@ def my_statement() -> dict:
                     "every number in the text traced to its output", "no personal data in the paper"],
         "by_whom": "Analysis by senior analyst A02; independent review by the second reviewer, A01; approval by the head of the unit",
         "uncertain": [f"the fall in waiting at T2 is {abs(est['estimate_h'])} hours per call, likely between {abs(hi)} and {abs(lo)}",
-                      "diverted calls are counted at 24 hours, a lower bound of their wait"],
+                      "diverted calls are counted at 24 hours, an agreed value: their wait was never recorded"],
         "assisted": "The first draft of the method section was written with the authority's approved assistant and verified line by line",
         "classification": "Internal",
     }

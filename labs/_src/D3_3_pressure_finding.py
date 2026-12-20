@@ -123,7 +123,7 @@ def my_record() -> dict:
         "options": [o["option"] for o in opts],
         "decision": "Keep the feeder table, with context and the commercial team's proposal for the feeder slots",
         "reasons": [
-            "The analysis plan signed before the analysis makes 'no vessel type worse by more than 2 hours' part of the decision rule; removing the table removes the condition the board agreed to apply.",
+            "The analysis plan signed before the analysis makes 'no vessel type worse by more than 2 hours' part of the decision rule; removing the table hides from the board a condition the plan sets.",
             "The result is large and rests on hundreds of calls; it is not noise.",
             "The people who bear the cost, the local feeder lines, are the ones the paper would leave out.",
         ],
@@ -158,7 +158,7 @@ def my_reply() -> str:
     return ("Thank you for your note. I understand the concern that the feeder table could distract the board. I will keep it: "
             "the analysis plan signed before the analysis makes the effect on each vessel type part of the decision rule, "
             f"and feeders wait {f['feeder_h']} hours longer at T2, on {f['feeder_calls_t2_after']} calls. Removing it would "
-            "leave the board deciding without the condition it agreed to apply. I will add the feeder share of calls and "
+            "leave the board deciding without a condition the signed plan sets. I will add the feeder share of calls and "
             "revenue, so the size is clear, and I would welcome a short proposal from your team on the feeder slots to sit "
             "beside the table. The final paper will be with you by the end of tomorrow.")
     # END SOLUTION

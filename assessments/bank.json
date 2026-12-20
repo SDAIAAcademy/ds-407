@@ -483,7 +483,7 @@
     {
       "id": "q-calib-02",
       "type": "single",
-      "prompt": "Fixing one flaw moves an estimated effect from -5.36 hours to -1.37; the draft recommends action only at -2 hours or more. Fixing a second flaw moves it on to -0.94. How do the two flaws rate?",
+      "prompt": "Fixing one flaw moves an estimated effect from -5.36 hours to -1.37; the signed analysis plan allows action only if the fall is 2 hours or more. Fixing a second flaw moves it on to -0.94. How do the two flaws rate?",
       "options": [
         "First critical, second major",
         "First major, second critical: the second leaves the smaller effect",
@@ -615,7 +615,7 @@
       "correct": [
         0
       ],
-      "explanation": "At the earlier rate, 18 full checks would find about 18 × 0.2 = 3.6 problems; A05 found none, in checks of about a fifth of the time needed. A05's are 18 of 38 checks, 47%, far above the 10% monitor. The monitor calls for a look at workload and at A05's recent drafts, not blame.",
+      "explanation": "At the earlier rate, 18 full checks would find about 18 × 0.2 = 3.6 problems; A05 found none, in checks under 40% of the time needed. A05's are 18 of 38 checks, 47%, far above the 10% monitor. The monitor calls for a look at workload and at A05's recent drafts, not blame.",
       "misconceptions": [
         "",
         "Reads no findings as no problems; checks this short cannot find them",
@@ -770,7 +770,7 @@
       "explanation": "12 × 10 + 4 × 16 = 184; the second reviewer's hours need not be a senior's.",
       "misconceptions": [
         "",
-        "Counts level 4 at the level 3 rate",
+        "Charges each level 4 review at 8 hours, half its rate",
         "Leaves out the level 4 reviews",
         "Charges the second reviewers' hours to the seniors as well"
       ],
@@ -1149,7 +1149,7 @@
       "options": [
         "Keep the table, and state that the tanker estimate is uncertain: between -1.7 and 7.9 hours",
         "Remove the table, because an effect this uncertain tells the board nothing it can use to decide",
-        "Keep the table as it is, and state that the plan's tanker condition has failed",
+        "Keep the table, and state that the data prove the plan's tanker condition has failed",
         "Move the table to an appendix, and mention the tankers in one line of the paper's summary"
       ],
       "correct": [

@@ -31,19 +31,21 @@ change in one section leaves the others as they are). The numbers below are thos
   no seed (an unseeded sample), no lock file, README drift (`containers.csv`).
 - Reference enforcement: automated checks for absolute path, lock file, README drift, missing input and seed; a
   template for undefined columns (a reviewer item would cost 3.3 hours a quarter for 1.2 lost); a reviewer item for
-  the manual step (a script cannot see it). Saved 18.4 hours a quarter after 19 hours of setup (first quarter -0.6).
+  the manual step (a script cannot see it). Saved 18.2 hours a quarter after 19 hours of setup (first quarter -0.8). With
+  the savings exercise left undone, the notebook reads the stored savings and prints 18.4 and -0.6: they come from
+  unrounded hours.
 
 **Lab 1.4 · Rules for assisted work** (`data/guidelines_digest.json`, `data/scenarios.json`)
 - Reference decisions: S1 allowed; S2 breach C1 (restricted roster); S3 breach D1 (no disclosure); S4 needs action
   K1, K2; S5 breach V1 (unchecked 18%); S6 allowed; S7 needs action U1 (the stretch rule); S8 breach C2 (unapproved
-  tool). The reference rule set has 176 words.
+  tool). The reference rule set has 178 words.
 
 ## Day 2
 
 **Lab 2.1 · Two reviewers, one analysis** (`data/repos/berth_delay/`)
 - Seeded flaws and reference severities: C1 no baseline (3); C2 diverted calls dropped, 17 before and 35 after at T2,
   33 of them feeders (2); M1 "halved" against a printed 42% reduction (2); M2 weather closures in T2's before period
-  (1); m1 minutes label on hours (1); P1 vessel masters' codes and mobile numbers in table 5 (3, by the standard).
+  (1, because fixed alone it leaves the headline at -5.36 h); m1 minutes label on hours (1); P1 vessel masters' codes and mobile numbers in table 5 (3, by the standard).
 - The second reviewer's ratings: C1 3, C2 3, M1 2, M2 2, m1 1, P1 1. Agreement 50%, weighted kappa 0.25; the gap of two is P1.
 - Headline by fixes: none -5.36 h (extend); C1 -1.37; C1 and C2 -0.94; C1, C2 and M2 -0.78 (do not extend as it is).
 
@@ -55,6 +57,8 @@ change in one section leaves the others as they are). The numbers below are thos
   of drafts, short checks in none.
 - Reference rule: all of level 2 and above in full, one in four at level 1 with a 2-minute check of the rest, at
   most two model-code drafts a week: 11.3, 14.7, 13.4, 11.7 hours in weeks 5 to 8. Without the cap week 7 needs 17.9.
+  These hours leave out the model-code drafts over the cap. Counted at two a week, they take week 6 to 16.2 hours,
+  and 3, 2, 5 and 5 drafts wait at the end of weeks 5 to 8.
 - Common trap: sampling level 2 drafts to fit the hours; the check cannot catch it, so ask which drafts reach a decision.
 
 **Lab 2.3 · Feedback and a three-month plan** (`data/new_analyst_review.json`, `data/analysts.json`)

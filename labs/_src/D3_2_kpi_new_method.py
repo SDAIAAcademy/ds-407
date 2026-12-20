@@ -107,7 +107,7 @@ def card() -> dict:
             "population": "Every call at the four terminals in the period, weather closures included",
             "start_event": "Arrival at the anchorage", "end_event": "First line ashore at the berth",
             "exclusions": "None; the share of calls in weather closures is reported on a second line",
-            "diverted_calls": "Counted at 24 hours, the shortest wait after which vessels divert, and counted separately",
+            "diverted_calls": "Counted at 24 hours, the value agreed for a call whose wait was never recorded, and counted separately",
             "unit_and_aggregation": "Hours, mean per call, by month and terminal",
             "owner": "Director of marine operations",
             "signed_by": ["Director of marine operations", "Deputy chief executive for commercial affairs", "Head of the analytics unit"],
