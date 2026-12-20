@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T09:22:37Z",
-    "version": "2027.2.0",
-    "commit": "b7e8983"
+    "at": "2026-12-20T01:48:42Z",
+    "version": "2027.3.0",
+    "commit": "3646286"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-407",
     "code": "DS-407",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Leading Analytical Work: Review, Standards and Stakeholders",
     "tagline": "Set the unit's quality standard, run review as a system, and hold the line on evidence with sponsors",
     "description": "Participants lead the analytics unit of a fictional port authority with four terminals (the case organisation): twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard, decide which manual steps to automate, turn a quarter of re-runs into repository rules, set the unit's rules for AI-assisted work and the hours to verify it, review colleagues' analyses and turn findings into feedback, agree a KPI definition with the domain teams that own it, and negotiate scope and deadline with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.",

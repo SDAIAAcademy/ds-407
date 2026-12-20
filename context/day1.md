@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,16 +32,28 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Reproducibility as a team rule**: From a quarter of re-run failures to a repository policy: a rule for each costly kind, its evidence and how it is enforced
 - **Session 4 · Rules for AI-assisted analysis**: What an analyst verifies, discloses and keeps when an assistant drafts the work
 
-#### [day1#the-unit] Twelve analysts, four sponsors, and no shared rule for checking
+#### [day1#course-map] The course at a glance
+
+*Leading Analytical Work: Review, Standards and Stakeholders*
+
+#### [day1#course-assumes] Three ideas this course takes as known
+
+*Refresher*
+
+- A repository holds an analysis: its code, its inputs, a README that explains them, and every saved version.
+- To re-run an analysis is to run it again from its repository and compare the figures with the report.
+- A generative AI assistant drafts code, numbers and text that can read well and still be wrong.
+
+#### [day1#the-unit] An analytics unit of twelve, and you lead it
 
 *The case*
 
 - **A fictional port authority**: four terminals, marine pilots and tugs, a board that decides tariffs and capital
-- The analytics unit serves marine operations, commercial affairs, finance and staffing
+- Marine operations, commercial affairs, finance and staffing send the unit requests
 - Three senior analysts, six mid-level, three juniors
 - More and more drafts start with the unit's **drafting assistant**
 
-- **You are the head of the unit.** Your job is no longer to review one analysis well: it is to make every analysis reviewed well enough, by someone, on time.
+- **Your job.** No longer to review one analysis well: to have every analysis reviewed well enough, by someone, on time. Today the unit has no shared rule for that.
 
 ### Session 1: Assurance proportionate to risk
 
@@ -55,41 +67,41 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 1 of 3, session 1 of 4
 
-#### [day1#log-shows] The errors readers found came from work checked too little for its use
+#### [day1#log-shows] 30 requests: how often did a reader find an error after release?
 
 *Last year's log*
+
+Assurance is the checking an analysis gets before anyone uses it. Ten of the 30 got less than their use called for: a board paper on a fee, a public figure on cargo dwell (the days a container stays in port).
 
 - **5 of 10** under-assured requests had an error found after release
 - **1 of 20** of the others did
 
-- "Under-assured": a lower level than the standard you write in Lab 1.1 requires
-- A board paper on a fee change got a self-check; so did a public dwell statistic
-- Two crane-downtime requests, alike in every way, got level 1 and level 3
+- **Two crane requests.** Alike in every way. One got a self-check, the other an independent review.
 
-#### [day1#four-roles] Four roles, and the assurer is never the analyst
+#### [day1#four-roles] Who asks, who does, who checks, who signs?
 
-*Who does what*
+*Four roles*
 
-- **Commissioner.** Asks for the analysis and owns the decision it serves
+- **Commissioner.** Asks for the analysis and owns the decision it serves; also called the sponsor
 - **Analyst.** Does the work and checks it first
 - **Assurer.** Checks it independently, to the level required
 - **Approver.** Signs off that it is fit for its use
 
-> **From the AQuA Book.** The UK government's guide to quality analysis (2025 edition) names these four roles and requires the assurer to be independent of the analyst; the degree of separation grows with the importance of the output.
+> **The assurer is never the analyst.** The AQuA Book, the UK government's guide to quality analysis (2025), names these roles; the more important the output, the greater the separation.
 
-#### [day1#risk-two-axes] Assurance grows with the effect of an error and the complexity of the work
+#### [day1#risk-two-axes] How much checking does a request deserve?
 
-*Proportionate*
+*The matrix*
 
-| effect \ complexity | low | medium |
-| --- | --- | --- |
-| high | high | 3 |
-| 3 | 4 | medium |
-| 2 | 2 | 3 |
-| low | 1 | 1 |
-| 2 |  |  |
+Four levels: 1 is a self-check, 4 is two independent reviewers.
 
-The reference matrix of Lab 1.1. Business risk is the effect of an error and its likelihood; complexity raises the likelihood.
+| Effect \ complexity | low | medium | high |
+| --- | --- | --- | --- |
+| high | 3 | 3 | 4 |
+| medium | 2 | 2 | 3 |
+| low | 1 | 1 | 2 |
+
+Proportionate assurance: more checking where an error does more harm (effect) or is more likely (complexity).
 
 #### [day1#four-levels] Each level names who checks, who re-runs and who signs
 
@@ -102,28 +114,30 @@ The reference matrix of Lab 1.1. Business risk is the effect of an error and its
 | **3** Independent review | A senior analyst who took no part | By the reviewer, from the repository | The head of the unit |
 | **4** Second opinion | A senior analyst and a second reviewer | By both | Head of unit and requesting director |
 
-#### [day1#escalators] Two uses add a level, whatever the matrix says
+#### [day1#escalators] Some uses add a level: the escalators
 
-*Escalators*
+*Beyond the matrix*
 
-- **Public release.** The figure leaves the authority: a bulletin, a ministry indicator, a regulator's return. A published error cannot be quietly corrected.
-- **Safety use.** The result sets safety staffing (pilots on duty), a navigation limit or a safety rule. The effect of an error falls on people, not on a budget.
+- **Public release.** The figure leaves the authority: a bulletin, a ministry indicator. A published error cannot be quietly corrected.
+- **Safety use.** The result sets pilots on duty, a navigation limit or a safety rule. An error falls on people, not on a budget.
 
 > **Personal data** does not raise the level. It adds a check by the data protection officer before the output leaves the unit.
 
-#### [day1#definitions-matter] A peer applies your words, not your intentions
+#### [day1#definitions-matter] Will a colleague reach the same level with your definition?
 
-*The test of a standard*
+*Testing the standard*
+
+One definition: "Medium effect: a moderate impact."
 
 1. **1 · You grade** effect, complexity, public, safety for six new requests
 2. **2 · A peer grades** the same six, alone, with your definitions
 3. **3 · Compare levels** every difference points at a definition
 
-> **What goes wrong.** "Medium effect: a moderate impact." Two readers, two levels. Write what an error would change: "an operational decision for a month or more".
+> **A peer applies your words, not your intentions.** Write what an error would change: "an operational decision for a month or more".
 
 #### [day1#six-requests] Six requests the unit received this month
 
-*The six new requests*
+*For the lab*
 
 | Id | Request | Use |
 | --- | --- | --- |
@@ -171,9 +185,11 @@ Read the unit's log of 30 requests, write the assurance matrix with its escalato
 
 Course map: Day 1 of 3, session 2 of 4
 
-#### [day1#manual-step-errors] Three errors in four came from a step done by hand
+#### [day1#manual-step-errors] 24 errors: how many came from a step done by hand?
 
 *Last year's error log*
+
+**18 of 24** came from the eight manual steps between a source and a recurring figure
 
 | Item | Value |
 | --- | --- |
@@ -183,42 +199,48 @@ Course map: Day 1 of 3, session 2 of 4
 | M4, M8 | 2 each |
 | M3, M6 | 1 each |
 
-**18 of 24** errors last year came from eight manual steps between a source and a recurring figure
+Transshipment: containers that change ship here and never enter the country.
 
 #### [day1#two-costs] A manual step costs time every run, and errors now and then
 
 *What a manual step costs*
 
-- **Time.** Runs a year × minutes a run, at the unit's rate of 300 SAR an hour
+- **Time.** Runs a year × minutes a run, at 300 Saudi riyals (SAR) an hour
 - **Errors.** Errors last year × the cost of one: rework, a correction, a wrong decision
-- **Payback.** Cost to automate ÷ yearly cost, in months
+- **Payback.** The months until the saving covers the cost: cost to automate ÷ yearly cost × 12
 
-> **The guidance.** The government Analysis Function's strategy for reproducible pipelines names removing manual steps as a way to make analysis cheaper and more reliable.
-
-#### [day1#rank-by-payback] M2 takes the most time; M1 pays back first
+#### [day1#rank-by-payback] Which step would you automate first?
 
 *The ranking*
 
-| Step | Time (SAR) | Errors (SAR) | To automate (SAR) | Payback |
+| Step | Time (SAR) | Errors (SAR) | To automate (SAR) | Payback (months) |
 | --- | --- | --- | --- | --- |
-| M1 drop transshipment by hand | 1,200 | 18,000 | 1,800 | 1.1 months |
+| M1 drop transshipment by hand | 1,200 | 18,000 | 1,800 | 1.1 |
+| M2 copy four terminal sheets | 6,500 | 4,500 | 3,000 | 3.3 |
 | M3 retype tariff totals | 600 | 12,000 | 1,500 | 1.4 |
 | M7 filter dates by hand | 600 | 6,000 | 900 | 1.6 |
-| M2 copy four terminal sheets | 6,500 | 4,500 | 3,000 | 3.3 |
 | M8 match files by vessel name | 1,800 | 8,000 | 12,000 | 14.7 |
 
-#### [day1#not-every-step] Two steps do not pay back within a year: they stay manual, with a check
+**M2 takes the most time; M1 pays back first.**
 
-*Proportionate again*
+#### [day1#not-every-step] What do you do with a step that pays back slowly?
+
+*The slow ones*
 
 - **M8 · match files by vessel name.** 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.
 - **M6 · annual chart labels.** Once a year, two hours. Payback 16 months.
 
-> **The rule.** A step stays manual only with a written check: a second person compares the matched count, or the labels, before release.
+> **The limit is one year.** Both steps stay manual.
 
-#### [day1#one-filter] In code, the hand edit becomes one line that runs the same every month
+> **With a written check.** A second person compares the matched count, or the labels, before release.
+
+#### [day1#one-filter] Step M1, by hand and then in code
 
 *Automating M1*
+
+- Every month an analyst deleted the transshipment rows in a spreadsheet
+- Three times last year some rows were left in
+- In code, the definition is one line a reviewer can read, the same every month
 
 ```python
 # file: monthly dwell
@@ -227,11 +249,7 @@ dwell = (imports.groupby("month")
          .dwell_days.mean().round(2))
 ```
 
-- Before: an analyst deleted transshipment rows in a spreadsheet
-- Three times last year some were left in; twice the figure was released
-- After: the definition of the figure is in the code, where a reviewer can read it
-
-#### [day1#parallel-run] Ten months agree; the two that differ are errors already in the log
+#### [day1#parallel-run] Twelve months were released by hand. In how many will the code agree?
 
 *Before switching*
 
@@ -243,30 +261,28 @@ dwell = (imports.groupby("month")
 
 > **A parallel run.** The new step runs beside the old one on every month whose figure is known; each difference is explained before the old step stops.
 
-#### [day1#wrong-automation] A plausible wrong filter agrees with none of the twelve months
+#### [day1#wrong-automation] This filter runs without an error. Is it right?
 
-*What the parallel run catches*
+*Another filter*
 
 ```python
-# file: first attempt
+# file: monthly dwell
 imports = boxes[boxes.move_type != "export"]
-# keeps transshipment: 0 of 12 months agree
 ```
 
-- It runs, with no error, and gives figures that look right
-- Only the comparison with known months shows it
+- It keeps transshipment: 0 of 12 months agree
+- Its figures look right; only the comparison with known months shows the fault
 - Automation moves the risk into code: the parallel run tests the code
 
-#### [day1#switch-over] The switch-over is a decision with an owner, not a quiet change
+#### [day1#switch-over] What do you write down before the manual step stops?
 
 *The decision record*
 
 - The step, its errors and its payback
-- What the parallel run compared and how many months agreed
+- What the parallel run compared, and how many months agreed
 - How long both run together, and when the manual step stops
-- Who owns the code, and who signs the switch
 
-- **Owners.** A senior analyst owns the code. The head of unit signs the switch-over after two more months of agreement.
+- **A decision with an owner.** A senior analyst owns the code. The head of unit signs the switch after two more months of agreement.
 
 #### [day1#check-automate-first] Which step first?
 
@@ -305,43 +321,46 @@ From last year's error log, count the errors of each manual step, rank the eight
 
 Course map: Day 1 of 3, session 3 of 4
 
-#### [day1#rerun-rule] Each analyst knows how to keep a repository that re-runs; the unit needs a rule
+#### [day1#rerun-rule] Every analyst has habits; the unit needs one policy
 
-*Recall DS-206 and DS-310*
+*From habits to a policy*
 
-- **Already learned.** DS-206: frozen inputs, a run log, relative paths, a README and a data dictionary. DS-310: re-run before you read.
-- **This session.** From level 2 the reviewer re-runs every analysis (standard S-3). The re-run log shows which habits fail, and the policy follows from it.
+> **Recap.** A lock file pins package versions; a seed makes random steps repeat; an absolute path works only on its author's laptop.
 
-#### [day1#quarter-of-reruns] 23 of 40 re-runs failed at least once, and the failures cost 26 hours
+- **At unit scale.** The unit's standard: from level 2 the reviewer re-runs every analysis. The log of those re-runs shows which habits fail; the policy follows.
+
+#### [day1#quarter-of-reruns] 40 analyses were re-run: how many failed at least once?
 
 *Last quarter*
 
-**38** failures logged by reviewers, each with its kind and the minutes it cost
+**23** of 40, with 38 failures in all
 
-- Every re-run is logged, as the standard asks
-- The log names seven kinds of failure
-- Twenty-six hours is three days of a senior reviewer, every quarter
+- Reviewers log every failure: its kind, and the minutes it cost
+- Together 26 hours: three days of a senior reviewer, every quarter
+- Seven kinds. One is README drift: the README names files or numbers the repository no longer holds
 
-#### [day1#hours-not-counts] The most frequent failure costs the least: rules follow the hours
+#### [day1#hours-not-counts] Which kind of failure cost the most hours?
 
-*The Pareto*
+*Count and cost*
 
 | Item | Value |
 | --- | --- |
-| Manual step (4) | 9.8 h |
+| Absolute path (9) | 1.3 h |
+| No lock file (7) | 2.5 h |
 | README drift (6) | 5.1 h |
 | Missing input (5) | 5.0 h |
-| No lock file (7) | 2.5 h |
-| Absolute path (9) | 1.3 h |
-| Undefined column, no seed | 1.2, 1.1 h |
+| Manual step (4) | 9.8 h |
+| Undefined column (4), no seed (3) | 1.2, 1.1 h |
 
-Hours lost by kind of failure, with the count of failures in brackets (Lab 1.3, task 1).
+In brackets: the count of failures.
 
-#### [day1#rule-shape] A rule names what the repository holds, and the evidence a reviewer checks
+**The rules follow the hours, not the counts.**
+
+#### [day1#rule-shape] Turn each wish into a rule two reviewers read the same way
 
 *One rule*
 
-| Weak | Checkable | Evidence |
+| A wish | A rule | Evidence |
 | --- | --- | --- |
 | Keep the README up to date | The README names only files the repository holds; its numbers are written by the code | Each file and number found |
 | Document your data | A data dictionary defines every column of every input and output | The dictionary file |
@@ -352,10 +371,10 @@ Hours lost by kind of failure, with the count of failures in brackets (Lab 1.3, 
 *Enforcement*
 
 - **Template repository.** Four hours once. Folders, lock file and dictionary in place; covers new repositories only.
-- **Automated check.** About three hours per check, then free on every commit. Sees only what is in the files.
+- **Automated check.** About three hours per check, then free on every commit (a saved version). Sees only what is in the files.
 - **Reviewer item.** Nothing to set up, five minutes on every re-run. Catches what needs judgement.
 
-#### [day1#what-a-script-sees] A script finds five kinds in the cargo-dwell repository; it cannot see a manual step
+#### [day1#what-a-script-sees] How many of the seven kinds can a script find?
 
 *The automated check*
 
@@ -368,19 +387,19 @@ no lock file    no pinned versions
 README drift    names containers.csv
 ```
 
-- A repository a senior analyst sent last quarter
-- Every finding is in the files, so a machine can find it
-- A hand edit leaves no trace in the files: only a reviewer who traces each figure finds it
+- The cargo-dwell repository, sent by a senior analyst last quarter
+- Five kinds, all visible in the files
+- A manual step leaves no trace there: only a reviewer who traces each figure finds it
 
-#### [day1#rerun-cost] Nineteen hours of setup; about eighteen hours saved every quarter after
+#### [day1#rerun-cost] 19 hours of setup: what does the policy save each quarter?
 
-*The policy pays*
+*Cost and saving*
 
 - Five automated checks, a template, one reviewer item
-- The first quarter roughly breaks even
-- The policy moves the cost from the reviewer to the analyst, where it is smallest
+- About 18 of the 26 hours; the first quarter roughly breaks even
+- The cost moves from the reviewer to the analyst, where it is smallest
 
-- **Your call as head of unit.** A repository that fails the automated check goes back to its analyst before the review starts. The review clock starts when it passes.
+- **Your call as head of unit.** A repository that fails the automated check goes back to its analyst. The review starts when it passes.
 
 #### [day1#check-enforce-manual] How is the manual-step rule enforced?
 
@@ -419,13 +438,12 @@ Turn the unit's record of 40 re-runs into a repository policy: hours lost by kin
 
 Course map: Day 1 of 3, session 4 of 4
 
-#### [day1#assisted-share] When an assistant drafts the analysis, the analyst's duty does not move
+#### [day1#assisted-share] The assistant drafted it. Who answers for it?
 
 *Why rules now*
 
 - The drafting assistant produces code, numbers and summaries in seconds
-- A fluent draft looks reviewed; it is not
-- The national guidelines put the duty to verify on the **user**
+- The analyst: the national guidelines put the duty to verify on the **user**
 
 - **What a unit needs.** Rules an analyst can follow before the deadline and a reviewer can check from the files.
 
@@ -433,22 +451,15 @@ Course map: Day 1 of 3, session 4 of 4
 
 *The national guidelines*
 
+> **Recap.** A classification level says how much harm a leak would do; public is the lowest, restricted the next. Anonymised data identifies nobody.
+
 | Duty, in our words | Where |
 | --- | --- |
 | Check generated content for accuracy before it is used | 3.2 Reliability and Safety |
 | Tell recipients when content was created with generative AI | 3.3 Transparency and Interpretability |
-| Enter no data classified restricted or higher; public data only | 3.5 Privacy and Security |
+| Enter public data only; nothing classified restricted or higher | 3.5 Privacy and Security |
 | Keep a clear record of an analysis done with generative AI | Practical guidelines: analysing data |
 | Verify outputs and generated code before use | Appendix 2: checklist |
-
-#### [day1#four-rule-kinds] Verify, disclose, keep, and what data may go in
-
-*The rule set*
-
-- **Verify.** Re-run every assisted number in your own code before it enters a draft
-- **Disclose.** A line on the deliverable: which tool, which parts, who verified
-- **Keep.** Prompts, outputs and a verification record in the repository
-- **Data.** Public or anonymised data only, approved tools only
 
 #### [day1#checkable-rule] A rule a reviewer cannot check from the files is a wish
 
@@ -458,27 +469,38 @@ Course map: Day 1 of 3, session 4 of 4
 | --- | --- |
 | Use the assistant responsibly | Re-run every number it produced, in your own code, before it enters a draft |
 | Be transparent about AI use | Every deliverable with assisted content carries a disclosure line: tool, parts, verifier |
-| Protect sensitive data where possible | Only public or anonymised data goes to a hosted assistant |
+| Protect sensitive data where possible | Only public or anonymised data goes to a hosted assistant, one an outside provider runs |
 
-#### [day1#eight-scenarios] Eight scenarios from the unit decide whether the rules work
+#### [day1#four-rule-kinds] Four kinds of rule, and the record each leaves
+
+*The rule set*
+
+- **Verify.** Assisted numbers re-run, assisted code read and run
+- **Disclose.** The disclosure line; the reviewer told before the review
+- **Keep.** Process evidence: the prompts, the outputs, and a verification record of each number, its re-run value and who re-ran it
+- **Data.** Public or anonymised data only, approved tools only
+
+#### [day1#eight-scenarios] Allowed, needs action, or a breach?
 
 *Test before adopting*
 
-- **Allowed.** Explaining an error message; the approved tool on public statistics, prompts kept
-- **Needs action.** Code checked by hand but no record kept; an analyst who never works unaided
-- **Breach.** A pilot roster pasted in; no disclosure on a board paper; an unchecked 18%; an unapproved tool
+| What the analyst did | Under the rules |
+| --- | --- |
+| Sent a board paper with an assisted summary and no word about it | Breach: no disclosure line |
+| Used the approved tool on public statistics; prompts and outputs kept | Allowed |
+| Tried a free chatbot found online on anonymised data | Breach: not an approved tool |
+| Ran the assistant's code and checked three numbers by hand; kept the run only | Needs action: keep prompts and a verification record |
 
-#### [day1#unaided-practice] Who cannot do the work unaided cannot tell when the draft is wrong
+> **The test.** Two people apply the rules and reach one verdict.
 
-*Keeping the skill*
+#### [day1#unaided-practice] An analyst never works without the assistant. Is that a problem?
 
-- Verification needs the skill the assistant replaces
-- One analysis a quarter without an assistant, reviewed like any other
-- The supervised check of this course is AI-off for the same reason
+*One more case*
 
-> **Day 2.** The same idea returns in development plans: every plan keeps unaided practice in the work.
+- Checking needs the skill the assistant replaces: who cannot do the work cannot see that a draft is wrong
+- So one more rule, unaided practice: one analysis a quarter without an assistant, reviewed like any other
 
-#### [day1#check-restricted-data] An approved assistant and a restricted file
+#### [day1#check-restricted-data] An approved assistant and the pilot roster
 
 *Checkpoint*
 
@@ -507,12 +529,12 @@ Write what analysts must verify, disclose and keep as evidence when an assistant
 
 *Day 1 · wrap-up*
 
-- **Proportionate.** The level comes from the effect of an error and the complexity, with written definitions a peer applies the same way.
-- **Automate by payback.** Automate the manual steps that pay back within a year, and run them in parallel before switching. The re-run log writes the repository policy.
-- **Checkable rules.** Assisted work is verified, disclosed and kept, and only public data goes to an assistant.
+- **Proportionate.** The level comes from effect and complexity, in definitions a peer applies the same way.
+- **Automate by payback.** Automate what pays back within a year, after a parallel run. The re-run log writes the repository policy.
+- **Checkable rules.** Assisted work is verified, disclosed and kept; the data rules hold for every tool.
 
 #### [day1#next] Day 2: Review and develop
 
 *Next*
 
-Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and rules; the labs also supply reference versions, and the unit's checklist.
+Tomorrow starts with a review, without AI. Bring your Day 1 standard and rules.

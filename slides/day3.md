@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -61,9 +61,9 @@ Course map: Day 3 of 3, session 1 of 4
 
 - The director of marine operations sponsors the berth-allocation pilot
 - One analyst is free; the board papers close in five working days
-- The draft he has seen says waiting "halved"; he has heard it has problems
+- The draft the director has seen says waiting "halved"; word is out that it has problems
 
-- **The trap.** Say yes to everything and cut the review, or say no and lose the sponsor. Both are avoidable.
+- **Two easy answers.** Say yes to everything and cut the review, or say no and lose the sponsor. Both are avoidable.
 
 #### [day3#size-with-review] The review is part of the time, not something after it
 
@@ -72,10 +72,12 @@ Course map: Day 3 of 3, session 1 of 4
 | Question | Level | Analyst days | With review |
 | --- | --- | --- | --- |
 | Q-a · Waiting at T2 against the other terminals | 3 | 1.5 | 2.5 |
-| Q-b · The same by vessel type, feeders separate | 3 | 0.5 | 1.5 |
+| Q-b · The same by vessel type, with feeders (small local vessels) separate | 3 | 0.5 | 1.5 |
 | Q-c · Diversions by terminal | 2 | 1 | 1.5 |
 | Q-d · Forecast for all four terminals | 4 | 6 | 8 |
 | Q-e · Cost to the shipping lines | 3 | 4 | 5 |
+
+**Together: 18.5 days, for a deadline of five.**
 
 #### [day3#ask-before-offer] Ask four things before offering anything
 
@@ -86,9 +88,9 @@ Course map: Day 3 of 3, session 1 of 4
 - **Evidence.** What would convince you, and what would make others object?
 - **What exists.** Is there a draft, an earlier report, a number already quoted?
 
-#### [day3#options] Two options fit five days; the full set needs a later board
+#### [day3#options] Build two options that fit five days
 
-*Options, not refusal*
+*Options*
 
 - **A · 4.0 days.** Q-a and Q-c: the effect and diversions. Leaves out vessel types, the forecast and the cost to the lines.
 - **B · 4.0 days.** Q-a and Q-b: the effect and vessel types. Leaves out diversions, the forecast and the cost.
@@ -101,7 +103,7 @@ Course map: Day 3 of 3, session 1 of 4
 - **Do not.** Promise the same scope in fewer days. The day that disappears is the review.
 - **Do.** Go back to the options: B fits four days and answers the feeder question. Diversions move to the next board.
 
-#### [day3#scope-record] The scope agreement records what is out as clearly as what is in
+#### [day3#scope-record] A scope agreement records what the work covers and what it does not
 
 *Write it down*
 
@@ -164,33 +166,36 @@ Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#two-figures] Last year's berth waiting: 14.09 hours a call, or 13.26
 
-*One KPI, two teams*
+*One name, two figures*
+
+> **Recap.** A KPI, a key performance indicator, is a figure an organisation steers by.
 
 - **Marine operations.** Every call in the period. A diverted call counts 24 hours. Calls during weather closures count.
 - **Commercial affairs.** Calls with a recorded wait only. Calls during weather closures are left out.
 
 > **Same data, same name.** Each team's figure is right by its own rule; the board sees two numbers and trusts neither.
 
-#### [day3#where-they-part] Within half an hour in ten months; over three hours apart in the storm months
+#### [day3#where-they-part] In which months do the two figures part, and by how much?
 
 *Month by month*
 
-| Month | Marine operations | Commercial affairs | Gap |
+| Month | Marine operations | Commercial affairs | Gap (hours) |
 | --- | --- | --- | --- |
-| 1, 2 and 5 to 12 | 13.0 to 13.9 hours | 0.10 to 0.41 |  |
-| 3 | 16.82 | 13.56 | 3.26 |
-| 4 | 17.37 | 13.55 | 3.82 |
+| 1, 2 and 5 to 12 | 12.9 to 13.9 hours, both teams | 0.10 to 0.41 |  |
+| 3, storms | 16.82 | 13.56 | 3.26 |
+| 4, storms | 17.37 | 13.55 | 3.82 |
 
 > **What goes wrong.** The definitions part exactly when the board asks about waiting.
 
-#### [day3#definition-recall] A definition someone else can compute states formula, population, time, exclusions and owner
+#### [day3#definition-recall] What must a definition state so that anyone computes the same figure?
 
-*Recall DS-307*
+*One definition*
 
-- **Already learned.** DS-307, Metrics, Semantic Models and Dashboards: the parts of a metric definition, its owner and versions, where two definitions of one measure differ, and agreeing a KPI with the team that runs the service.
-- **This session.** The head of unit brings two teams that disagree to one signed definition, and the unit's standard asks for one for every KPI it reports.
+> **Recap.** Its formula, population, time, exclusions and owner.
 
-#### [day3#definition-card] One definition, with the choices that separated the figures written down
+- **The head of unit's part.** Bring two teams that disagree to one definition, and have both sign it.
+
+#### [day3#definition-card] One definition, with the disputed choices written down
 
 *The card both teams sign*
 
@@ -203,45 +208,43 @@ Course map: Day 3 of 3, session 2 of 4
 | Owner | Director of marine operations |
 | Signed by | Both domain teams and the head of the analytics unit |
 
-#### [day3#owner-not-unit] When two teams disagree, the head of unit brokers and the owner decides
+#### [day3#owner-not-unit] The head of unit brokers; the owner decides
 
 *Two teams, one card*
 
-- Show both teams where their figures part: months 3 and 4, the storm months
+- Show both teams where their figures part: the storm months
 - The owner decides; the unit computes the figure and takes no side
-- A meaning the owner does not adopt becomes a second figure with its own name, the rule from DS-307
+- A meaning the owner does not adopt becomes a second figure with its own name
 
-- **Standard S-13.** Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the process.
+- **Standard S-13.** Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the process. A change gets a new version.
 
-#### [day3#new-method] The capital plan asks how long vessels would wait at T2 with a fifth berth
+#### [day3#new-method] How long would vessels wait at T2 with a fifth berth?
 
 *A method new to the unit*
 
-- Nobody in the unit has built a queueing model
-- The method found: the M/M/c queue and its Erlang C formula, from queueing lecture notes
+- The capital plan asks. Nobody in the unit has built a model of a queue
+- The method found, in queueing lecture notes: the M/M/c queue, whose Erlang C formula gives the average wait for a number of berths
 - It assumes random arrivals, random berth times, identical berths, first come first served
 
 - **The AQuA Book.** A previously untried method needs more assurance, and complex work may need subject experts.
 
-#### [day3#known-answer] The formula's 10.19 hours lies inside the simulation's 9.78 to 10.48
+#### [day3#known-answer] A known-answer test runs a new method on a case whose answer is known
 
-*Test it on a known answer*
+*The first test*
 
 ```python
 # file: Lab 3.2
 U.erlang_wait(4, 0.15, 20)    # 10.19 h
 U.erlang_wait(5, 0.15, 20)    #  2.36 h
-U.simulate_wait(4, 0.15, 20)  # five runs of
-                              # 100,000 vessels
 ```
 
-- Simulate exactly what the formula assumes, many times
-- Mean of five runs 10.13 hours, interval of two standard errors
-- The test passes: the formula is computed right
+- Simulate exactly what the formula assumes, many times: five runs of 100,000 vessels
+- Mean of the runs 10.13 hours. Two standard errors (the noise of that mean) either side: 9.78 to 10.48
+- 10.19 lies inside: the formula is computed right
 
 #### [day3#expert-review] The expert tests the assumptions, before any figure leaves the unit
 
-*Early expert review*
+*The second test*
 
 - **Who.** The berth planning lead in marine operations
 - **When.** After the known-answer test, before the capital plan
@@ -249,9 +252,9 @@ U.simulate_wait(4, 0.15, 20)  # five runs of
 
 - **The reply.** "At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot."
 
-#### [day3#assumption-breaks] With booked arrivals, a fifth berth saves about 2.2 hours, not 7.8
+#### [day3#assumption-breaks] What does a fifth berth save when arrivals are booked?
 
-*What the review changed*
+*After the review*
 
 | Mean wait (hours) | 4 berths | 5 berths | Saved |
 | --- | --- | --- | --- |
@@ -301,12 +304,12 @@ Course map: Day 3 of 3, session 3 of 4
 
 *The request*
 
-- The deputy chief executive for commercial affairs
+- The table shows feeders waiting longer since slot booking began
+- The deputy chief executive for commercial affairs wants the final paper by the end of tomorrow
 - Feeders are "small local operators, less than a quarter of calls"
-- "The table will distract the board"; his team will handle the feeder lines
-- He needs the final version by the end of tomorrow
+- "The table will distract the board"; the commercial team will handle the feeder lines
 
-- **Read it fairly.** The request is polite and gives reasons. Some of them could be right. Check before you decide.
+- **Read it fairly.** The request is polite and gives reasons. Some could be right. Check before you decide.
 
 #### [day3#challenge-or-pressure] Is it a challenge to the finding, or pressure on it?
 
@@ -315,7 +318,7 @@ Course map: Day 3 of 3, session 3 of 4
 - **A challenge.** Says the finding may be wrong: too few cases, noise, a coding error. Answered by checking, and the finding may change.
 - **Pressure.** Accepts the finding but wants it unseen: "distracting", "handled elsewhere". Answered by a decision, recorded.
 
-#### [day3#recompute-subgroup] 278 feeder calls at T2 after the change: not noise
+#### [day3#recompute-subgroup] Is the feeder result only noise from a few calls?
 
 *Check it*
 
@@ -326,9 +329,10 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 # feeder calls at T2 after: 278, diverted 33
 ```
 
+- Feeders are a subgroup: one part of the calls, looked at alone
 - Hundreds of calls; the effect is many times its noise
 - 33 of the 35 diverted T2 calls after the change were feeders
-- The feeder condition is in the analysis plan signed before the analysis
+- The analysis plan, written and signed before the analysis, sets a limit for each vessel type
 
 #### [day3#three-options] Remove, keep, or keep with context
 
@@ -354,10 +358,10 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 *The reply*
 
-1. **Acknowledge** the concern, in his words
+1. **Acknowledge** the concern, in the sender's words
 2. **Decide** the table stays
 3. **Why** the signed plan, the size
-4. **Offer** context and his team's plan
+4. **Offer** context and the commercial team's plan
 
 #### [day3#check-pressure] A senior asks to remove an unfavourable subgroup
 
@@ -396,7 +400,7 @@ Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from
 
 Course map: Day 3 of 3, session 4 of 4
 
-#### [day3#quality-statement] A quality statement a board reads in a minute
+#### [day3#quality-statement] A quality statement tells a board how far to trust a paper
 
 *For the board*
 
@@ -409,12 +413,14 @@ Course map: Day 3 of 3, session 4 of 4
 | Assisted | Method draft written with the approved assistant, verified line by line |
 | Classification | Internal |
 
-#### [day3#uncertainty-number] "Results may vary" cannot be weighed; "between 0.3 and 1.3 hours" can
+#### [day3#uncertainty-number] What can a board do with this sentence?
 
 *Uncertainty*
 
-- **Vague.** The results are subject to some uncertainty and should be interpreted with care.
-- **Usable.** The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold of the signed analysis plan.
+- **In a board paper.** The results are subject to some uncertainty and should be interpreted with care.
+- **In the slot-booking paper.** The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold of the signed analysis plan.
+
+A board can weigh a range against a threshold. It cannot weigh "some uncertainty".
 
 #### [day3#q2-error] Q2 dwell was released as 4.07 days; it is 4.32
 
@@ -422,29 +428,31 @@ Course map: Day 3 of 3, session 4 of 4
 
 **1,080** rows loaded twice, weeks 5 and 6
 
+- A colleague found it by re-running the figure
 - The terminal system re-sent two weeks; the load accepted them
 - The duplicated weeks had short dwell, so the mean was understated
 - The figure went to the board and to the ministry's indicator team
 
-#### [day3#correction-notice] A correction names the process, not the person
+#### [day3#correction-notice] A correction notice tells readers that a released figure was wrong. What goes in it?
 
 *The notice*
 
 - Released and corrected values, side by side
-- The cause in the process: a load that accepted duplicates, a check that did not exist
+- The cause in the process, not the person: a load that accepted duplicates, a check that did not exist
 - Decisions affected: quoted in the storage-fee discussion; no fee changed on it
-- The change: a duplicate check on every extract, from level 1 for published figures
-- Who is told: the board secretary, the ministry team, the quarterly note's readers
+- The change: a duplicate check on every extract, now in the checklist at every level
 
-> **S-10.** Within five working days of finding the error.
+> **S-10.** Every reader of the figure is told, within five working days of finding the error.
 
-#### [day3#who-first] Tell the people who acted on the figure before the people who read it
+#### [day3#who-first] Readers of the note, the ministry team, the board secretary: who hears first?
 
 *Order matters*
 
 1. **1 · Board secretary** the paper of record quoted it
 2. **2 · Ministry team** it went into a national indicator
 3. **3 · Note readers** internal readers
+
+**Tell the people who acted on the figure before the people who read it.**
 
 #### [day3#check-correction] The corrected figure is better news
 

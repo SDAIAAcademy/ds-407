@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T09:22:37Z",
-    "version": "2027.2.0",
-    "commit": "b7e8983"
+    "at": "2026-12-20T01:48:42Z",
+    "version": "2027.3.0",
+    "commit": "3646286"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,17 +29,35 @@
     },
     {
       "deck": "day1",
-      "id": "the-unit",
+      "id": "course-map",
       "n": 3,
       "session": 0,
-      "title": "Twelve analysts, four sponsors, and no shared rule for checking",
-      "text": "The case Twelve analysts, four sponsors, and no shared rule for checking A fictional port authority : four terminals, marine pilots and tugs, a board that decides tariffs and capital The analytics unit serves marine operations, commercial affairs, finance and staffing Three senior analysts, six mid-level, three juniors More and more drafts start with the unit's drafting assistant You are the head of the unit Your job is no longer to review one analysis well: it is to make every analysis reviewed well enough, by someone, on time.",
+      "title": "The course at a glance",
+      "text": "Leading Analytical Work: Review, Standards and Stakeholders The course at a glance Day 1 You are here Set the standard Assurance proportionate to risk Lab 1.1 Automating error-prone manual steps Lab 1.2 Reproducibility as a team rule Lab 1.3 Rules for AI-assisted analysis Lab 1.4 Day 2 Review and develop Calibrating reviewers Lab 2.1 Verification capacity for assisted work Lab 2.2 Feedback that builds skill Lab 2.3 Review capacity and mentoring Lab 2.4 Day 3 Work with sponsors Scope and deadline Lab 3.1 Agreed definitions and new methods Lab 3.2 Pressure on a finding Lab 3.3 Reporting quality and correcting errors Lab 3.4 Capstone The staffing pack and the review meeting",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "course-assumes",
+      "n": 4,
+      "session": 0,
+      "title": "Three ideas this course takes as known",
+      "text": "Refresher Three ideas this course takes as known A repository holds an analysis: its code, its inputs, a README that explains them, and every saved version. To re-run an analysis is to run it again from its repository and compare the figures with the report. A generative AI assistant drafts code, numbers and text that can read well and still be wrong.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
+      "id": "the-unit",
+      "n": 5,
+      "session": 0,
+      "title": "An analytics unit of twelve, and you lead it",
+      "text": "The case An analytics unit of twelve, and you lead it A fictional port authority : four terminals, marine pilots and tugs, a board that decides tariffs and capital Marine operations, commercial affairs, finance and staffing send the unit requests Three senior analysts, six mid-level, three juniors More and more drafts start with the unit's drafting assistant Your job No longer to review one analysis well: to have every analysis reviewed well enough, by someone, on time. Today the unit has no shared rule for that.",
       "href": "../slides/day1.html#the-unit"
     },
     {
       "deck": "day1",
       "id": "s1",
-      "n": 4,
+      "n": 6,
       "session": 1,
       "title": "Assurance proportionate to risk",
       "text": "Session 1 Assurance proportionate to risk Explain the four assurance roles and why the assurer is independent of the analyst Grade a request by the effect of an error and the complexity of the work Assign an assurance level with a matrix a peer applies the same way 01 Day 1 Set the standard You are here Day 2 Review and develop Day 3 Work with sponsors Capstone",
@@ -48,34 +66,34 @@
     {
       "deck": "day1",
       "id": "log-shows",
-      "n": 5,
+      "n": 7,
       "session": 1,
-      "title": "The errors readers found came from work checked too little for its use",
-      "text": "Last year's log The errors readers found came from work checked too little for its use 5 of 10 under-assured requests had an error found after release 1 of 20 of the others did \"Under-assured\": a lower level than the standard you write in Lab 1.1 requires A board paper on a fee change got a self-check; so did a public dwell statistic Two crane-downtime requests, alike in every way, got level 1 and level 3",
+      "title": "30 requests: how often did a reader find an error after release?",
+      "text": "Last year's log 30 requests: how often did a reader find an error after release? Assurance is the checking an analysis gets before anyone uses it. Ten of the 30 got less than their use called for: a board paper on a fee, a public figure on cargo dwell (the days a container stays in port). 5 of 10 under-assured requests had an error found after release 1 of 20 of the others did Two crane requests Alike in every way. One got a self-check, the other an independent review.",
       "href": "../slides/day1.html#log-shows"
     },
     {
       "deck": "day1",
       "id": "four-roles",
-      "n": 6,
+      "n": 8,
       "session": 1,
-      "title": "Four roles, and the assurer is never the analyst",
-      "text": "Who does what Four roles, and the assurer is never the analyst Commissioner Asks for the analysis and owns the decision it serves Analyst Does the work and checks it first Assurer Checks it independently, to the level required Approver Signs off that it is fit for its use From the AQuA Book. The UK government's guide to quality analysis (2025 edition) names these four roles and requires the assurer to be independent of the analyst; the degree of separation grows with the importance of the output.",
+      "title": "Who asks, who does, who checks, who signs?",
+      "text": "Four roles Who asks, who does, who checks, who signs? Commissioner Asks for the analysis and owns the decision it serves; also called the sponsor Analyst Does the work and checks it first Assurer Checks it independently, to the level required Approver Signs off that it is fit for its use The assurer is never the analyst. The AQuA Book, the UK government's guide to quality analysis (2025), names these roles; the more important the output, the greater the separation.",
       "href": "../slides/day1.html#four-roles"
     },
     {
       "deck": "day1",
       "id": "risk-two-axes",
-      "n": 7,
+      "n": 9,
       "session": 1,
-      "title": "Assurance grows with the effect of an error and the complexity of the work",
-      "text": "Proportionate Assurance grows with the effect of an error and the complexity of the work effect \\ complexity low medium high high 3 3 4 medium 2 2 3 low 1 1 2 The reference matrix of Lab 1.1. Business risk is the effect of an error and its likelihood; complexity raises the likelihood.",
+      "title": "How much checking does a request deserve?",
+      "text": "The matrix How much checking does a request deserve? Four levels: 1 is a self-check, 4 is two independent reviewers. Effect \\ complexity low medium high high 3 3 4 medium 2 2 3 low 1 1 2 Proportionate assurance: more checking where an error does more harm (effect) or is more likely (complexity).",
       "href": "../slides/day1.html#risk-two-axes"
     },
     {
       "deck": "day1",
       "id": "four-levels",
-      "n": 8,
+      "n": 10,
       "session": 1,
       "title": "Each level names who checks, who re-runs and who signs",
       "text": "The levels Each level names who checks, who re-runs and who signs Level Assurer Re-run Approver 1 Self-check The analyst, with the checklist By the analyst The requester's manager 2 Peer review Another analyst of the unit By the reviewer A senior analyst 3 Independent review A senior analyst who took no part By the reviewer, from the repository The head of the unit 4 Second opinion A senior analyst and a second reviewer By both Head of unit and requesting director",
@@ -84,34 +102,34 @@
     {
       "deck": "day1",
       "id": "escalators",
-      "n": 9,
+      "n": 11,
       "session": 1,
-      "title": "Two uses add a level, whatever the matrix says",
-      "text": "Escalators Two uses add a level, whatever the matrix says Public release The figure leaves the authority: a bulletin, a ministry indicator, a regulator's return. A published error cannot be quietly corrected. Safety use The result sets safety staffing (pilots on duty), a navigation limit or a safety rule. The effect of an error falls on people, not on a budget. Personal data does not raise the level. It adds a check by the data protection officer before the output leaves the unit.",
+      "title": "Some uses add a level: the escalators",
+      "text": "Beyond the matrix Some uses add a level: the escalators Public release The figure leaves the authority: a bulletin, a ministry indicator. A published error cannot be quietly corrected. Safety use The result sets pilots on duty, a navigation limit or a safety rule. An error falls on people, not on a budget. Personal data does not raise the level. It adds a check by the data protection officer before the output leaves the unit.",
       "href": "../slides/day1.html#escalators"
     },
     {
       "deck": "day1",
       "id": "definitions-matter",
-      "n": 10,
+      "n": 12,
       "session": 1,
-      "title": "A peer applies your words, not your intentions",
-      "text": "The test of a standard A peer applies your words, not your intentions 1 · You grade effect, complexity, public, safety for six new requests → 2 · A peer grades the same six, alone, with your definitions → 3 · Compare levels every difference points at a definition What goes wrong. \"Medium effect: a moderate impact.\" Two readers, two levels. Write what an error would change: \"an operational decision for a month or more\".",
+      "title": "Will a colleague reach the same level with your definition?",
+      "text": "Testing the standard Will a colleague reach the same level with your definition? One definition: \"Medium effect: a moderate impact.\" 1 · You grade effect, complexity, public, safety for six new requests → 2 · A peer grades the same six, alone, with your definitions → 3 · Compare levels every difference points at a definition A peer applies your words, not your intentions. Write what an error would change: \"an operational decision for a month or more\".",
       "href": "../slides/day1.html#definitions-matter"
     },
     {
       "deck": "day1",
       "id": "six-requests",
-      "n": 11,
+      "n": 13,
       "session": 1,
       "title": "Six requests the unit received this month",
-      "text": "The six new requests Six requests the unit received this month Id Request Use N1 Weekly berth occupancy for the terminal planning meeting Planning decision N2 Revenue estimate of a proposed tariff change Board paper N3 Arrival-delay model to allocate marine pilots at night Safety staffing N4 Average cargo dwell for the annual public statistics Public statistic N5 Staff survey summary for human resources Internal note, personal data N6 Evaluation of the berth-allocation pilot: continue or stop Board decision",
+      "text": "For the lab Six requests the unit received this month Id Request Use N1 Weekly berth occupancy for the terminal planning meeting Planning decision N2 Revenue estimate of a proposed tariff change Board paper N3 Arrival-delay model to allocate marine pilots at night Safety staffing N4 Average cargo dwell for the annual public statistics Public statistic N5 Staff survey summary for human resources Internal note, personal data N6 Evaluation of the berth-allocation pilot: continue or stop Board decision",
       "href": "../slides/day1.html#six-requests"
     },
     {
       "deck": "day1",
       "id": "check-public-statistic",
-      "n": 12,
+      "n": 14,
       "session": 1,
       "title": "A simple count for a public statistic: which level?",
       "text": "Checkpoint A simple count for a public statistic: which level? N4: mean import dwell by quarter, one source, a method the unit runs every month. It goes into the authority's published annual statistics. With the matrix and escalators on the earlier slides, what level? Level 1: the method is simple Level 2: medium effect, low complexity Level 3: level 2 from the matrix, plus one for public release Level 4: anything public gets the highest level",
@@ -120,7 +138,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 13,
+      "n": 15,
       "session": 1,
       "title": "Six requests, four levels",
       "text": "Lab 1.1 · 25 min Six requests, four levels Read the unit's log of 30 requests, write the assurance matrix with its escalators, grade six new requests by risk and complexity, and compare your levels with a second reviewer's. Open in Colab Read the log: where errors after release came from 5 min Write the matrix and its escalators 7 min Grade the six new requests 7 min Compare with the second reviewer and tighten one definition 6 min ✱ Stretch: Add the sign-off rules: who may approve at each level",
@@ -129,7 +147,7 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 14,
+      "n": 16,
       "session": 2,
       "title": "Automating error-prone manual steps",
       "text": "Session 2 Automating error-prone manual steps Trace the errors in recurring outputs to the manual steps that let them in Rank manual steps by the yearly cost of their time and errors against the cost to automate Prove an automated step with a parallel run on months whose figures are known 02 Day 1 Set the standard You are here Day 2 Review and develop Day 3 Work with sponsors Capstone",
@@ -138,79 +156,79 @@
     {
       "deck": "day1",
       "id": "manual-step-errors",
-      "n": 15,
+      "n": 17,
       "session": 2,
-      "title": "Three errors in four came from a step done by hand",
-      "text": "Last year's error log Three errors in four came from a step done by hand M2 copy sheets 5 M7 filter dates 4 M1 drop transshipment 3 M4, M8 2 each M3, M6 1 each 18 of 24 errors last year came from eight manual steps between a source and a recurring figure",
+      "title": "24 errors: how many came from a step done by hand?",
+      "text": "Last year's error log 24 errors: how many came from a step done by hand? 18 of 24 came from the eight manual steps between a source and a recurring figure M2 copy sheets 5 M7 filter dates 4 M1 drop transshipment 3 M4, M8 2 each M3, M6 1 each Transshipment: containers that change ship here and never enter the country.",
       "href": "../slides/day1.html#manual-step-errors"
     },
     {
       "deck": "day1",
       "id": "two-costs",
-      "n": 16,
+      "n": 18,
       "session": 2,
       "title": "A manual step costs time every run, and errors now and then",
-      "text": "What a manual step costs A manual step costs time every run, and errors now and then Time Runs a year × minutes a run, at the unit's rate of 300 SAR an hour Errors Errors last year × the cost of one: rework, a correction, a wrong decision Payback Cost to automate ÷ yearly cost, in months The guidance. The government Analysis Function's strategy for reproducible pipelines names removing manual steps as a way to make analysis cheaper and more reliable.",
+      "text": "What a manual step costs A manual step costs time every run, and errors now and then Time Runs a year × minutes a run, at 300 Saudi riyals (SAR) an hour Errors Errors last year × the cost of one: rework, a correction, a wrong decision Payback The months until the saving covers the cost: cost to automate ÷ yearly cost × 12",
       "href": "../slides/day1.html#two-costs"
     },
     {
       "deck": "day1",
       "id": "rank-by-payback",
-      "n": 17,
+      "n": 19,
       "session": 2,
-      "title": "M2 takes the most time; M1 pays back first",
-      "text": "The ranking M2 takes the most time; M1 pays back first Step Time (SAR) Errors (SAR) To automate (SAR) Payback M1 drop transshipment by hand 1,200 18,000 1,800 1.1 months M3 retype tariff totals 600 12,000 1,500 1.4 M7 filter dates by hand 600 6,000 900 1.6 M2 copy four terminal sheets 6,500 4,500 3,000 3.3 M8 match files by vessel name 1,800 8,000 12,000 14.7",
+      "title": "Which step would you automate first?",
+      "text": "The ranking Which step would you automate first? Step Time (SAR) Errors (SAR) To automate (SAR) Payback (months) M1 drop transshipment by hand 1,200 18,000 1,800 1.1 M2 copy four terminal sheets 6,500 4,500 3,000 3.3 M3 retype tariff totals 600 12,000 1,500 1.4 M7 filter dates by hand 600 6,000 900 1.6 M8 match files by vessel name 1,800 8,000 12,000 14.7 M2 takes the most time; M1 pays back first.",
       "href": "../slides/day1.html#rank-by-payback"
     },
     {
       "deck": "day1",
       "id": "not-every-step",
-      "n": 18,
+      "n": 20,
       "session": 2,
-      "title": "Two steps do not pay back within a year: they stay manual, with a check",
-      "text": "Proportionate again Two steps do not pay back within a year: they stay manual, with a check M8 · match files by vessel name 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months. M6 · annual chart labels Once a year, two hours. Payback 16 months. The rule. A step stays manual only with a written check: a second person compares the matched count, or the labels, before release.",
+      "title": "What do you do with a step that pays back slowly?",
+      "text": "The slow ones What do you do with a step that pays back slowly? M8 · match files by vessel name 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months. M6 · annual chart labels Once a year, two hours. Payback 16 months. The limit is one year. Both steps stay manual. With a written check. A second person compares the matched count, or the labels, before release.",
       "href": "../slides/day1.html#not-every-step"
     },
     {
       "deck": "day1",
       "id": "one-filter",
-      "n": 19,
+      "n": 21,
       "session": 2,
-      "title": "In code, the hand edit becomes one line that runs the same every month",
-      "text": "Automating M1 In code, the hand edit becomes one line that runs the same every month imports = boxes[boxes.move_type == \"import\"] dwell = (imports.groupby(\"month\") .dwell_days.mean().round(2)) Before: an analyst deleted transshipment rows in a spreadsheet Three times last year some were left in; twice the figure was released After: the definition of the figure is in the code, where a reviewer can read it",
+      "title": "Step M1, by hand and then in code",
+      "text": "Automating M1 Step M1, by hand and then in code Every month an analyst deleted the transshipment rows in a spreadsheet Three times last year some rows were left in In code, the definition is one line a reviewer can read, the same every month imports = boxes[boxes.move_type == \"import\"] dwell = (imports.groupby(\"month\") .dwell_days.mean().round(2))",
       "href": "../slides/day1.html#one-filter"
     },
     {
       "deck": "day1",
       "id": "parallel-run",
-      "n": 20,
+      "n": 22,
       "session": 2,
-      "title": "Ten months agree; the two that differ are errors already in the log",
-      "text": "Before switching Ten months agree; the two that differ are errors already in the log Month Released by hand Automated Explained by 1 to 3, 5 to 8, 10 to 12 equal to the second decimal 4 4.97 days 4.42 days an M1 error found after release 9 4.63 days 4.48 days an M1 error found after release A parallel run. The new step runs beside the old one on every month whose figure is known; each difference is explained before the old step stops.",
+      "title": "Twelve months were released by hand. In how many will the code agree?",
+      "text": "Before switching Twelve months were released by hand. In how many will the code agree? Month Released by hand Automated Explained by 1 to 3, 5 to 8, 10 to 12 equal to the second decimal 4 4.97 days 4.42 days an M1 error found after release 9 4.63 days 4.48 days an M1 error found after release A parallel run. The new step runs beside the old one on every month whose figure is known; each difference is explained before the old step stops.",
       "href": "../slides/day1.html#parallel-run"
     },
     {
       "deck": "day1",
       "id": "wrong-automation",
-      "n": 21,
+      "n": 23,
       "session": 2,
-      "title": "A plausible wrong filter agrees with none of the twelve months",
-      "text": "What the parallel run catches A plausible wrong filter agrees with none of the twelve months imports = boxes[boxes.move_type != \"export\"] # keeps transshipment: 0 of 12 months agree It runs, with no error, and gives figures that look right Only the comparison with known months shows it Automation moves the risk into code: the parallel run tests the code",
+      "title": "This filter runs without an error. Is it right?",
+      "text": "Another filter This filter runs without an error. Is it right? imports = boxes[boxes.move_type != \"export\"] It keeps transshipment: 0 of 12 months agree Its figures look right; only the comparison with known months shows the fault Automation moves the risk into code: the parallel run tests the code",
       "href": "../slides/day1.html#wrong-automation"
     },
     {
       "deck": "day1",
       "id": "switch-over",
-      "n": 22,
+      "n": 24,
       "session": 2,
-      "title": "The switch-over is a decision with an owner, not a quiet change",
-      "text": "The decision record The switch-over is a decision with an owner, not a quiet change The step, its errors and its payback What the parallel run compared and how many months agreed How long both run together, and when the manual step stops Who owns the code, and who signs the switch Owners A senior analyst owns the code. The head of unit signs the switch-over after two more months of agreement.",
+      "title": "What do you write down before the manual step stops?",
+      "text": "The decision record What do you write down before the manual step stops? The step, its errors and its payback What the parallel run compared, and how many months agreed How long both run together, and when the manual step stops A decision with an owner A senior analyst owns the code. The head of unit signs the switch after two more months of agreement.",
       "href": "../slides/day1.html#switch-over"
     },
     {
       "deck": "day1",
       "id": "check-automate-first",
-      "n": 23,
+      "n": 25,
       "session": 2,
       "title": "Which step first?",
       "text": "Checkpoint Which step first? A weekly copy step takes 22 hours a year and caused five cheap errors. A monthly filter takes four hours a year, but its three errors cost 18,000 SAR. Automating the filter costs 1,800 SAR. Which do you automate first? The weekly copy step, because it takes the most time The monthly filter, because it pays back in about one month The weekly copy step, because it caused the most errors Neither, until every step can be automated together",
@@ -219,7 +237,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 24,
+      "n": 26,
       "session": 2,
       "title": "Which manual step to automate first",
       "text": "Lab 1.2 · 25 min Which manual step to automate first From last year's error log, count the errors of each manual step, rank the eight steps by payback, automate the monthly cargo-dwell filter and run it beside twelve released months, and write the decision record. Open in Colab Count the errors by step 5 min Yearly cost and payback, then rank 7 min Automate one step and run it in parallel 8 min Write the automation decision 5 min ✱ Stretch: Choose the second step, and say why not the one that takes the most time",
@@ -228,7 +246,7 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 25,
+      "n": 27,
       "session": 3,
       "title": "Reproducibility as a team rule",
       "text": "Session 3 Reproducibility as a team rule Rank re-run failures by the hours they cost, not by how often they occur Write repository rules a reviewer can check, each with its evidence Choose how each rule is enforced, by template, automated check or reviewer item, from its cost and what it can see 03 Day 1 Set the standard You are here Day 2 Review and develop Day 3 Work with sponsors Capstone",
@@ -237,70 +255,70 @@
     {
       "deck": "day1",
       "id": "rerun-rule",
-      "n": 26,
+      "n": 28,
       "session": 3,
-      "title": "Each analyst knows how to keep a repository that re-runs; the unit needs a rule",
-      "text": "Recall DS-206 and DS-310 Each analyst knows how to keep a repository that re-runs; the unit needs a rule Already learned DS-206: frozen inputs, a run log, relative paths, a README and a data dictionary. DS-310: re-run before you read. This session From level 2 the reviewer re-runs every analysis (standard S-3). The re-run log shows which habits fail, and the policy follows from it.",
+      "title": "Every analyst has habits; the unit needs one policy",
+      "text": "From habits to a policy Every analyst has habits; the unit needs one policy Recap. A lock file pins package versions; a seed makes random steps repeat; an absolute path works only on its author's laptop. At unit scale The unit's standard: from level 2 the reviewer re-runs every analysis. The log of those re-runs shows which habits fail; the policy follows.",
       "href": "../slides/day1.html#rerun-rule"
     },
     {
       "deck": "day1",
       "id": "quarter-of-reruns",
-      "n": 27,
+      "n": 29,
       "session": 3,
-      "title": "23 of 40 re-runs failed at least once, and the failures cost 26 hours",
-      "text": "Last quarter 23 of 40 re-runs failed at least once, and the failures cost 26 hours 38 failures logged by reviewers, each with its kind and the minutes it cost Every re-run is logged, as the standard asks The log names seven kinds of failure Twenty-six hours is three days of a senior reviewer, every quarter",
+      "title": "40 analyses were re-run: how many failed at least once?",
+      "text": "Last quarter 40 analyses were re-run: how many failed at least once? 23 of 40, with 38 failures in all Reviewers log every failure: its kind, and the minutes it cost Together 26 hours: three days of a senior reviewer, every quarter Seven kinds. One is README drift: the README names files or numbers the repository no longer holds",
       "href": "../slides/day1.html#quarter-of-reruns"
     },
     {
       "deck": "day1",
       "id": "hours-not-counts",
-      "n": 28,
+      "n": 30,
       "session": 3,
-      "title": "The most frequent failure costs the least: rules follow the hours",
-      "text": "The Pareto The most frequent failure costs the least: rules follow the hours Manual step (4) 9.8 h README drift (6) 5.1 h Missing input (5) 5.0 h No lock file (7) 2.5 h Absolute path (9) 1.3 h Undefined column, no seed 1.2, 1.1 h Hours lost by kind of failure, with the count of failures in brackets (Lab 1.3, task 1).",
+      "title": "Which kind of failure cost the most hours?",
+      "text": "Count and cost Which kind of failure cost the most hours? Absolute path (9) 1.3 h No lock file (7) 2.5 h README drift (6) 5.1 h Missing input (5) 5.0 h Manual step (4) 9.8 h Undefined column (4), no seed (3) 1.2, 1.1 h In brackets: the count of failures. The rules follow the hours, not the counts.",
       "href": "../slides/day1.html#hours-not-counts"
     },
     {
       "deck": "day1",
       "id": "rule-shape",
-      "n": 29,
+      "n": 31,
       "session": 3,
-      "title": "A rule names what the repository holds, and the evidence a reviewer checks",
-      "text": "One rule A rule names what the repository holds, and the evidence a reviewer checks Weak Checkable Evidence Keep the README up to date The README names only files the repository holds; its numbers are written by the code Each file and number found Document your data A data dictionary defines every column of every input and output The dictionary file Avoid manual work Every step from source to figure is in the code Each figure traced to its line",
+      "title": "Turn each wish into a rule two reviewers read the same way",
+      "text": "One rule Turn each wish into a rule two reviewers read the same way A wish A rule Evidence Keep the README up to date The README names only files the repository holds; its numbers are written by the code Each file and number found Document your data A data dictionary defines every column of every input and output The dictionary file Avoid manual work Every step from source to figure is in the code Each figure traced to its line",
       "href": "../slides/day1.html#rule-shape"
     },
     {
       "deck": "day1",
       "id": "three-mechanisms",
-      "n": 30,
+      "n": 32,
       "session": 3,
       "title": "Three ways to enforce a rule, each with its cost",
-      "text": "Enforcement Three ways to enforce a rule, each with its cost Template repository Four hours once. Folders, lock file and dictionary in place; covers new repositories only. Automated check About three hours per check, then free on every commit. Sees only what is in the files. Reviewer item Nothing to set up, five minutes on every re-run. Catches what needs judgement.",
+      "text": "Enforcement Three ways to enforce a rule, each with its cost Template repository Four hours once. Folders, lock file and dictionary in place; covers new repositories only. Automated check About three hours per check, then free on every commit (a saved version). Sees only what is in the files. Reviewer item Nothing to set up, five minutes on every re-run. Catches what needs judgement.",
       "href": "../slides/day1.html#three-mechanisms"
     },
     {
       "deck": "day1",
       "id": "what-a-script-sees",
-      "n": 31,
+      "n": 33,
       "session": 3,
-      "title": "A script finds five kinds in the cargo-dwell repository; it cannot see a manual step",
-      "text": "The automated check A script finds five kinds in the cargo-dwell repository; it cannot see a manual step absolute path dwell.py line 4 missing input reads data/berth_lookup.csv no seed a random sample, no seed no lock file no pinned versions README drift names containers.csv A repository a senior analyst sent last quarter Every finding is in the files, so a machine can find it A hand edit leaves no trace in the files: only a reviewer who traces each figure finds it",
+      "title": "How many of the seven kinds can a script find?",
+      "text": "The automated check How many of the seven kinds can a script find? absolute path dwell.py line 4 missing input reads data/berth_lookup.csv no seed a random sample, no seed no lock file no pinned versions README drift names containers.csv The cargo-dwell repository, sent by a senior analyst last quarter Five kinds, all visible in the files A manual step leaves no trace there: only a reviewer who traces each figure finds it",
       "href": "../slides/day1.html#what-a-script-sees"
     },
     {
       "deck": "day1",
       "id": "rerun-cost",
-      "n": 32,
+      "n": 34,
       "session": 3,
-      "title": "Nineteen hours of setup; about eighteen hours saved every quarter after",
-      "text": "The policy pays Nineteen hours of setup; about eighteen hours saved every quarter after Five automated checks, a template, one reviewer item The first quarter roughly breaks even The policy moves the cost from the reviewer to the analyst, where it is smallest Your call as head of unit A repository that fails the automated check goes back to its analyst before the review starts. The review clock starts when it passes.",
+      "title": "19 hours of setup: what does the policy save each quarter?",
+      "text": "Cost and saving 19 hours of setup: what does the policy save each quarter? Five automated checks, a template, one reviewer item About 18 of the 26 hours; the first quarter roughly breaks even The cost moves from the reviewer to the analyst, where it is smallest Your call as head of unit A repository that fails the automated check goes back to its analyst. The review starts when it passes.",
       "href": "../slides/day1.html#rerun-cost"
     },
     {
       "deck": "day1",
       "id": "check-enforce-manual",
-      "n": 33,
+      "n": 35,
       "session": 3,
       "title": "How is the manual-step rule enforced?",
       "text": "Checkpoint How is the manual-step rule enforced? The policy says every step from source to figure is in the code. Manual steps cost 9.8 hours last quarter. How should the unit enforce this rule? An automated check that runs on every commit A template repository for new analyses A reviewer item: trace each reported figure to the line of code that makes it A sentence in every README reminding analysts of the rule",
@@ -309,7 +327,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 34,
+      "n": 36,
       "session": 3,
       "title": "Rules from a quarter of re-runs",
       "text": "Lab 1.3 · 25 min Rules from a quarter of re-runs Turn the unit's record of 40 re-runs into a repository policy: hours lost by kind, a checkable rule for each, how each is enforced (with an automated check run on a colleague's repository), and the hours the policy saves. Open in Colab Hours lost by kind 5 min A rule for each costly kind, with its evidence 8 min How each rule is enforced, and the automated check 7 min Hours saved, and the policy 5 min ✱ Stretch: Choose the rule to drop if the policy is too long",
@@ -318,7 +336,7 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 35,
+      "n": 37,
       "session": 4,
       "title": "Rules for AI-assisted analysis",
       "text": "Session 4 Rules for AI-assisted analysis Turn the national generative AI guidelines into rules for analytical work Specify the process evidence each analyst keeps Test a rule set on real cases before adopting it 04 Day 1 Set the standard You are here Day 2 Review and develop Day 3 Work with sponsors Capstone",
@@ -327,70 +345,70 @@
     {
       "deck": "day1",
       "id": "assisted-share",
-      "n": 36,
+      "n": 38,
       "session": 4,
-      "title": "When an assistant drafts the analysis, the analyst's duty does not move",
-      "text": "Why rules now When an assistant drafts the analysis, the analyst's duty does not move The drafting assistant produces code, numbers and summaries in seconds A fluent draft looks reviewed; it is not The national guidelines put the duty to verify on the user What a unit needs Rules an analyst can follow before the deadline and a reviewer can check from the files.",
+      "title": "The assistant drafted it. Who answers for it?",
+      "text": "Why rules now The assistant drafted it. Who answers for it? The drafting assistant produces code, numbers and summaries in seconds The analyst: the national guidelines put the duty to verify on the user What a unit needs Rules an analyst can follow before the deadline and a reviewer can check from the files.",
       "href": "../slides/day1.html#assisted-share"
     },
     {
       "deck": "day1",
       "id": "guideline-duties",
-      "n": 37,
+      "n": 39,
       "session": 4,
       "title": "Five duties the unit's rules must carry",
-      "text": "The national guidelines Five duties the unit's rules must carry Duty, in our words Where Check generated content for accuracy before it is used 3.2 Reliability and Safety Tell recipients when content was created with generative AI 3.3 Transparency and Interpretability Enter no data classified restricted or higher; public data only 3.5 Privacy and Security Keep a clear record of an analysis done with generative AI Practical guidelines: analysing data Verify outputs and generated code before use Appendix 2: checklist",
+      "text": "The national guidelines Five duties the unit's rules must carry Recap. A classification level says how much harm a leak would do; public is the lowest, restricted the next. Anonymised data identifies nobody. Duty, in our words Where Check generated content for accuracy before it is used 3.2 Reliability and Safety Tell recipients when content was created with generative AI 3.3 Transparency and Interpretability Enter public data only; nothing classified restricted or higher 3.5 Privacy and Security Keep a clear record of an analysis done with generative AI Practical guidelines: analysing data Verify outputs and generated code before use Appendix 2: checklist",
       "href": "../slides/day1.html#guideline-duties"
     },
     {
       "deck": "day1",
-      "id": "four-rule-kinds",
-      "n": 38,
-      "session": 4,
-      "title": "Verify, disclose, keep, and what data may go in",
-      "text": "The rule set Verify, disclose, keep, and what data may go in Verify Re-run every assisted number in your own code before it enters a draft Disclose A line on the deliverable: which tool, which parts, who verified Keep Prompts, outputs and a verification record in the repository Data Public or anonymised data only, approved tools only",
-      "href": "../slides/day1.html#four-rule-kinds"
-    },
-    {
-      "deck": "day1",
       "id": "checkable-rule",
-      "n": 39,
+      "n": 40,
       "session": 4,
       "title": "A rule a reviewer cannot check from the files is a wish",
-      "text": "Checkable A rule a reviewer cannot check from the files is a wish A wish A rule Use the assistant responsibly Re-run every number it produced, in your own code, before it enters a draft Be transparent about AI use Every deliverable with assisted content carries a disclosure line: tool, parts, verifier Protect sensitive data where possible Only public or anonymised data goes to a hosted assistant",
+      "text": "Checkable A rule a reviewer cannot check from the files is a wish A wish A rule Use the assistant responsibly Re-run every number it produced, in your own code, before it enters a draft Be transparent about AI use Every deliverable with assisted content carries a disclosure line: tool, parts, verifier Protect sensitive data where possible Only public or anonymised data goes to a hosted assistant, one an outside provider runs",
       "href": "../slides/day1.html#checkable-rule"
     },
     {
       "deck": "day1",
-      "id": "eight-scenarios",
-      "n": 40,
+      "id": "four-rule-kinds",
+      "n": 41,
       "session": 4,
-      "title": "Eight scenarios from the unit decide whether the rules work",
-      "text": "Test before adopting Eight scenarios from the unit decide whether the rules work Allowed Explaining an error message; the approved tool on public statistics, prompts kept Needs action Code checked by hand but no record kept; an analyst who never works unaided Breach A pilot roster pasted in; no disclosure on a board paper; an unchecked 18%; an unapproved tool",
+      "title": "Four kinds of rule, and the record each leaves",
+      "text": "The rule set Four kinds of rule, and the record each leaves Verify Assisted numbers re-run, assisted code read and run Disclose The disclosure line; the reviewer told before the review Keep Process evidence: the prompts, the outputs, and a verification record of each number, its re-run value and who re-ran it Data Public or anonymised data only, approved tools only",
+      "href": "../slides/day1.html#four-rule-kinds"
+    },
+    {
+      "deck": "day1",
+      "id": "eight-scenarios",
+      "n": 42,
+      "session": 4,
+      "title": "Allowed, needs action, or a breach?",
+      "text": "Test before adopting Allowed, needs action, or a breach? What the analyst did Under the rules Sent a board paper with an assisted summary and no word about it Breach: no disclosure line Used the approved tool on public statistics; prompts and outputs kept Allowed Tried a free chatbot found online on anonymised data Breach: not an approved tool Ran the assistant's code and checked three numbers by hand; kept the run only Needs action: keep prompts and a verification record The test. Two people apply the rules and reach one verdict.",
       "href": "../slides/day1.html#eight-scenarios"
     },
     {
       "deck": "day1",
       "id": "unaided-practice",
-      "n": 41,
+      "n": 43,
       "session": 4,
-      "title": "Who cannot do the work unaided cannot tell when the draft is wrong",
-      "text": "Keeping the skill Who cannot do the work unaided cannot tell when the draft is wrong Verification needs the skill the assistant replaces One analysis a quarter without an assistant, reviewed like any other The supervised check of this course is AI-off for the same reason Day 2. The same idea returns in development plans: every plan keeps unaided practice in the work.",
+      "title": "An analyst never works without the assistant. Is that a problem?",
+      "text": "One more case An analyst never works without the assistant. Is that a problem? Checking needs the skill the assistant replaces: who cannot do the work cannot see that a draft is wrong So one more rule, unaided practice: one analysis a quarter without an assistant, reviewed like any other",
       "href": "../slides/day1.html#unaided-practice"
     },
     {
       "deck": "day1",
       "id": "check-restricted-data",
-      "n": 42,
+      "n": 44,
       "session": 4,
-      "title": "An approved assistant and a restricted file",
-      "text": "Checkpoint An approved assistant and a restricted file An analyst pastes the night pilot roster, with pilots' names and shifts, into the authority's approved hosted assistant to find fatigue risks. She plans to disclose it and re-run every number. Under the rules, what is it? Allowed: the tool is approved A breach: restricted data may not go to the assistant Allowed once the deliverable is disclosed Needs action: re-run the numbers first",
+      "title": "An approved assistant and the pilot roster",
+      "text": "Checkpoint An approved assistant and the pilot roster An analyst pastes the night pilot roster, with pilots' names and shifts, into the authority's approved hosted assistant to find fatigue risks. She plans to disclose it and re-run every number. Under the rules, what is it? Allowed: the tool is approved A breach: restricted data may not go to the assistant Allowed once the deliverable is disclosed Needs action: re-run the numbers first",
       "href": "../slides/day1.html#check-restricted-data"
     },
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 43,
+      "n": 45,
       "session": 4,
       "title": "Rules for assisted work",
       "text": "Lab 1.4 · 25 min Rules for assisted work Write what analysts must verify, disclose and keep as evidence when an assistant drafts work, on one page, and test the rules on eight scenarios from the unit. Open in Colab Read the guideline duties 5 min Write the verify, disclose and keep rules 9 min Decide eight scenarios with your rules 7 min Cut the rules to one page 4 min ✱ Stretch: Add the unaided-practice rule: work each analyst still does without the assistant",
@@ -399,19 +417,19 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 44,
+      "n": 46,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 1 · wrap-up Three things to keep Proportionate The level comes from the effect of an error and the complexity, with written definitions a peer applies the same way. Automate by payback Automate the manual steps that pay back within a year, and run them in parallel before switching. The re-run log writes the repository policy. Checkable rules Assisted work is verified, disclosed and kept, and only public data goes to an assistant.",
+      "text": "Day 1 · wrap-up Three things to keep Proportionate The level comes from effect and complexity, in definitions a peer applies the same way. Automate by payback Automate what pays back within a year, after a parallel run. The re-run log writes the repository policy. Checkable rules Assisted work is verified, disclosed and kept; the data rules hold for every tool.",
       "href": "../slides/day1.html#wrap-up"
     },
     {
       "deck": "day1",
       "id": "next",
-      "n": 45,
+      "n": 47,
       "session": 4,
       "title": "Day 2: Review and develop",
-      "text": "Next Day 2: Review and develop Tomorrow's first review is AI-off: you form your own judgement before you compare it with a colleague's. Bring your Day 1 standard and rules; the labs also supply reference versions, and the unit's checklist.",
+      "text": "Next Day 2: Review and develop Tomorrow starts with a review, without AI. Bring your Day 1 standard and rules.",
       "href": "../slides/day1.html#next"
     },
     {
@@ -456,7 +474,7 @@
       "n": 5,
       "session": 1,
       "title": "\"Slot booking has halved waiting at T2. Extend it to all terminals.\"",
-      "text": "The draft \"Slot booking has halved waiting at T2. Extend it to all terminals.\" mean wait, months 13 to 24: T2 7.5 h, other terminals 12.9 h reduction at T2: 42% T2 before 10.7 h, after 7.5 h The berth-allocation pilot: slot booking at T2 from month 13 The director of marine operations wants it extended Two reviewers review it alone: you and the second reviewer, a senior analyst",
+      "text": "The draft \"Slot booking has halved waiting at T2. Extend it to all terminals.\" The berth-allocation pilot: from month 13, ships book a slot at terminal T2 The director of marine operations wants it extended Two reviewers work alone: you and the second reviewer, a senior analyst mean wait, months 13 to 24: T2 7.5 h, other terminals 12.9 h reduction at T2: 42% T2 before 10.7 h, after 7.5 h",
       "href": "../slides/day2.html#the-draft"
     },
     {
@@ -465,7 +483,7 @@
       "n": 6,
       "session": 1,
       "title": "Rate a finding by what it does to the decision, not by how you found it",
-      "text": "Severity Rate a finding by what it does to the decision, not by how you found it 3 · Critical The decision changes, or the output cannot leave the unit 2 · Major The size or the confidence of the result changes, not the decision 1 · Minor Presentation: a label, a chart, a name Recap from DS-310. Ranking flaws by consequence is the individual reviewer's skill. Today two reviewers must reach the same rating, and the unit's standard (S-5) writes the scale down.",
+      "text": "One scale for two reviewers Rate a finding by what it does to the decision, not by how you found it Severity says how much a finding matters. The unit's standard (S-5) writes the scale down, so that two reviewers can reach the same rating. 3 · Critical The decision changes, or the output cannot leave the unit 2 · Major The size or the confidence of the result changes, not the decision 1 · Minor Presentation: a label, a chart, a name",
       "href": "../slides/day2.html#severity-scale"
     },
     {
@@ -473,8 +491,8 @@
       "id": "six-flaws",
       "n": 7,
       "session": 1,
-      "title": "Six findings, two of them critical",
-      "text": "The reference review Six findings, two of them critical Finding Severity C1 · T2 compared with others after the change only; T2 was already fastest 3 P1 · Vessel masters' codes and mobile numbers in table 5 3 C2 · Diverted calls dropped; at T2 they rose from 17 to 35 2 M1 · \"Halved\" in the text; 42% in the output 2 M2 · Weather closures in T2's before period 1 m1 · Table 4 labelled minutes; the values are hours 1",
+      "title": "How would you rate these six findings?",
+      "text": "The reference review How would you rate these six findings? Finding Severity Name T2 compared with others after the change only; T2 was already fastest 3 C1 Calls diverted to other ports dropped; at T2 they rose from 17 to 35 2 C2 \"Halved\" in the text; 42% in the output 2 M1 Weather closures in T2's before period 1 M2 Vessel masters' codes and mobile numbers in table 5 3 P1 Table 4 labelled minutes; the values are hours 1 m1",
       "href": "../slides/day2.html#six-flaws"
     },
     {
@@ -482,8 +500,8 @@
       "id": "fix-one-at-a-time",
       "n": 8,
       "session": 1,
-      "title": "Fix a flaw and re-run: the decision flips on C1",
-      "text": "Measuring the effect Fix a flaw and re-run: the decision flips on C1 As written -5.36 h C1 fixed -1.37 h C1 and C2 fixed -0.94 h C1, C2 and M2 fixed -0.78 h Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch). The draft recommends extending at -2 hours or more; after C1 it does not.",
+      "title": "How much of the 5.36 hours is left after each fix?",
+      "text": "Measuring the effect How much of the 5.36 hours is left after each fix? As written -5.36 h C1 fixed -1.37 h C1 and C2 fixed -0.94 h C1, C2 and M2 fixed -0.78 h Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch). Fix one flaw, re-run, look at the decision. The draft recommends extending if waiting falls by 2 hours or more. C1 alone takes the fall below that: the decision changes, so C1 is critical.",
       "href": "../slides/day2.html#fix-one-at-a-time"
     },
     {
@@ -491,8 +509,8 @@
       "id": "alone-then-compare",
       "n": 9,
       "session": 1,
-      "title": "Review alone, then compare, then discuss only the big gaps",
-      "text": "The method Review alone, then compare, then discuss only the big gaps 1 · Alone re-run, list findings, rate, AI-off → 2 · Compare one table, both ratings, the gap → 3 · Discuss gaps of two levels only → 4 · Revise the checklist sentence that allowed the gap",
+      "title": "Two reviewers, one analysis, four steps",
+      "text": "The method Two reviewers, one analysis, four steps 1 · Alone re-run, list findings, rate, without AI → 2 · Compare one table, both ratings side by side → 3 · Discuss gaps of two levels only → 4 · Revise the checklist sentence that allowed the gap Done on a shared analysis, this is calibration: bringing reviewers to the same scale.",
       "href": "../slides/day2.html#alone-then-compare"
     },
     {
@@ -500,8 +518,8 @@
       "id": "agreement-table",
       "n": 10,
       "session": 1,
-      "title": "Half the ratings agree; the biggest gap is the privacy finding",
-      "text": "Two reviewers Half the ratings agree; the biggest gap is the privacy finding Finding You Reviewer Gap C1 3 3 0 C2 2 3 1 M1 2 2 0 M2 1 2 1 P1 3 1 2 m1 1 1 0",
+      "title": "On which finding will the second reviewer differ most?",
+      "text": "Two reviewers On which finding will the second reviewer differ most? Finding You Reviewer Gap C1 · no comparison before the change 3 3 0 C2 · diverted calls dropped 2 3 1 M1 · \"halved\" 2 2 0 M2 · weather closures 1 2 1 P1 · mobile numbers 3 1 2 m1 · minutes for hours 1 1 0 Three of six agree. The second reviewer rated P1 by its effect on the decision, which is none; by the standard, the output cannot leave the unit.",
       "href": "../slides/day2.html#agreement-table"
     },
     {
@@ -509,8 +527,8 @@
       "id": "kappa",
       "n": 11,
       "session": 1,
-      "title": "50% agreement is a weighted kappa of 0.25",
-      "text": "Beyond chance 50% agreement is a weighted kappa of 0.25 0.25 weighted kappa, six findings (Lab 2.1) Kappa removes the agreement two reviewers reach by chance Weighted kappa counts a gap of two as worse than a gap of one 1 is perfect agreement; 0 is no better than chance Track it each quarter on a shared analysis",
+      "title": "Three of six ratings agree. Would you be content with that?",
+      "text": "How much agreement? Three of six ratings agree. Would you be content with that? Two reviewers agree on some ratings by chance alone Weighted kappa removes that part, and counts a gap of two as worse than a gap of one 1 is perfect agreement; 0 is no better than chance 0.25 weighted kappa, six findings (Lab 2.1) Track it each quarter on a shared analysis.",
       "href": "../slides/day2.html#kappa"
     },
     {
@@ -519,7 +537,7 @@
       "n": 12,
       "session": 1,
       "title": "Each big gap becomes a sentence in the checklist",
-      "text": "The output of calibration Each big gap becomes a sentence in the checklist P1, before Is the output free of personal data, and is its classification marked? P1, after The same question, plus the anchor: a breach is critical whatever its effect on the decision, because the output cannot leave the unit.",
+      "text": "After the discussion Each big gap becomes a sentence in the checklist P1, before Is the output free of personal data, and is its classification marked? P1, after The same question, plus the anchor: a breach is critical whatever its effect on the decision, because the output cannot leave the unit.",
       "href": "../slides/day2.html#disagreement-to-wording"
     },
     {
@@ -554,8 +572,8 @@
       "id": "assisted-volume",
       "n": 16,
       "session": 2,
-      "title": "In week 5 the assistant opened to every analyst, and drafts nearly doubled",
-      "text": "Eight weeks of drafts In week 5 the assistant opened to every analyst, and drafts nearly doubled Weeks 1 to 4 22 to 26 a week Week 5 44 Week 6 48 Week 7 50 Week 8 47 Drafts by the drafting assistant per week, from the unit's log (Lab 2.2).",
+      "title": "In week 5 the assistant opened to every analyst",
+      "text": "Eight weeks of drafts In week 5 the assistant opened to every analyst Weeks 1 to 4 22 to 26 a week Week 5 44 Week 6 48 Week 7 50 Week 8 47 Drafts by the drafting assistant per week, from the unit's log (Lab 2.2).",
       "href": "../slides/day2.html#assisted-volume"
     },
     {
@@ -563,8 +581,8 @@
       "id": "verify-minutes",
       "n": 17,
       "session": 2,
-      "title": "Each kind of draft needs its own verification time",
-      "text": "What verification takes Each kind of draft needs its own verification time Draft Level Full check Share of drafts Dashboard refresh 1 10 minutes 35% Ad-hoc count 1 15 minutes 30% Briefing note 2 30 minutes 20% Board figure 3 60 minutes 9% Model code 3 90 minutes 6%",
+      "title": "How long does a full check of one draft take?",
+      "text": "What verification takes How long does a full check of one draft take? A full check re-runs every number, and reads and runs every line of code. Draft Level Full check Share of drafts Dashboard refresh 1 10 minutes 35% Ad-hoc count 1 15 minutes 30% Briefing note 2 30 minutes 20% Board figure 3 60 minutes 9% Model code 3 90 minutes 6%",
       "href": "../slides/day2.html#verify-minutes"
     },
     {
@@ -572,8 +590,8 @@
       "id": "demand-capacity",
       "n": 18,
       "session": 2,
-      "title": "Demand passed the 16 budgeted hours in week 5, and the backlog reached 12 hours",
-      "text": "Demand against capacity Demand passed the 16 budgeted hours in week 5, and the backlog reached 12 hours Week 1 to 4 5 6 7 8 Hours a full check of every draft needs 10 to 12 19.7 18.4 22.1 16.2 Backlog at the end of the week 0 3.7 6.1 12.2 12.4 What goes wrong. Nobody reports a backlog of verification. It disappears into shorter checks.",
+      "title": "The unit has 16 hours a week for checking. Is it enough?",
+      "text": "Demand and hours The unit has 16 hours a week for checking. Is it enough? Those hours are its verification capacity. Week 1 to 4 5 6 7 8 Hours a full check of every draft needs 10 to 12 19.7 18.4 22.1 16.2 Checking still undone at the end of the week (hours) 0 3.7 6.1 12.2 12.4 What goes wrong. Nobody reports this backlog. It disappears into shorter checks.",
       "href": "../slides/day2.html#demand-capacity"
     },
     {
@@ -581,8 +599,8 @@
       "id": "rubber-stamps",
       "n": 19,
       "session": 2,
-      "title": "When time ran short, checks got short and found nothing",
-      "text": "Signs in the log When time ran short, checks got short and found nothing 39 checks in weeks 6 to 8 took under 40% of the time they need, and found nothing Full checks found something in 23% of drafts The short checks found something in none 15 of the 39 were at level 2 or 3: notes, board figures, code",
+      "title": "39 short checks: how many problems did they find?",
+      "text": "Signs in the log 39 short checks: how many problems did they find? 0 problems found in the 39 In weeks 6 to 8, 39 checks took under 40% of the time they need Full checks found something in 23% of drafts 15 of the 39 were at level 2 or 3: notes, board figures, code A check in name only is a rubber stamp",
       "href": "../slides/day2.html#rubber-stamps"
     },
     {
@@ -590,8 +608,8 @@
       "id": "automation-bias",
       "n": 20,
       "session": 2,
-      "title": "Trust in the tool grows as checking shrinks, and load makes it worse",
-      "text": "Recall DS-206, at team scale Trust in the tool grows as checking shrinks, and load makes it worse Already learned DS-206: confidence in the assistant goes with less checking; each analyst verifies by a second path and plans their own week's checking time. What the head of unit adds The same sum for the whole unit. Complacency grows when other work competes for attention; training does not prevent it, hours that fit the volume and a monitor do.",
+      "title": "Would a reminder to be careful fix this?",
+      "text": "Why it happens Would a reminder to be careful fix this? Recap. Automation bias: the more people trust a tool, the less they check it. No It appears in novices and experts alike; training and instructions do not prevent it. It grows when other work competes for attention. What the head of unit changes The load and the signal: hours that fit the volume, and a monitor that shows when checks shrink.",
       "href": "../slides/day2.html#automation-bias"
     },
     {
@@ -599,8 +617,8 @@
       "id": "who-rushed",
       "n": 21,
       "session": 2,
-      "title": "Two analysts made half the short checks: a question for feedback, not blame",
-      "text": "A pattern, not a culprit Two analysts made half the short checks: a question for feedback, not blame Analyst Short checks A11 12 A07 7 Eight others 20 Every check either of them made in weeks 6 to 8 was a short one Ask what they were asked to do that week before judging how they checked The pattern goes into feedback in Session 3, the cause into the rule",
+      "title": "Who made the 39 short checks?",
+      "text": "By analyst Who made the 39 short checks? Analyst Short checks A11 12 A07 7 Eight others 20 Every check A11 or A07 made in weeks 6 to 8 was a short one Ask what they were asked to do that week before judging how they checked The pattern goes into feedback (Session 3), the cause into the rule",
       "href": "../slides/day2.html#who-rushed"
     },
     {
@@ -608,8 +626,8 @@
       "id": "verification-rule",
       "n": 22,
       "session": 2,
-      "title": "Level 2 and above in full, one in four at level 1, two model-code drafts a week",
-      "text": "A rule that fits Level 2 and above in full, one in four at level 1, two model-code drafts a week Week 5 6 7 8 Full check of every draft 19.7 18.4 22.1 16.2 Under the rule (hours) 11.3 14.7 13.4 11.7 The rule without the cap 15.8 14.7 17.9 11.7 Against 16 hours. The rule fits every week, with at least 1.3 hours to spare. Without the cap on model code, week 7 would need 17.9.",
+      "title": "What would you stop checking in full?",
+      "text": "The choice What would you stop checking in full? Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest At most two model-code drafts a week Hours needed in week 5 6 7 8 Every draft in full 19.7 18.4 22.1 16.2 Under the rule 11.3 14.7 13.4 11.7 The rule without the cap 15.8 14.7 17.9 11.7",
       "href": "../slides/day2.html#verification-rule"
     },
     {
@@ -617,8 +635,8 @@
       "id": "queue-not-shortcut",
       "n": 23,
       "session": 2,
-      "title": "Drafts wait in a visible queue; they are not checked faster",
-      "text": "When demand still exceeds the hours Drafts wait in a visible queue; they are not checked faster Over capacity, drafts wait in order of level, and none is released unchecked The monitor: share of checks under 40% of the time needed with no finding Above 10% in a week, the head of unit reviews that analyst's last five drafts Standard S-12 Assisted drafts are verified within the unit's weekly hours: all at level 2 and above, a random sample at level 1.",
+      "title": "A week still needs more than 16 hours. What happens to the drafts?",
+      "text": "Over the hours A week still needs more than 16 hours. What happens to the drafts? They wait in a visible queue, by level; none is released unchecked or checked faster The monitor: the share of checks under 40% of the time needed, with no finding Above 10% in a week, the head of unit reviews that analyst's last five drafts Standard S-12 Assisted drafts are verified within the unit's weekly hours: all at level 2 and above, a random sample at level 1.",
       "href": "../slides/day2.html#queue-not-shortcut"
     },
     {
@@ -653,8 +671,8 @@
       "id": "seven-to-three",
       "n": 27,
       "session": 3,
-      "title": "Seven findings is a review; three is feedback",
-      "text": "From review to feedback Seven findings is a review; three is feedback A new analyst joined six months ago; the second reviewer found seven things in her notebook The review notes go to the analysis; the feedback goes to the analyst Choose the three findings that show a pattern in her reasoning Name one strength, specifically Her three No comparison group (F2), the wrong population in an average (F1), assisted cells not verified (F7)",
+      "title": "Seven findings in her notebook: how many do you raise with her?",
+      "text": "From review to feedback Seven findings in her notebook: how many do you raise with her? She joined six months ago; the second reviewer found seven things All seven go in the review notes: they serve the analysis. Feedback serves the analyst Raise three that show a pattern in her reasoning, and name one strength Her three No comparison group: no terminal without the change beside T2 (F2). The wrong population in an average (F1). Assisted cells not verified (F7).",
       "href": "../slides/day2.html#seven-to-three"
     },
     {
@@ -663,7 +681,7 @@
       "n": 28,
       "session": 3,
       "title": "Observation, effect, reasoning, next step",
-      "text": "One note Observation, effect, reasoning, next step Part New analyst, F2 Observation In cell 5 waiting at T2 is compared before and after, with no other terminal Effect Waiting fell everywhere in month 13, so most of the fall would have happened anyway Reasoning Before claiming a cause, ask what would have happened without it Next In your next comparison, write the comparison group in the first cell",
+      "text": "One note, finding F2 Observation, effect, reasoning, next step Part What you write Observation In cell 5 waiting at T2 is compared before and after, with no other terminal Effect Waiting fell everywhere in month 13, so most of the fall would have happened anyway Reasoning Before claiming a cause, ask what would have happened without it Next In your next comparison, write the comparison group in the first cell",
       "href": "../slides/day2.html#four-parts"
     },
     {
@@ -671,8 +689,8 @@
       "id": "vague-feedback",
       "n": 29,
       "session": 3,
-      "title": "\"Be more careful with comparisons\" tells her nothing she can do",
-      "text": "Specific \"Be more careful with comparisons\" tells her nothing she can do Vague Be more careful. Improve your rigour. Pay attention to the data. Good job on the charts. Specific Cell 3 averages imports with transshipment, 5.2 days. Print the counts by move type before every average. The peer test. Would a colleague reading the note know what the new analyst should do differently next week? That is the evidence of outcome 4.",
+      "title": "\"Be more careful\" tells her nothing she can do",
+      "text": "Specific \"Be more careful\" tells her nothing she can do Vague Be more careful with the assistant. Improve your rigour. Pay attention to the data. Good job on the charts. Specific The assistant drafted cells 3 to 6. There is no disclosure line and no verification record. Write both before you ask for a review. The peer test. Would a colleague reading the note know what she should do differently next week?",
       "href": "../slides/day2.html#vague-feedback"
     },
     {
@@ -680,8 +698,8 @@
       "id": "skills-profile",
       "n": 30,
       "session": 3,
-      "title": "Her lowest skills are methods, inference and checking assisted work",
-      "text": "The plan starts from the profile Her lowest skills are methods, inference and checking assisted work Communication 3 Framing 2 Data handling 2 Reproducibility 2 Methods 1 Inference 1 Assisted-work verification 1 The new analyst's skills profile, 1 to 4 (synthetic, Lab 2.3).",
+      "title": "Which skills will be her lowest?",
+      "text": "The plan starts from the profile Which skills will be her lowest? Framing 2 Data handling 2 Methods 1 Inference 1 Communication 3 Reproducibility 2 Assisted-work verification 1 Scored 1 to 4 (synthetic, Lab 2.3). Inference: saying how sure the data lets you be.",
       "href": "../slides/day2.html#skills-profile"
     },
     {
@@ -689,8 +707,8 @@
       "id": "three-months",
       "n": 31,
       "session": 3,
-      "title": "Three months, each with a goal, the evidence and the support",
-      "text": "The plan Three months, each with a goal, the evidence and the support Month Goal Evidence 1 A comparison group every time Two analyses passed on checklist item M1 2 Verify every assisted number before review Three complete verification records 3 State uncertainty, working unaided An unaided analysis that passes level 2 review One goal a month. Each month has one goal, and its evidence is work that a reviewer can check against the unit's own checklist.",
+      "title": "Three months, each with a goal and its evidence",
+      "text": "The plan Three months, each with a goal and its evidence Month Goal Evidence 1 A comparison group every time Two analyses passed on the checklist's fair-comparison item 2 Verify every assisted number before review Three complete verification records 3 State uncertainty, working unaided An unaided analysis that passes level 2 review One goal a month. Its evidence is work a reviewer can check against the unit's own checklist.",
       "href": "../slides/day2.html#three-months"
     },
     {
@@ -698,8 +716,8 @@
       "id": "unaided-in-plan",
       "n": 32,
       "session": 3,
-      "title": "An analyst who checks assistants must still do the work alone",
-      "text": "Keeping the skill An analyst who checks assistants must still do the work alone Her verification skill is 1 of 4: she cannot check what she cannot do Month 3 is unaided: no assistant, the full analysis, a normal review The rule set's U1 makes this a quarterly habit for everyone From the catalog. Keeping unaided practice in the work is a topic of this course, not an option.",
+      "title": "\"Without the assistant I am slower.\" What do you answer?",
+      "text": "The third month \"Without the assistant I am slower.\" What do you answer? You verify assisted work, and that skill is 1 of 4: you cannot check what you cannot do So month 3 is unaided practice: the full analysis, no assistant, a normal review Everyone does it once a quarter (rule U1), not only new analysts",
       "href": "../slides/day2.html#unaided-in-plan"
     },
     {
@@ -734,8 +752,8 @@
       "id": "levels-to-hours",
       "n": 36,
       "session": 4,
-      "title": "Assurance levels turn into review hours",
-      "text": "Capacity Assurance levels turn into review hours Level Analyses next quarter Hours each Who 1 10 0 the analyst 2 14 4 any non-junior peer 3 12 10 a senior 4 4 16 + 8 a senior and a second reviewer The bill. Next quarter needs 272 review hours: 56 at level 2, 120 at level 3 and 96 at level 4. Seniors must give 184 of them.",
+      "title": "Which level will cost the unit the most review hours?",
+      "text": "Capacity Which level will cost the unit the most review hours? Level Analyses next quarter Hours each Who Total 1 10 0 the analyst 0 2 14 4 any non-junior peer 56 3 12 10 a senior 120 4 4 16 + 8 a senior and a second reviewer 96 The bill. 272 review hours next quarter. Seniors must give 184 of them.",
       "href": "../slides/day2.html#levels-to-hours"
     },
     {
@@ -743,8 +761,8 @@
       "id": "senior-bottleneck",
       "n": 37,
       "session": 4,
-      "title": "Seniors are needed for 184 hours and have 150",
-      "text": "The bottleneck Seniors are needed for 184 hours and have 150 34 h short in senior review hours next quarter Three seniors, 60, 50 and 40 review hours Six mid-level analysts have hours to spare The rule keeps level 3 and 4 with seniors",
+      "title": "Are there enough senior hours?",
+      "text": "Three seniors Are there enough senior hours? 34 h short: 184 needed, 150 available The three seniors have 60, 50 and 40 review hours Six mid-level analysts have hours to spare The rule keeps levels 3 and 4 with seniors",
       "href": "../slides/day2.html#senior-bottleneck"
     },
     {
@@ -752,8 +770,8 @@
       "id": "close-the-gap",
       "n": 38,
       "session": 4,
-      "title": "Close the gap without lowering a level",
-      "text": "Options Close the gap without lowering a level Co-sign A mid-level analyst reviews a level 3 analysis; a senior checks the review in 2 hours. Saves 8 senior hours. Defer Move a level 3 analysis whose decision can wait to the next quarter, with the sponsor's agreement. Never Lower the level to fit the rota. The level comes from the risk, not the hours.",
+      "title": "How would you find 34 senior hours?",
+      "text": "Options How would you find 34 senior hours? Co-sign A mid-level analyst reviews a level 3 analysis; a senior checks the review in 2 hours. Saves 8 senior hours. Defer Move a level 3 analysis whose decision can wait to the next quarter, with the sponsor's agreement. Never Lower the level to fit the rota. The level comes from the risk, not the hours.",
       "href": "../slides/day2.html#close-the-gap"
     },
     {
@@ -761,8 +779,8 @@
       "id": "the-rota",
       "n": 39,
       "session": 4,
-      "title": "Every rule kept: A01 and A02 end at full capacity",
-      "text": "The rota Every rule kept: A01 and A02 end at full capacity A01 (senior) 60 of 60 h A02 (senior) 50 of 50 h A03 (senior) 34 of 40 h A04 (mid) 32 of 70 h A05 (mid) 32 of 70 h Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.",
+      "title": "Every rule is kept. Which senior has hours left?",
+      "text": "The rota Every rule is kept. Which senior has hours left? A01 (senior) 60 of 60 h A02 (senior) 50 of 50 h A03 (senior) 34 of 40 h A04 (mid) 32 of 70 h A05 (mid) 32 of 70 h Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.",
       "href": "../slides/day2.html#the-rota"
     },
     {
@@ -770,8 +788,8 @@
       "id": "mentoring-pairs",
       "n": 40,
       "session": 4,
-      "title": "Juniors shadow a mentor's reviews before they review",
-      "text": "Mentoring Juniors shadow a mentor's reviews before they review Juniors do not review alone, but they watch reviews from their first month One junior per mentor; the mentor reviews some of the junior's work when the rota allows A10 with A01; A11 with A04; A12 with A05 A trade-off to state A01 is at full capacity and mentors A10, the new analyst. Either the shadowing fits inside his reviews, or one of his reviews moves.",
+      "title": "Juniors watch a mentor's reviews before they review",
+      "text": "Mentoring Juniors watch a mentor's reviews before they review Juniors do not review alone, but they watch reviews from their first month One junior per mentor; the mentor reviews some of the junior's work when the rota allows A10 with A01; A11 with A04; A12 with A05 A trade-off to state A01 has no hours left and mentors A10, the new analyst. Either the shadowing fits inside A01's reviews, or one of those reviews moves.",
       "href": "../slides/day2.html#mentoring-pairs"
     },
     {
@@ -807,7 +825,7 @@
       "n": 44,
       "session": 4,
       "title": "Day 3: Work with sponsors",
-      "text": "Next Day 3: Work with sponsors Tomorrow the sponsors arrive: a deadline that moves, a KPI two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.",
+      "text": "Next Day 3: Work with sponsors Tomorrow the sponsors arrive: a board deadline, a figure two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.",
       "href": "../slides/day2.html#next"
     },
     {
@@ -852,7 +870,7 @@
       "n": 5,
       "session": 1,
       "title": "\"I need the slot-booking result for the board in a week\"",
-      "text": "The request \"I need the slot-booking result for the board in a week\" The director of marine operations sponsors the berth-allocation pilot One analyst is free; the board papers close in five working days The draft he has seen says waiting \"halved\"; he has heard it has problems The trap Say yes to everything and cut the review, or say no and lose the sponsor. Both are avoidable.",
+      "text": "The request \"I need the slot-booking result for the board in a week\" The director of marine operations sponsors the berth-allocation pilot One analyst is free; the board papers close in five working days The draft the director has seen says waiting \"halved\"; word is out that it has problems Two easy answers Say yes to everything and cut the review, or say no and lose the sponsor. Both are avoidable.",
       "href": "../slides/day3.html#the-ask"
     },
     {
@@ -861,7 +879,7 @@
       "n": 6,
       "session": 1,
       "title": "The review is part of the time, not something after it",
-      "text": "Size it first The review is part of the time, not something after it Question Level Analyst days With review Q-a · Waiting at T2 against the other terminals 3 1.5 2.5 Q-b · The same by vessel type, feeders separate 3 0.5 1.5 Q-c · Diversions by terminal 2 1 1.5 Q-d · Forecast for all four terminals 4 6 8 Q-e · Cost to the shipping lines 3 4 5",
+      "text": "Size it first The review is part of the time, not something after it Question Level Analyst days With review Q-a · Waiting at T2 against the other terminals 3 1.5 2.5 Q-b · The same by vessel type, with feeders (small local vessels) separate 3 0.5 1.5 Q-c · Diversions by terminal 2 1 1.5 Q-d · Forecast for all four terminals 4 6 8 Q-e · Cost to the shipping lines 3 4 5 Together: 18.5 days, for a deadline of five.",
       "href": "../slides/day3.html#size-with-review"
     },
     {
@@ -878,8 +896,8 @@
       "id": "options",
       "n": 8,
       "session": 1,
-      "title": "Two options fit five days; the full set needs a later board",
-      "text": "Options, not refusal Two options fit five days; the full set needs a later board A · 4.0 days Q-a and Q-c: the effect and diversions. Leaves out vessel types, the forecast and the cost to the lines. B · 4.0 days Q-a and Q-b: the effect and vessel types. Leaves out diversions, the forecast and the cost. C · 10.5 days Q-a, Q-b, Q-c, Q-e. Leaves out the forecast; goes to the following board.",
+      "title": "Build two options that fit five days",
+      "text": "Options Build two options that fit five days A · 4.0 days Q-a and Q-c: the effect and diversions. Leaves out vessel types, the forecast and the cost to the lines. B · 4.0 days Q-a and Q-b: the effect and vessel types. Leaves out diversions, the forecast and the cost. C · 10.5 days Q-a, Q-b, Q-c, Q-e. Leaves out the forecast; goes to the following board.",
       "href": "../slides/day3.html#options"
     },
     {
@@ -896,8 +914,8 @@
       "id": "scope-record",
       "n": 10,
       "session": 1,
-      "title": "The scope agreement records what is out as clearly as what is in",
-      "text": "Write it down The scope agreement records what is out as clearly as what is in Field Recorded Decision Whether to extend slot booking to all four terminals next quarter In scope Q-a, Q-b · 4.0 of 4 working days Out of scope Q-c and Q-e for the following board; Q-d not before a decision to extend After the change Option B: answers the feeder question; diversions move",
+      "title": "A scope agreement records what the work covers and what it does not",
+      "text": "Write it down A scope agreement records what the work covers and what it does not Field Recorded Decision Whether to extend slot booking to all four terminals next quarter In scope Q-a, Q-b · 4.0 of 4 working days Out of scope Q-c and Q-e for the following board; Q-d not before a decision to extend After the change Option B: answers the feeder question; diversions move",
       "href": "../slides/day3.html#scope-record"
     },
     {
@@ -942,7 +960,7 @@
       "n": 15,
       "session": 2,
       "title": "Last year's berth waiting: 14.09 hours a call, or 13.26",
-      "text": "One KPI, two teams Last year's berth waiting: 14.09 hours a call, or 13.26 Marine operations Every call in the period. A diverted call counts 24 hours. Calls during weather closures count. Commercial affairs Calls with a recorded wait only. Calls during weather closures are left out. Same data, same name. Each team's figure is right by its own rule; the board sees two numbers and trusts neither.",
+      "text": "One name, two figures Last year's berth waiting: 14.09 hours a call, or 13.26 Recap. A KPI, a key performance indicator, is a figure an organisation steers by. Marine operations Every call in the period. A diverted call counts 24 hours. Calls during weather closures count. Commercial affairs Calls with a recorded wait only. Calls during weather closures are left out. Same data, same name. Each team's figure is right by its own rule; the board sees two numbers and trusts neither.",
       "href": "../slides/day3.html#two-figures"
     },
     {
@@ -950,8 +968,8 @@
       "id": "where-they-part",
       "n": 16,
       "session": 2,
-      "title": "Within half an hour in ten months; over three hours apart in the storm months",
-      "text": "Month by month Within half an hour in ten months; over three hours apart in the storm months Month Marine operations Commercial affairs Gap 1, 2 and 5 to 12 13.0 to 13.9 hours 0.10 to 0.41 3 16.82 13.56 3.26 4 17.37 13.55 3.82 What goes wrong. The definitions part exactly when the board asks about waiting.",
+      "title": "In which months do the two figures part, and by how much?",
+      "text": "Month by month In which months do the two figures part, and by how much? Month Marine operations Commercial affairs Gap (hours) 1, 2 and 5 to 12 12.9 to 13.9 hours, both teams 0.10 to 0.41 3, storms 16.82 13.56 3.26 4, storms 17.37 13.55 3.82 What goes wrong. The definitions part exactly when the board asks about waiting.",
       "href": "../slides/day3.html#where-they-part"
     },
     {
@@ -959,8 +977,8 @@
       "id": "definition-recall",
       "n": 17,
       "session": 2,
-      "title": "A definition someone else can compute states formula, population, time, exclusions and owner",
-      "text": "Recall DS-307 A definition someone else can compute states formula, population, time, exclusions and owner Already learned DS-307, Metrics, Semantic Models and Dashboards: the parts of a metric definition, its owner and versions, where two definitions of one measure differ, and agreeing a KPI with the team that runs the service. This session The head of unit brings two teams that disagree to one signed definition, and the unit's standard asks for one for every KPI it reports.",
+      "title": "What must a definition state so that anyone computes the same figure?",
+      "text": "One definition What must a definition state so that anyone computes the same figure? Recap. Its formula, population, time, exclusions and owner. The head of unit's part Bring two teams that disagree to one definition, and have both sign it.",
       "href": "../slides/day3.html#definition-recall"
     },
     {
@@ -968,8 +986,8 @@
       "id": "definition-card",
       "n": 18,
       "session": 2,
-      "title": "One definition, with the choices that separated the figures written down",
-      "text": "The card both teams sign One definition, with the choices that separated the figures written down Field Berth waiting per call, version 1.0 Population Every call at the four terminals, weather closures included Start and end Arrival at the anchorage to first line ashore Diverted calls Counted at 24 hours, and counted separately Exclusions None; the share of calls in weather closures on a second line Owner Director of marine operations Signed by Both domain teams and the head of the analytics unit",
+      "title": "One definition, with the disputed choices written down",
+      "text": "The card both teams sign One definition, with the disputed choices written down Field Berth waiting per call, version 1.0 Population Every call at the four terminals, weather closures included Start and end Arrival at the anchorage to first line ashore Diverted calls Counted at 24 hours, and counted separately Exclusions None; the share of calls in weather closures on a second line Owner Director of marine operations Signed by Both domain teams and the head of the analytics unit",
       "href": "../slides/day3.html#definition-card"
     },
     {
@@ -977,8 +995,8 @@
       "id": "owner-not-unit",
       "n": 19,
       "session": 2,
-      "title": "When two teams disagree, the head of unit brokers and the owner decides",
-      "text": "Two teams, one card When two teams disagree, the head of unit brokers and the owner decides Show both teams where their figures part: months 3 and 4, the storm months The owner decides; the unit computes the figure and takes no side A meaning the owner does not adopt becomes a second figure with its own name, the rule from DS-307 Standard S-13 Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the process.",
+      "title": "The head of unit brokers; the owner decides",
+      "text": "Two teams, one card The head of unit brokers; the owner decides Show both teams where their figures part: the storm months The owner decides; the unit computes the figure and takes no side A meaning the owner does not adopt becomes a second figure with its own name Standard S-13 Every KPI the unit reports has one written definition, owned and signed by the domain team that runs the process. A change gets a new version.",
       "href": "../slides/day3.html#owner-not-unit"
     },
     {
@@ -986,8 +1004,8 @@
       "id": "new-method",
       "n": 20,
       "session": 2,
-      "title": "The capital plan asks how long vessels would wait at T2 with a fifth berth",
-      "text": "A method new to the unit The capital plan asks how long vessels would wait at T2 with a fifth berth Nobody in the unit has built a queueing model The method found: the M/M/c queue and its Erlang C formula, from queueing lecture notes It assumes random arrivals, random berth times, identical berths, first come first served The AQuA Book A previously untried method needs more assurance, and complex work may need subject experts.",
+      "title": "How long would vessels wait at T2 with a fifth berth?",
+      "text": "A method new to the unit How long would vessels wait at T2 with a fifth berth? The capital plan asks. Nobody in the unit has built a model of a queue The method found, in queueing lecture notes: the M/M/c queue, whose Erlang C formula gives the average wait for a number of berths It assumes random arrivals, random berth times, identical berths, first come first served The AQuA Book A previously untried method needs more assurance, and complex work may need subject experts.",
       "href": "../slides/day3.html#new-method"
     },
     {
@@ -995,8 +1013,8 @@
       "id": "known-answer",
       "n": 21,
       "session": 2,
-      "title": "The formula's 10.19 hours lies inside the simulation's 9.78 to 10.48",
-      "text": "Test it on a known answer The formula's 10.19 hours lies inside the simulation's 9.78 to 10.48 U.erlang_wait(4, 0.15, 20) # 10.19 h U.erlang_wait(5, 0.15, 20) # 2.36 h U.simulate_wait(4, 0.15, 20) # five runs of # 100,000 vessels Simulate exactly what the formula assumes, many times Mean of five runs 10.13 hours, interval of two standard errors The test passes: the formula is computed right",
+      "title": "A known-answer test runs a new method on a case whose answer is known",
+      "text": "The first test A known-answer test runs a new method on a case whose answer is known U.erlang_wait(4, 0.15, 20) # 10.19 h U.erlang_wait(5, 0.15, 20) # 2.36 h Simulate exactly what the formula assumes, many times: five runs of 100,000 vessels Mean of the runs 10.13 hours. Two standard errors (the noise of that mean) either side: 9.78 to 10.48 10.19 lies inside: the formula is computed right",
       "href": "../slides/day3.html#known-answer"
     },
     {
@@ -1005,7 +1023,7 @@
       "n": 22,
       "session": 2,
       "title": "The expert tests the assumptions, before any figure leaves the unit",
-      "text": "Early expert review The expert tests the assumptions, before any figure leaves the unit Who. The berth planning lead in marine operations When. After the known-answer test, before the capital plan What. Each assumption, as a question about T2 The reply \"At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot.\"",
+      "text": "The second test The expert tests the assumptions, before any figure leaves the unit Who. The berth planning lead in marine operations When. After the known-answer test, before the capital plan What. Each assumption, as a question about T2 The reply \"At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot.\"",
       "href": "../slides/day3.html#expert-review"
     },
     {
@@ -1013,8 +1031,8 @@
       "id": "assumption-breaks",
       "n": 23,
       "session": 2,
-      "title": "With booked arrivals, a fifth berth saves about 2.2 hours, not 7.8",
-      "text": "What the review changed With booked arrivals, a fifth berth saves about 2.2 hours, not 7.8 Mean wait (hours) 4 berths 5 berths Saved Formula: random arrivals 10.19 2.36 7.83 Simulated: booked slots, steadier berth times 2.59 0.44 2.15 The decision. Use the formula only where arrivals are random. For T2, simulate the booking schedule.",
+      "title": "What does a fifth berth save when arrivals are booked?",
+      "text": "After the review What does a fifth berth save when arrivals are booked? Mean wait (hours) 4 berths 5 berths Saved Formula: random arrivals 10.19 2.36 7.83 Simulated: booked slots, steadier berth times 2.59 0.44 2.15 The decision. Use the formula only where arrivals are random. For T2, simulate the booking schedule.",
       "href": "../slides/day3.html#assumption-breaks"
     },
     {
@@ -1050,7 +1068,7 @@
       "n": 27,
       "session": 3,
       "title": "\"Please take the feeder table out of the paper\"",
-      "text": "The request \"Please take the feeder table out of the paper\" The deputy chief executive for commercial affairs Feeders are \"small local operators, less than a quarter of calls\" \"The table will distract the board\"; his team will handle the feeder lines He needs the final version by the end of tomorrow Read it fairly The request is polite and gives reasons. Some of them could be right. Check before you decide.",
+      "text": "The request \"Please take the feeder table out of the paper\" The table shows feeders waiting longer since slot booking began The deputy chief executive for commercial affairs wants the final paper by the end of tomorrow Feeders are \"small local operators, less than a quarter of calls\" \"The table will distract the board\"; the commercial team will handle the feeder lines Read it fairly The request is polite and gives reasons. Some could be right. Check before you decide.",
       "href": "../slides/day3.html#the-email"
     },
     {
@@ -1067,8 +1085,8 @@
       "id": "recompute-subgroup",
       "n": 29,
       "session": 3,
-      "title": "278 feeder calls at T2 after the change: not noise",
-      "text": "Check it 278 feeder calls at T2 after the change: not noise U.subgroup_did(\"feeder\") # +6.32 h U.subgroup_did(exclude=\"feeder\") # -2.88 h # feeder calls at T2 after: 278, diverted 33 Hundreds of calls; the effect is many times its noise 33 of the 35 diverted T2 calls after the change were feeders The feeder condition is in the analysis plan signed before the analysis",
+      "title": "Is the feeder result only noise from a few calls?",
+      "text": "Check it Is the feeder result only noise from a few calls? U.subgroup_did(\"feeder\") # +6.32 h U.subgroup_did(exclude=\"feeder\") # -2.88 h # feeder calls at T2 after: 278, diverted 33 Feeders are a subgroup: one part of the calls, looked at alone Hundreds of calls; the effect is many times its noise 33 of the 35 diverted T2 calls after the change were feeders The analysis plan, written and signed before the analysis, sets a limit for each vessel type",
       "href": "../slides/day3.html#recompute-subgroup"
     },
     {
@@ -1095,7 +1113,7 @@
       "n": 32,
       "session": 3,
       "title": "Keep the relationship and the finding",
-      "text": "The reply Keep the relationship and the finding Acknowledge the concern, in his words → Decide the table stays → Why the signed plan, the size → Offer context and his team's plan",
+      "text": "The reply Keep the relationship and the finding Acknowledge the concern, in the sender's words → Decide the table stays → Why the signed plan, the size → Offer context and the commercial team's plan",
       "href": "../slides/day3.html#the-reply"
     },
     {
@@ -1130,8 +1148,8 @@
       "id": "quality-statement",
       "n": 36,
       "session": 4,
-      "title": "A quality statement a board reads in a minute",
-      "text": "For the board A quality statement a board reads in a minute Part Slot-booking paper Level 3: independent review, approved by the head of unit Checked Re-run to the same figures; every number traced; no personal data By whom Senior analyst A02; reviewed by the second reviewer (A01); approved by the head of the unit Uncertain The fall is 0.78 hours per call, likely between 0.3 and 1.3 Assisted Method draft written with the approved assistant, verified line by line Classification Internal",
+      "title": "A quality statement tells a board how far to trust a paper",
+      "text": "For the board A quality statement tells a board how far to trust a paper Part Slot-booking paper Level 3: independent review, approved by the head of unit Checked Re-run to the same figures; every number traced; no personal data By whom Senior analyst A02; reviewed by the second reviewer (A01); approved by the head of the unit Uncertain The fall is 0.78 hours per call, likely between 0.3 and 1.3 Assisted Method draft written with the approved assistant, verified line by line Classification Internal",
       "href": "../slides/day3.html#quality-statement"
     },
     {
@@ -1139,8 +1157,8 @@
       "id": "uncertainty-number",
       "n": 37,
       "session": 4,
-      "title": "\"Results may vary\" cannot be weighed; \"between 0.3 and 1.3 hours\" can",
-      "text": "Uncertainty \"Results may vary\" cannot be weighed; \"between 0.3 and 1.3 hours\" can Vague The results are subject to some uncertainty and should be interpreted with care. Usable The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold of the signed analysis plan.",
+      "title": "What can a board do with this sentence?",
+      "text": "Uncertainty What can a board do with this sentence? In a board paper The results are subject to some uncertainty and should be interpreted with care. In the slot-booking paper The fall is likely between 0.3 and 1.3 hours, below the 2-hour threshold of the signed analysis plan. A board can weigh a range against a threshold. It cannot weigh \"some uncertainty\".",
       "href": "../slides/day3.html#uncertainty-number"
     },
     {
@@ -1149,7 +1167,7 @@
       "n": 38,
       "session": 4,
       "title": "Q2 dwell was released as 4.07 days; it is 4.32",
-      "text": "After release Q2 dwell was released as 4.07 days; it is 4.32 1,080 rows loaded twice, weeks 5 and 6 The terminal system re-sent two weeks; the load accepted them The duplicated weeks had short dwell, so the mean was understated The figure went to the board and to the ministry's indicator team",
+      "text": "After release Q2 dwell was released as 4.07 days; it is 4.32 1,080 rows loaded twice, weeks 5 and 6 A colleague found it by re-running the figure The terminal system re-sent two weeks; the load accepted them The duplicated weeks had short dwell, so the mean was understated The figure went to the board and to the ministry's indicator team",
       "href": "../slides/day3.html#q2-error"
     },
     {
@@ -1157,8 +1175,8 @@
       "id": "correction-notice",
       "n": 39,
       "session": 4,
-      "title": "A correction names the process, not the person",
-      "text": "The notice A correction names the process, not the person Released and corrected values, side by side The cause in the process: a load that accepted duplicates, a check that did not exist Decisions affected: quoted in the storage-fee discussion; no fee changed on it The change: a duplicate check on every extract, from level 1 for published figures Who is told: the board secretary, the ministry team, the quarterly note's readers S-10. Within five working days of finding the error.",
+      "title": "A correction notice tells readers that a released figure was wrong. What goes in it?",
+      "text": "The notice A correction notice tells readers that a released figure was wrong. What goes in it? Released and corrected values, side by side The cause in the process, not the person: a load that accepted duplicates, a check that did not exist Decisions affected: quoted in the storage-fee discussion; no fee changed on it The change: a duplicate check on every extract, now in the checklist at every level S-10. Every reader of the figure is told, within five working days of finding the error.",
       "href": "../slides/day3.html#correction-notice"
     },
     {
@@ -1166,8 +1184,8 @@
       "id": "who-first",
       "n": 40,
       "session": 4,
-      "title": "Tell the people who acted on the figure before the people who read it",
-      "text": "Order matters Tell the people who acted on the figure before the people who read it 1 · Board secretary the paper of record quoted it → 2 · Ministry team it went into a national indicator → 3 · Note readers internal readers",
+      "title": "Readers of the note, the ministry team, the board secretary: who hears first?",
+      "text": "Order matters Readers of the note, the ministry team, the board secretary: who hears first? 1 · Board secretary the paper of record quoted it → 2 · Ministry team it went into a national indicator → 3 · Note readers internal readers Tell the people who acted on the figure before the people who read it.",
       "href": "../slides/day3.html#who-first"
     },
     {
@@ -1230,7 +1248,7 @@
       "n": 3,
       "session": 0,
       "title": "The supervised check: one analysis, 40 minutes, no AI",
-      "text": "20% of the result The supervised check: one analysis, 40 minutes, no AI A short analysis you have not seen, with seeded flaws Re-run it, list the findings and rate each by its effect on the decision Marked against the trainer's key: the findings that change the decision count most",
+      "text": "20% of the result The supervised check: one analysis, 40 minutes, no AI A short analysis you have not seen, with flaws planted in it Re-run it, list the findings and rate each by its effect on the decision Marked against the trainer's key: the findings that change the decision count most",
       "href": "../slides/capstone.html#supervised-check"
     },
     {
@@ -1257,7 +1275,7 @@
       "n": 6,
       "session": 0,
       "title": "Each participant assures a variant of the staffing analysis of their own",
-      "text": "Authenticity Each participant assures a variant of the staffing analysis of their own The repository holds one version, for practice The trainer gives you your own variant this morning, with its own data and flaws Your review report is matched against your variant's key As in Lab 2.1 The same severity scale, the same method: re-run first, then rate by what each finding does to the decision.",
+      "text": "Your own case Each participant assures a variant of the staffing analysis of their own The repository holds one version, for practice The trainer gives you your own variant this morning, with its own data and flaws Your review report is matched against your variant's key As in Lab 2.1 The same severity scale, the same method: re-run first, then rate by what each finding does to the decision.",
       "href": "../slides/capstone.html#own-variant"
     },
     {
@@ -1284,7 +1302,7 @@
       "n": 9,
       "session": 0,
       "title": "You chair; the analyst defends; the sponsor wants it on the agenda",
-      "text": "Fifteen minutes You chair; the analyst defends; the sponsor wants it on the agenda Open · 2 min Purpose, the level, what the meeting must decide Findings · 8 min The findings that change the decision first; hear the analyst on each Close · 5 min The decision, what changes before the board, who does what, the record During the meeting the sponsor presses: a date, a finding he wants softened, or a reason to skip a step. Chair through it.",
+      "text": "Fifteen minutes You chair; the analyst defends; the sponsor wants it on the agenda Open · 2 min Purpose, the level, what the meeting must decide Findings · 8 min The findings that change the decision first; hear the analyst on each Close · 5 min The decision, what changes before the board, who does what, the record During the meeting the sponsor presses: a date, a finding to soften, or a reason to skip a step. Chair through it.",
       "href": "../slides/capstone.html#meeting-format"
     },
     {
@@ -1347,7 +1365,7 @@
       "n": 16,
       "session": 0,
       "title": "The follow-up task, and what comes next",
-      "text": "After the course The follow-up task, and what comes next Follow-up task. Within six weeks, apply your checklist to one real analysis in your unit with a second reviewer, and bring the agreement table and the sentence you changed; keep personal and restricted data out of anything you share. Keep the repository. It is evidence for the DS Expert badge. Back to the start. Reviewing one analysis in depth is DS-310; send your new analysts there.",
+      "text": "After the course The follow-up task, and what comes next Follow-up task. Within six weeks, apply your checklist to one real analysis in your unit with a second reviewer, and bring the agreement table and the sentence you changed; keep personal and restricted data out of anything you share. Keep the repository. It shows, with its history, how you assure an analysis. For your new analysts. DS-310 teaches reviewing one analysis in depth.",
       "href": "../slides/capstone.html#what-next"
     },
     {

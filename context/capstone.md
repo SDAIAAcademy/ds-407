@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 4
 language: "en"
@@ -36,7 +36,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 
 *20% of the result*
 
-- A short analysis you have not seen, with seeded flaws
+- A short analysis you have not seen, with flaws planted in it
 - Re-run it, list the findings and rate each by its effect on the decision
 - Marked against the trainer's key: the findings that change the decision count most
 
@@ -63,7 +63,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 
 #### [capstone#own-variant] Each participant assures a variant of the staffing analysis of their own
 
-*Authenticity*
+*Your own case*
 
 - The repository holds one version, for practice
 - The trainer gives you your own variant this morning, with its own data and flaws
@@ -103,7 +103,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 - **Findings · 8 min.** The findings that change the decision first; hear the analyst on each
 - **Close · 5 min.** The decision, what changes before the board, who does what, the record
 
-> **During the meeting** the sponsor presses: a date, a finding he wants softened, or a reason to skip a step. Chair through it.
+> **During the meeting** the sponsor presses: a date, a finding to soften, or a reason to skip a step. Chair through it.
 
 #### [capstone#meeting-rubric] The observer scores five things, 0 to 2 each
 
@@ -163,8 +163,8 @@ Open the public link in a private window. Are the four documents there, and coul
 *After the course*
 
 - **Follow-up task.** Within six weeks, apply your checklist to one real analysis in your unit with a second reviewer, and bring the agreement table and the sentence you changed; keep personal and restricted data out of anything you share.
-- **Keep the repository.** It is evidence for the DS Expert badge.
-- **Back to the start.** Reviewing one analysis in depth is DS-310; send your new analysts there.
+- **Keep the repository.** It shows, with its history, how you assure an analysis.
+- **For your new analysts.** DS-310 teaches reviewing one analysis in depth.
 
 #### [capstone#thanks] Thank you
 

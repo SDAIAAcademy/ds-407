@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -59,6 +59,10 @@ Course map: Day 2 of 3, session 1 of 4
 
 *The draft*
 
+- The berth-allocation pilot: from month 13, ships book a slot at terminal T2
+- The director of marine operations wants it extended
+- Two reviewers work alone: you and the second reviewer, a senior analyst
+
 ```text
 # file: analysis.py output
 mean wait, months 13 to 24:
@@ -67,34 +71,30 @@ reduction at T2: 42%
 T2 before 10.7 h, after 7.5 h
 ```
 
-- The berth-allocation pilot: slot booking at T2 from month 13
-- The director of marine operations wants it extended
-- Two reviewers review it alone: you and the second reviewer, a senior analyst
-
 #### [day2#severity-scale] Rate a finding by what it does to the decision, not by how you found it
 
-*Severity*
+*One scale for two reviewers*
+
+Severity says how much a finding matters. The unit's standard (S-5) writes the scale down, so that two reviewers can reach the same rating.
 
 - **3 · Critical.** The decision changes, or the output cannot leave the unit
 - **2 · Major.** The size or the confidence of the result changes, not the decision
 - **1 · Minor.** Presentation: a label, a chart, a name
 
-> **Recap from DS-310.** Ranking flaws by consequence is the individual reviewer's skill. Today two reviewers must reach the same rating, and the unit's standard (S-5) writes the scale down.
-
-#### [day2#six-flaws] Six findings, two of them critical
+#### [day2#six-flaws] How would you rate these six findings?
 
 *The reference review*
 
-| Finding | Severity |
-| --- | --- |
-| C1 · T2 compared with others after the change only; T2 was already fastest | 3 |
-| P1 · Vessel masters' codes and mobile numbers in table 5 | 3 |
-| C2 · Diverted calls dropped; at T2 they rose from 17 to 35 | 2 |
-| M1 · "Halved" in the text; 42% in the output | 2 |
-| M2 · Weather closures in T2's before period | 1 |
-| m1 · Table 4 labelled minutes; the values are hours | 1 |
+| Finding | Severity | Name |
+| --- | --- | --- |
+| T2 compared with others after the change only; T2 was already fastest | 3 | C1 |
+| Calls diverted to other ports dropped; at T2 they rose from 17 to 35 | 2 | C2 |
+| "Halved" in the text; 42% in the output | 2 | M1 |
+| Weather closures in T2's before period | 1 | M2 |
+| Vessel masters' codes and mobile numbers in table 5 | 3 | P1 |
+| Table 4 labelled minutes; the values are hours | 1 | m1 |
 
-#### [day2#fix-one-at-a-time] Fix a flaw and re-run: the decision flips on C1
+#### [day2#fix-one-at-a-time] How much of the 5.36 hours is left after each fix?
 
 *Measuring the effect*
 
@@ -105,44 +105,51 @@ T2 before 10.7 h, after 7.5 h
 | C1 and C2 fixed | -0.94 h |
 | C1, C2 and M2 fixed | -0.78 h |
 
-Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch). The draft recommends extending at -2 hours or more; after C1 it does not.
+Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch).
 
-#### [day2#alone-then-compare] Review alone, then compare, then discuss only the big gaps
+> **Fix one flaw, re-run, look at the decision.** The draft recommends extending if waiting falls by 2 hours or more. C1 alone takes the fall below that: the decision changes, so C1 is critical.
+
+#### [day2#alone-then-compare] Two reviewers, one analysis, four steps
 
 *The method*
 
-1. **1 · Alone** re-run, list findings, rate, AI-off
-2. **2 · Compare** one table, both ratings, the gap
+1. **1 · Alone** re-run, list findings, rate, without AI
+2. **2 · Compare** one table, both ratings side by side
 3. **3 · Discuss** gaps of two levels only
 4. **4 · Revise** the checklist sentence that allowed the gap
 
-#### [day2#agreement-table] Half the ratings agree; the biggest gap is the privacy finding
+Done on a shared analysis, this is calibration: bringing reviewers to the same scale.
+
+#### [day2#agreement-table] On which finding will the second reviewer differ most?
 
 *Two reviewers*
 
 | Finding | You | Reviewer | Gap |
 | --- | --- | --- | --- |
-| C1 | 3 | 3 | 0 |
-| C2 | 2 | 3 | 1 |
-| M1 | 2 | 2 | 0 |
-| M2 | 1 | 2 | 1 |
-| P1 | 3 | 1 | 2 |
-| m1 | 1 | 1 | 0 |
+| C1 · no comparison before the change | 3 | 3 | 0 |
+| C2 · diverted calls dropped | 2 | 3 | 1 |
+| M1 · "halved" | 2 | 2 | 0 |
+| M2 · weather closures | 1 | 2 | 1 |
+| P1 · mobile numbers | 3 | 1 | 2 |
+| m1 · minutes for hours | 1 | 1 | 0 |
 
-#### [day2#kappa] 50% agreement is a weighted kappa of 0.25
+**Three of six agree.** The second reviewer rated P1 by its effect on the decision, which is none; by the standard, the output cannot leave the unit.
 
-*Beyond chance*
+#### [day2#kappa] Three of six ratings agree. Would you be content with that?
+
+*How much agreement?*
+
+- Two reviewers agree on some ratings by chance alone
+- Weighted kappa removes that part, and counts a gap of two as worse than a gap of one
+- 1 is perfect agreement; 0 is no better than chance
 
 **0.25** weighted kappa, six findings (Lab 2.1)
 
-- Kappa removes the agreement two reviewers reach by chance
-- Weighted kappa counts a gap of two as worse than a gap of one
-- 1 is perfect agreement; 0 is no better than chance
-- Track it each quarter on a shared analysis
+Track it each quarter on a shared analysis.
 
 #### [day2#disagreement-to-wording] Each big gap becomes a sentence in the checklist
 
-*The output of calibration*
+*After the discussion*
 
 - **P1, before.** Is the output free of personal data, and is its classification marked?
 - **P1, after.** The same question, plus the anchor: a breach is critical whatever its effect on the decision, because the output cannot leave the unit.
@@ -184,7 +191,7 @@ Review a seeded-flaw berth-delay analysis independently with a partner (AI-off),
 
 Course map: Day 2 of 3, session 2 of 4
 
-#### [day2#assisted-volume] In week 5 the assistant opened to every analyst, and drafts nearly doubled
+#### [day2#assisted-volume] In week 5 the assistant opened to every analyst
 
 *Eight weeks of drafts*
 
@@ -198,9 +205,11 @@ Course map: Day 2 of 3, session 2 of 4
 
 Drafts by the drafting assistant per week, from the unit's log (Lab 2.2).
 
-#### [day2#verify-minutes] Each kind of draft needs its own verification time
+#### [day2#verify-minutes] How long does a full check of one draft take?
 
 *What verification takes*
+
+A full check re-runs every number, and reads and runs every line of code.
 
 | Draft | Level | Full check | Share of drafts |
 | --- | --- | --- | --- |
@@ -210,37 +219,42 @@ Drafts by the drafting assistant per week, from the unit's log (Lab 2.2).
 | Board figure | 3 | 60 minutes | 9% |
 | Model code | 3 | 90 minutes | 6% |
 
-#### [day2#demand-capacity] Demand passed the 16 budgeted hours in week 5, and the backlog reached 12 hours
+#### [day2#demand-capacity] The unit has 16 hours a week for checking. Is it enough?
 
-*Demand against capacity*
+*Demand and hours*
+
+Those hours are its verification capacity.
 
 | Week | 1 to 4 | 5 | 6 | 7 | 8 |
 | --- | --- | --- | --- | --- | --- |
 | Hours a full check of every draft needs | 10 to 12 | 19.7 | 18.4 | 22.1 | 16.2 |
-| Backlog at the end of the week | 0 | 3.7 | 6.1 | 12.2 | 12.4 |
+| Checking still undone at the end of the week (hours) | 0 | 3.7 | 6.1 | 12.2 | 12.4 |
 
-> **What goes wrong.** Nobody reports a backlog of verification. It disappears into shorter checks.
+> **What goes wrong.** Nobody reports this backlog. It disappears into shorter checks.
 
-#### [day2#rubber-stamps] When time ran short, checks got short and found nothing
+#### [day2#rubber-stamps] 39 short checks: how many problems did they find?
 
 *Signs in the log*
 
-**39** checks in weeks 6 to 8 took under 40% of the time they need, and found nothing
+**0** problems found in the 39
 
+- In weeks 6 to 8, 39 checks took under 40% of the time they need
 - Full checks found something in 23% of drafts
-- The short checks found something in none
 - 15 of the 39 were at level 2 or 3: notes, board figures, code
+- A check in name only is a rubber stamp
 
-#### [day2#automation-bias] Trust in the tool grows as checking shrinks, and load makes it worse
+#### [day2#automation-bias] Would a reminder to be careful fix this?
 
-*Recall DS-206, at team scale*
+*Why it happens*
 
-- **Already learned.** DS-206: confidence in the assistant goes with less checking; each analyst verifies by a second path and plans their own week's checking time.
-- **What the head of unit adds.** The same sum for the whole unit. Complacency grows when other work competes for attention; training does not prevent it, hours that fit the volume and a monitor do.
+> **Recap.** Automation bias: the more people trust a tool, the less they check it.
 
-#### [day2#who-rushed] Two analysts made half the short checks: a question for feedback, not blame
+- **No.** It appears in novices and experts alike; training and instructions do not prevent it. It grows when other work competes for attention.
+- **What the head of unit changes.** The load and the signal: hours that fit the volume, and a monitor that shows when checks shrink.
 
-*A pattern, not a culprit*
+#### [day2#who-rushed] Who made the 39 short checks?
+
+*By analyst*
 
 | Analyst | Short checks |
 | --- | --- |
@@ -248,28 +262,29 @@ Drafts by the drafting assistant per week, from the unit's log (Lab 2.2).
 | A07 | 7 |
 | Eight others | 20 |
 
-- Every check either of them made in weeks 6 to 8 was a short one
+- Every check A11 or A07 made in weeks 6 to 8 was a short one
 - Ask what they were asked to do that week before judging how they checked
-- The pattern goes into feedback in Session 3, the cause into the rule
+- The pattern goes into feedback (Session 3), the cause into the rule
 
-#### [day2#verification-rule] Level 2 and above in full, one in four at level 1, two model-code drafts a week
+#### [day2#verification-rule] What would you stop checking in full?
 
-*A rule that fits*
+*The choice*
 
-| Week | 5 | 6 | 7 | 8 |
+- Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest
+- At most two model-code drafts a week
+
+| Hours needed in week | 5 | 6 | 7 | 8 |
 | --- | --- | --- | --- | --- |
-| Full check of every draft | 19.7 | 18.4 | 22.1 | 16.2 |
-| Under the rule (hours) | 11.3 | 14.7 | 13.4 | 11.7 |
+| Every draft in full | 19.7 | 18.4 | 22.1 | 16.2 |
+| **Under the rule** | 11.3 | 14.7 | 13.4 | 11.7 |
 | The rule without the cap | 15.8 | 14.7 | 17.9 | 11.7 |
 
-> **Against 16 hours.** The rule fits every week, with at least 1.3 hours to spare. Without the cap on model code, week 7 would need 17.9.
+#### [day2#queue-not-shortcut] A week still needs more than 16 hours. What happens to the drafts?
 
-#### [day2#queue-not-shortcut] Drafts wait in a visible queue; they are not checked faster
+*Over the hours*
 
-*When demand still exceeds the hours*
-
-- Over capacity, drafts wait in order of level, and none is released unchecked
-- The monitor: share of checks under 40% of the time needed with no finding
+- They wait in a visible queue, by level; none is released unchecked or checked faster
+- The monitor: the share of checks under 40% of the time needed, with no finding
 - Above 10% in a week, the head of unit reviews that analyst's last five drafts
 
 - **Standard S-12.** Assisted drafts are verified within the unit's weekly hours: all at level 2 and above, a random sample at level 1.
@@ -311,74 +326,71 @@ From eight weeks of assisted drafts, compare verification demand with the 16 hou
 
 Course map: Day 2 of 3, session 3 of 4
 
-#### [day2#seven-to-three] Seven findings is a review; three is feedback
+#### [day2#seven-to-three] Seven findings in her notebook: how many do you raise with her?
 
 *From review to feedback*
 
-- A new analyst joined six months ago; the second reviewer found seven things in her notebook
-- The review notes go to the analysis; the feedback goes to the analyst
-- Choose the three findings that show a pattern in her reasoning
-- Name one strength, specifically
+- She joined six months ago; the second reviewer found seven things
+- All seven go in the review notes: they serve the analysis. Feedback serves the analyst
+- Raise three that show a pattern in her reasoning, and name one strength
 
-- **Her three.** No comparison group (F2), the wrong population in an average (F1), assisted cells not verified (F7)
+- **Her three.** No comparison group: no terminal without the change beside T2 (F2). The wrong population in an average (F1). Assisted cells not verified (F7).
 
 #### [day2#four-parts] Observation, effect, reasoning, next step
 
-*One note*
+*One note, finding F2*
 
-| Part | New analyst, F2 |
+| Part | What you write |
 | --- | --- |
 | **Observation** | In cell 5 waiting at T2 is compared before and after, with no other terminal |
 | **Effect** | Waiting fell everywhere in month 13, so most of the fall would have happened anyway |
 | **Reasoning** | Before claiming a cause, ask what would have happened without it |
 | **Next** | In your next comparison, write the comparison group in the first cell |
 
-#### [day2#vague-feedback] "Be more careful with comparisons" tells her nothing she can do
+#### [day2#vague-feedback] "Be more careful" tells her nothing she can do
 
 *Specific*
 
-- **Vague.** Be more careful. Improve your rigour. Pay attention to the data. Good job on the charts.
-- **Specific.** Cell 3 averages imports with transshipment, 5.2 days. Print the counts by move type before every average.
+- **Vague.** Be more careful with the assistant. Improve your rigour. Pay attention to the data. Good job on the charts.
+- **Specific.** The assistant drafted cells 3 to 6. There is no disclosure line and no verification record. Write both before you ask for a review.
 
-> **The peer test.** Would a colleague reading the note know what the new analyst should do differently next week? That is the evidence of outcome 4.
+> **The peer test.** Would a colleague reading the note know what she should do differently next week?
 
-#### [day2#skills-profile] Her lowest skills are methods, inference and checking assisted work
+#### [day2#skills-profile] Which skills will be her lowest?
 
 *The plan starts from the profile*
 
 | Item | Value |
 | --- | --- |
-| Communication | 3 |
 | Framing | 2 |
 | Data handling | 2 |
-| Reproducibility | 2 |
 | Methods | 1 |
 | Inference | 1 |
+| Communication | 3 |
+| Reproducibility | 2 |
 | Assisted-work verification | 1 |
 
-The new analyst's skills profile, 1 to 4 (synthetic, Lab 2.3).
+Scored 1 to 4 (synthetic, Lab 2.3). Inference: saying how sure the data lets you be.
 
-#### [day2#three-months] Three months, each with a goal, the evidence and the support
+#### [day2#three-months] Three months, each with a goal and its evidence
 
 *The plan*
 
 | Month | Goal | Evidence |
 | --- | --- | --- |
-| 1 | A comparison group every time | Two analyses passed on checklist item M1 |
+| 1 | A comparison group every time | Two analyses passed on the checklist's fair-comparison item |
 | 2 | Verify every assisted number before review | Three complete verification records |
 | 3 | State uncertainty, working unaided | An unaided analysis that passes level 2 review |
 
-> **One goal a month.** Each month has one goal, and its evidence is work that a reviewer can check against the unit's own checklist.
+> **One goal a month.** Its evidence is work a reviewer can check against the unit's own checklist.
 
-#### [day2#unaided-in-plan] An analyst who checks assistants must still do the work alone
+#### [day2#unaided-in-plan] "Without the assistant I am slower." What do you answer?
 
-*Keeping the skill*
+*The third month*
 
-- Her verification skill is 1 of 4: she cannot check what she cannot do
-- Month 3 is unaided: no assistant, the full analysis, a normal review
-- The rule set's U1 makes this a quarterly habit for everyone
-
-> **From the catalog.** Keeping unaided practice in the work is a topic of this course, not an option.
+- You verify assisted work, and that skill is 1 of 4: you cannot check what you cannot do
+- So month 3 is unaided practice: the full analysis, no assistant, a normal review
+- Everyone does it once a quarter (rule U1), not only new analysts
 
 #### [day2#check-specific-note] Which note will change what she does next week?
 
@@ -417,30 +429,30 @@ Turn review findings on a new analyst's notebook into a feedback note that names
 
 Course map: Day 2 of 3, session 4 of 4
 
-#### [day2#levels-to-hours] Assurance levels turn into review hours
+#### [day2#levels-to-hours] Which level will cost the unit the most review hours?
 
 *Capacity*
 
-| Level | Analyses next quarter | Hours each | Who |
-| --- | --- | --- | --- |
-| 1 | 10 | 0 | the analyst |
-| 2 | 14 | 4 | any non-junior peer |
-| 3 | 12 | 10 | a senior |
-| 4 | 4 | 16 + 8 | a senior and a second reviewer |
+| Level | Analyses next quarter | Hours each | Who | Total |
+| --- | --- | --- | --- | --- |
+| 1 | 10 | 0 | the analyst | 0 |
+| 2 | 14 | 4 | any non-junior peer | 56 |
+| 3 | 12 | 10 | a senior | 120 |
+| 4 | 4 | 16 + 8 | a senior and a second reviewer | 96 |
 
-> **The bill.** Next quarter needs 272 review hours: 56 at level 2, 120 at level 3 and 96 at level 4. Seniors must give 184 of them.
+> **The bill.** 272 review hours next quarter. Seniors must give 184 of them.
 
-#### [day2#senior-bottleneck] Seniors are needed for 184 hours and have 150
+#### [day2#senior-bottleneck] Are there enough senior hours?
 
-*The bottleneck*
+*Three seniors*
 
-**34 h** short in senior review hours next quarter
+**34 h** short: 184 needed, 150 available
 
-- Three seniors, 60, 50 and 40 review hours
+- The three seniors have 60, 50 and 40 review hours
 - Six mid-level analysts have hours to spare
-- The rule keeps level 3 and 4 with seniors
+- The rule keeps levels 3 and 4 with seniors
 
-#### [day2#close-the-gap] Close the gap without lowering a level
+#### [day2#close-the-gap] How would you find 34 senior hours?
 
 *Options*
 
@@ -448,7 +460,7 @@ Course map: Day 2 of 3, session 4 of 4
 - **Defer.** Move a level 3 analysis whose decision can wait to the next quarter, with the sponsor's agreement.
 - **Never.** Lower the level to fit the rota. The level comes from the risk, not the hours.
 
-#### [day2#the-rota] Every rule kept: A01 and A02 end at full capacity
+#### [day2#the-rota] Every rule is kept. Which senior has hours left?
 
 *The rota*
 
@@ -462,7 +474,7 @@ Course map: Day 2 of 3, session 4 of 4
 
 Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.
 
-#### [day2#mentoring-pairs] Juniors shadow a mentor's reviews before they review
+#### [day2#mentoring-pairs] Juniors watch a mentor's reviews before they review
 
 *Mentoring*
 
@@ -470,7 +482,7 @@ Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.
 - One junior per mentor; the mentor reviews some of the junior's work when the rota allows
 - A10 with A01; A11 with A04; A12 with A05
 
-- **A trade-off to state.** A01 is at full capacity and mentors A10, the new analyst. Either the shadowing fits inside his reviews, or one of his reviews moves.
+- **A trade-off to state.** A01 has no hours left and mentors A10, the new analyst. Either the shadowing fits inside A01's reviews, or one of those reviews moves.
 
 #### [day2#check-shortfall] Senior hours run short: what do you do?
 
@@ -509,4 +521,4 @@ Plan a quarter's review load and pairings for a team of twelve: assign 40 planne
 
 *Next*
 
-Tomorrow the sponsors arrive: a deadline that moves, a KPI two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.
+Tomorrow the sponsors arrive: a board deadline, a figure two teams define differently, a method nobody in the unit has used, and a request to drop a finding. Read the slot-booking draft again tonight: you will defend what you found in it.
