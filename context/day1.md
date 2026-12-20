@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -350,7 +350,7 @@ Course map: Day 1 of 3, session 3 of 4
 | README drift (6) | 5.1 h |
 | Missing input (5) | 5.0 h |
 | Manual step (4) | 9.8 h |
-| Undefined column (4), no seed (3) | 1.2, 1.1 h |
+| Undefined column (4), no seed (3) | 1.2, 1.0 h |
 
 In brackets: the count of failures.
 

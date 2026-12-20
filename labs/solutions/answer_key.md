@@ -26,14 +26,12 @@ change in one section leaves the others as they are). The numbers below are thos
 **Lab 1.3 · Rules from a quarter of re-runs** (`data/rerun_record.csv`, `data/enforcement.json`, `data/repos/cargo_dwell/`)
 - 40 re-runs, 23 with at least one failure, 38 failures, 26.0 hours lost. Hours by kind: manual step 9.8 (4 failures),
   README drift 5.1 (6), missing input 5.0 (5), no lock file 2.5 (7), absolute path 1.3 (9), undefined column 1.2 (4),
-  no seed 1.1 (3). The first 80% of hours: manual step, README drift, missing input, no lock file.
+  no seed 1.0 (3). The first 80% of hours: manual step, README drift, missing input, no lock file.
 - `U.repo_lint` on `cargo_dwell` finds five kinds: absolute path (line 4), missing input (`data/berth_lookup.csv`),
   no seed (an unseeded sample), no lock file, README drift (`containers.csv`).
 - Reference enforcement: automated checks for absolute path, lock file, README drift, missing input and seed; a
   template for undefined columns (a reviewer item would cost 3.3 hours a quarter for 1.2 lost); a reviewer item for
-  the manual step (a script cannot see it). Saved 18.2 hours a quarter after 19 hours of setup (first quarter -0.8). With
-  the savings exercise left undone, the notebook reads the stored savings and prints 18.4 and -0.6: they come from
-  unrounded hours.
+  the manual step (a script cannot see it). Saved 18.2 hours a quarter after 19 hours of setup (first quarter -0.8).
 
 **Lab 1.4 · Rules for assisted work** (`data/guidelines_digest.json`, `data/scenarios.json`)
 - Reference decisions: S1 allowed; S2 breach C1 (restricted roster); S3 breach D1 (no disclosure); S4 needs action

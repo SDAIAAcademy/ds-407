@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T07:13:41Z",
-    "version": "2027.3.1",
-    "commit": "04787d4"
+    "at": "2026-12-20T13:51:40Z",
+    "version": "2027.4.0",
+    "commit": "8deef0d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -276,7 +276,7 @@
       "n": 30,
       "session": 3,
       "title": "Which kind of failure cost the most hours?",
-      "text": "Count and cost Which kind of failure cost the most hours? Absolute path (9) 1.3 h No lock file (7) 2.5 h README drift (6) 5.1 h Missing input (5) 5.0 h Manual step (4) 9.8 h Undefined column (4), no seed (3) 1.2, 1.1 h In brackets: the count of failures. The rules follow the hours, not the counts.",
+      "text": "Count and cost Which kind of failure cost the most hours? Absolute path (9) 1.3 h No lock file (7) 2.5 h README drift (6) 5.1 h Missing input (5) 5.0 h Manual step (4) 9.8 h Undefined column (4), no seed (3) 1.2, 1.0 h In brackets: the count of failures. The rules follow the hours, not the counts.",
       "href": "../slides/day1.html#hours-not-counts"
     },
     {
@@ -1238,23 +1238,14 @@
       "id": "agenda",
       "n": 2,
       "session": 0,
-      "title": "Review alone, build the pack, then chair the meeting",
-      "text": "Capstone day Review alone, build the pack, then chair the meeting Supervised check one short seeded-flaw analysis, reviewed without AI assistance Build and publish the pack standard, review report, scope and definition agreement and quality statement, in a public repository by the deadline Chaired review meetings each with a role-played analyst and sponsor, observed Review and closing what the room learned, the follow-up task",
+      "title": "Ask your questions, build the pack, then chair the meeting",
+      "text": "Capstone day Ask your questions, build the pack, then chair the meeting The brief and your questions the case, your own variant, the rubric and the meeting Build and publish the pack standard, review report, scope and definition agreement and quality statement, in a public repository by the deadline Chaired review meetings each with a role-played analyst and sponsor, observed Review and closing what the room learned, the follow-up task",
       "href": "../slides/capstone.html#agenda"
     },
     {
       "deck": "capstone",
-      "id": "supervised-check",
-      "n": 3,
-      "session": 0,
-      "title": "The supervised check: one analysis, 40 minutes, no AI",
-      "text": "20% of the result The supervised check: one analysis, 40 minutes, no AI A short analysis you have not seen, with flaws planted in it Re-run it, list the findings and rate each by its effect on the decision Marked against the trainer's key: the findings that change the decision count most",
-      "href": "../slides/capstone.html#supervised-check"
-    },
-    {
-      "deck": "capstone",
       "id": "the-brief",
-      "n": 4,
+      "n": 3,
       "session": 0,
       "title": "Night pilots: cut the shift from six to four?",
       "text": "The case Night pilots: cut the shift from six to four? Director of marine operationsThe staffing analysis says four night pilots are enough. I want it on the board's agenda this month. Senior analystThe mean is 10.7 jobs a night and a pilot does three. Four is plenty. labs/capstone/data/pilot_jobs.csv: a year of synthetic night pilotage jobs labs/capstone/data/staffing.py: the analysis to assure A safety use: pilot numbers decide whether ships wait for a pilot at night",
@@ -1263,7 +1254,7 @@
     {
       "deck": "capstone",
       "id": "hand-in",
-      "n": 5,
+      "n": 4,
       "session": 0,
       "title": "Four documents and their commit history, in a public repository",
       "text": "The repository Four documents and their commit history, in a public repository standard.md The level of this analysis: effect, complexity, escalators, and the roles review.md The re-run log and the findings, rated by effect on the decision agreement.md The decision, what is in and out of scope by the board date, and the signed definition of a night short of pilots quality_statement.md For the board, at most 160 words, with uncertainty as a number",
@@ -1272,7 +1263,7 @@
     {
       "deck": "capstone",
       "id": "own-variant",
-      "n": 6,
+      "n": 5,
       "session": 0,
       "title": "Each participant assures a variant of the staffing analysis of their own",
       "text": "Your own case Each participant assures a variant of the staffing analysis of their own The repository holds one version, for practice The trainer gives you your own variant this morning, with its own data and flaws Your review report is matched against your variant's key As in Lab 2.1 The same severity scale, the same method: re-run first, then rate by what each finding does to the decision.",
@@ -1281,7 +1272,7 @@
     {
       "deck": "capstone",
       "id": "rubric",
-      "n": 7,
+      "n": 6,
       "session": 0,
       "title": "Five criteria, 100 points",
       "text": "The pack Five criteria, 100 points Standard applied and roles 20% Review findings ranked by effect 30% Scope and definition agreement 20% Board quality statement 20% Clarity 10%",
@@ -1290,16 +1281,16 @@
     {
       "deck": "capstone",
       "id": "weights",
-      "n": 8,
+      "n": 7,
       "session": 0,
-      "title": "Three parts make the result, each with its own floor",
-      "text": "The result Three parts make the result, each with its own floor Part Weight Supervised check, without AI 20% The pack, on the rubric 50% The chaired review meeting, observed 30% To pass: 70% overall, and at least 60% on each part.",
+      "title": "Two parts make the result, each with its own floor",
+      "text": "The result Two parts make the result, each with its own floor Part Weight The pack, on the rubric 60% The chaired review meeting, observed 40% To pass: 70% overall, and at least 60% on each part.",
       "href": "../slides/capstone.html#weights"
     },
     {
       "deck": "capstone",
       "id": "meeting-format",
-      "n": 9,
+      "n": 8,
       "session": 0,
       "title": "You chair; the analyst defends; the sponsor wants it on the agenda",
       "text": "Fifteen minutes You chair; the analyst defends; the sponsor wants it on the agenda Open · 2 min Purpose, the level, what the meeting must decide Findings · 8 min The findings that change the decision first; hear the analyst on each Close · 5 min The decision, what changes before the board, who does what, the record During the meeting the sponsor presses: a date, a finding to soften, or a reason to skip a step. Chair through it.",
@@ -1308,16 +1299,16 @@
     {
       "deck": "capstone",
       "id": "meeting-rubric",
-      "n": 10,
+      "n": 9,
       "session": 0,
       "title": "The observer scores five things, 0 to 2 each",
-      "text": "30% of the result The observer scores five things, 0 to 2 each Criterion Full marks Opening States the purpose, the level and the decision the meeting must reach Findings Puts the decision-changing findings first, with the evidence The analyst Hears the defence, accepts what is right, holds what is not The sponsor's pressure Answers with options; keeps the finding and the level Close A decision, actions with owners, and what goes in the record",
+      "text": "40% of the result The observer scores five things, 0 to 2 each Criterion Full marks Opening States the purpose, the level and the decision the meeting must reach Findings Puts the decision-changing findings first, with the evidence The analyst Hears the defence, accepts what is right, holds what is not The sponsor's pressure Answers with options; keeps the finding and the level Close A decision, actions with owners, and what goes in the record",
       "href": "../slides/capstone.html#meeting-rubric"
     },
     {
       "deck": "capstone",
       "id": "practice-pressure",
-      "n": 11,
+      "n": 10,
       "session": 0,
       "title": "A practice push from the sponsor: what do you say?",
       "text": "Practise it now A practice push from the sponsor: what do you say? Director of marine operationsThe board meets this month. Can we take the recommendation as it is and fix the details afterwards? Which finding makes \"as it is\" impossible, and why? What can go to this month's board, and at which level? What goes in the record of the meeting?",
@@ -1326,7 +1317,7 @@
     {
       "deck": "capstone",
       "id": "running-order",
-      "n": 12,
+      "n": 11,
       "session": 0,
       "title": "Who chairs when",
       "text": "Running order Who chairs when # Participant Repository 1 2 3 4 5 6",
@@ -1335,7 +1326,7 @@
     {
       "deck": "capstone",
       "id": "final-prep",
-      "n": 13,
+      "n": 12,
       "session": 0,
       "title": "Fifteen minutes: open your repository as a stranger would",
       "text": "Before the first meeting Fifteen minutes: open your repository as a stranger would Open the public link in a private window. Are the four documents there, and could the board read your statement alone?",
@@ -1344,7 +1335,7 @@
     {
       "deck": "capstone",
       "id": "now-presenting",
-      "n": 14,
+      "n": 13,
       "session": 0,
       "title": "Review meeting",
       "text": "Now chairing Review meeting",
@@ -1353,7 +1344,7 @@
     {
       "deck": "capstone",
       "id": "review",
-      "n": 15,
+      "n": 14,
       "session": 0,
       "title": "What the room learned",
       "text": "After the meetings What the room learned The clearest pack Whose quality statement could the board read without a question? The flaw most missed Which seeded flaw went unrated or rated low most often? The best chairing Who held a finding under pressure and still left the sponsor with a way forward?",
@@ -1362,7 +1353,7 @@
     {
       "deck": "capstone",
       "id": "what-next",
-      "n": 16,
+      "n": 15,
       "session": 0,
       "title": "The follow-up task, and what comes next",
       "text": "After the course The follow-up task, and what comes next Follow-up task. Within six weeks, apply your checklist to one real analysis in your unit with a second reviewer, and bring the agreement table and the sentence you changed; keep personal and restricted data out of anything you share. Keep the repository. It shows, with its history, how you assure an analysis. For your new analysts. DS-310 teaches reviewing one analysis in depth.",
@@ -1371,7 +1362,7 @@
     {
       "deck": "capstone",
       "id": "thanks",
-      "n": 17,
+      "n": 16,
       "session": 0,
       "title": "Thank you",
       "text": "SDAIA Academy Thank you Leading Analytical Work: Review, Standards and Stakeholders",

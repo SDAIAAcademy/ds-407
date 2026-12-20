@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.3.1"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -366,7 +366,7 @@ Course map: Day 1 of 3, session 3 of 4
 | README drift (6) | 5.1 h |
 | Missing input (5) | 5.0 h |
 | Manual step (4) | 9.8 h |
-| Undefined column (4), no seed (3) | 1.2, 1.1 h |
+| Undefined column (4), no seed (3) | 1.2, 1.0 h |
 
 In brackets: the count of failures.
 
@@ -1561,22 +1561,14 @@ Capstone: A quality-assurance pack for the marine pilot staffing analysis, and t
 
 Data Science Track · 3 teaching days + capstone day · DS-407
 
-#### [capstone#agenda] Review alone, build the pack, then chair the meeting
+#### [capstone#agenda] Ask your questions, build the pack, then chair the meeting
 
 *Capstone day*
 
-- **Supervised check**: one short seeded-flaw analysis, reviewed without AI assistance
+- **The brief and your questions**: the case, your own variant, the rubric and the meeting
 - **Build and publish the pack**: standard, review report, scope and definition agreement and quality statement, in a public repository by the deadline
 - **Chaired review meetings**: each with a role-played analyst and sponsor, observed
 - **Review and closing**: what the room learned, the follow-up task
-
-#### [capstone#supervised-check] The supervised check: one analysis, 40 minutes, no AI
-
-*20% of the result*
-
-- A short analysis you have not seen, with flaws planted in it
-- Re-run it, list the findings and rate each by its effect on the decision
-- Marked against the trainer's key: the findings that change the decision count most
 
 #### [capstone#the-brief] Night pilots: cut the shift from six to four?
 
@@ -1621,15 +1613,14 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 | Board quality statement | 20% |
 | Clarity | 10% |
 
-#### [capstone#weights] Three parts make the result, each with its own floor
+#### [capstone#weights] Two parts make the result, each with its own floor
 
 *The result*
 
 | Part | Weight |
 | --- | --- |
-| Supervised check, without AI | 20% |
-| The pack, on the rubric | 50% |
-| The chaired review meeting, observed | 30% |
+| The pack, on the rubric | 60% |
+| The chaired review meeting, observed | 40% |
 
 > **To pass:** 70% overall, and at least 60% on each part.
 
@@ -1645,7 +1636,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 
 #### [capstone#meeting-rubric] The observer scores five things, 0 to 2 each
 
-*30% of the result*
+*40% of the result*
 
 | Criterion | Full marks |
 | --- | --- |

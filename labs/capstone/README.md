@@ -45,5 +45,5 @@ kept), and the close (a decision, actions with owners, the record).
 | Quality statement | 20 |
 | Clarity | 10 |
 
-The pack is half of the course assessment and the chaired meeting is 30%; the supervised review without AI
-assistance is the other 20%. Passing is 70% overall and at least 60% on each component.
+The pack is 60% of the course assessment and the chaired meeting is 40%. Passing is 70% overall and at least 60% on
+each component.
