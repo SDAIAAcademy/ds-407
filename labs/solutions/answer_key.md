@@ -31,9 +31,7 @@ change in one section leaves the others as they are). The numbers below are thos
   no seed (an unseeded sample), no lock file, README drift (`containers.csv`).
 - Reference enforcement: automated checks for absolute path, lock file, README drift, missing input and seed; a
   template for undefined columns (a reviewer item would cost 3.3 hours a quarter for 1.2 lost); a reviewer item for
-  the manual step (a script cannot see it). Saved 18.2 hours a quarter after 19 hours of setup (first quarter -0.8). With
-  the savings exercise left undone, the notebook reads the stored savings and prints 18.4 and -0.6: they come from
-  unrounded hours.
+  the manual step (a script cannot see it). Saved 18.2 hours a quarter after 19 hours of setup (first quarter -0.8).
 
 **Lab 1.4 · Rules for assisted work** (`data/guidelines_digest.json`, `data/scenarios.json`)
 - Reference decisions: S1 allowed; S2 breach C1 (restricted roster); S3 breach D1 (no disclosure); S4 needs action

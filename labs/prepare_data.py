@@ -851,7 +851,8 @@ def write_reruns(rng):
     saved, setup = {}, 0.0
     for k in lost.index:
         mech = MECHANISMS[RULES[k][1]]
-        saved[k] = round(lost[k] / 60 * mech["prevents"] - mech["review_min"] * n_reruns / 60, 1)
+        hours = float(round(lost[k] / 60, 1))  # rounded first, as Lab 1.3 does
+        saved[k] = round(hours * mech["prevents"] - mech["review_min"] * n_reruns / 60, 1)
         setup += mech["setup_h"]
     wjson(REF / "reruns.json", {
         "hours_lost": {k: round(v / 60, 1) for k, v in lost.items()}, "total_hours": round(total / 60, 1),
