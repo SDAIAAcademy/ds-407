@@ -256,7 +256,7 @@ def rerun(repo: Path, script: str, full: bool = False) -> tuple[bool, str]:
 
 def berth_run(fix: set[str] | None = None) -> dict:
     """The seeded analysis's headline with some flaws fixed. 'C1': a difference in differences in place of a
-    comparison after the change only; 'C2': diverted calls kept, with 24 hours as a lower bound of their wait;
+    comparison after the change only; 'C2': diverted calls kept, counted at the agreed value of 24 hours;
     'M2': weather-closure calls left out. Returns the headline effect in hours and the decision it supports."""
     fix = set(fix or [])
     d = csv("berth_calls")
@@ -307,7 +307,7 @@ def drafts() -> pd.DataFrame:
 
 def rule_hours(d: pd.DataFrame, sample_every: int, quick_check_min: int, cap_model_code: int | None = None) -> pd.Series:
     """Verification hours a week under a rule: every draft at level 2 or above verified in full (model code capped at
-    cap_model_code a week, the rest wait); at level 1, one draft in sample_every verified in full and the others
+    cap_model_code a week, the rest wait and are not counted); at level 1, one draft in sample_every verified in full and the others
     given a quick check of quick_check_min minutes."""
     hours = {}
     for w, g in d.groupby("week"):

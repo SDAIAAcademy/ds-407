@@ -660,7 +660,7 @@ def write_references(df, cargo, pipeline, analysts):
                "feeder_diverted_t2_after": int(t2[(t2.vessel_type == "feeder") & (t2.month >= 13)].diverted.sum())}
     wjson(REF / "pressure.json", {
         "finding": finding,
-        "options": [{"option": "Remove the feeder table", "effect": "The board decides without the condition it agreed."},
+        "options": [{"option": "Remove the feeder table", "effect": "The board decides without a condition the signed plan sets."},
                     {"option": "Keep the table as it is", "effect": "The finding stays; the sponsor may feel ambushed."},
                     {"option": "Keep the table, add context and the commercial team's plan", "effect": "The finding stays, with a constructive role for the sponsor."}],
         "record": {"request": "Remove the feeder table", "finding_checked": f"Feeders +{finding['feeder_h']} h at T2",
@@ -982,7 +982,7 @@ def write_kpi(df):
                                       "population": "Every call at the four terminals in the period, including weather closures",
                                       "start_event": "Arrival at the anchorage", "end_event": "First line ashore at the berth",
                                       "exclusions": "None; weather closures are reported as well in a second line",
-                                      "diverted_calls": "Counted at 24 hours, the shortest wait that makes a vessel divert, and counted separately",
+                                      "diverted_calls": "Counted at 24 hours, the value agreed for a call whose wait was never recorded, and counted separately",
                                       "unit_and_aggregation": "Hours, mean per call, by month and terminal",
                                       "owner": "Director of marine operations", "signed_by": ["Director of marine operations", "Deputy chief executive for commercial affairs", "Head of the analytics unit"],
                                       "version": "1.0", "change_control": "A change gets a new version, signed by the owner; figures under an older version keep its label"}})

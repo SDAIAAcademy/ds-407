@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:48:42Z",
-    "version": "2027.3.0",
-    "commit": "3646286"
+    "at": "2026-12-20T07:13:41Z",
+    "version": "2027.3.1",
+    "commit": "04787d4"
   },
   "lang": "en",
   "dir": "ltr",
@@ -492,7 +492,7 @@
       "n": 7,
       "session": 1,
       "title": "How would you rate these six findings?",
-      "text": "The reference review How would you rate these six findings? Finding Severity Name T2 compared with others after the change only; T2 was already fastest 3 C1 Calls diverted to other ports dropped; at T2 they rose from 17 to 35 2 C2 \"Halved\" in the text; 42% in the output 2 M1 Weather closures in T2's before period 1 M2 Vessel masters' codes and mobile numbers in table 5 3 P1 Table 4 labelled minutes; the values are hours 1 m1",
+      "text": "The reference review How would you rate these six findings? Finding Severity Name T2 compared with others after the change only; T2 was already fastest 3 C1 Calls diverted to other ports dropped; at T2 they rose from 17 to 35 2 C2 \"Halved\" in the text; 42% in the output 2 M1 Weather closures in T2's before period, which the 42% does not use 1 M2 Vessel masters' codes and mobile numbers in table 5 3 P1 Table 4 labelled minutes; the values are hours 1 m1",
       "href": "../slides/day2.html#six-flaws"
     },
     {
@@ -501,7 +501,7 @@
       "n": 8,
       "session": 1,
       "title": "How much of the 5.36 hours is left after each fix?",
-      "text": "Measuring the effect How much of the 5.36 hours is left after each fix? As written -5.36 h C1 fixed -1.37 h C1 and C2 fixed -0.94 h C1, C2 and M2 fixed -0.78 h Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch). Fix one flaw, re-run, look at the decision. The draft recommends extending if waiting falls by 2 hours or more. C1 alone takes the fall below that: the decision changes, so C1 is critical.",
+      "text": "Measuring the effect How much of the 5.36 hours is left after each fix? As written -5.36 h C1 fixed -1.37 h C1 and C2 fixed -0.94 h C1, C2 and M2 fixed -0.78 h Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch). Fix one flaw, re-run, look at the decision. The plan signed before the analysis extends slot booking only if waiting falls by at least 2 hours. C1 alone takes the fall below that: the decision changes, so C1 is critical.",
       "href": "../slides/day2.html#fix-one-at-a-time"
     },
     {
@@ -627,7 +627,7 @@
       "n": 22,
       "session": 2,
       "title": "What would you stop checking in full?",
-      "text": "The choice What would you stop checking in full? Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest At most two model-code drafts a week Hours needed in week 5 6 7 8 Every draft in full 19.7 18.4 22.1 16.2 Under the rule 11.3 14.7 13.4 11.7 The rule without the cap 15.8 14.7 17.9 11.7",
+      "text": "The choice What would you stop checking in full? Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest At most two model-code drafts a week Hours needed in week 5 6 7 8 Every draft in full 19.7 18.4 22.1 16.2 Under the rule , drafts over the cap left out 11.3 14.7 13.4 11.7 The rule without the cap 15.8 14.7 17.9 11.7",
       "href": "../slides/day2.html#verification-rule"
     },
     {

@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -90,7 +90,7 @@ Severity says how much a finding matters. The unit's standard (S-5) writes the s
 | T2 compared with others after the change only; T2 was already fastest | 3 | C1 |
 | Calls diverted to other ports dropped; at T2 they rose from 17 to 35 | 2 | C2 |
 | "Halved" in the text; 42% in the output | 2 | M1 |
-| Weather closures in T2's before period | 1 | M2 |
+| Weather closures in T2's before period, which the 42% does not use | 1 | M2 |
 | Vessel masters' codes and mobile numbers in table 5 | 3 | P1 |
 | Table 4 labelled minutes; the values are hours | 1 | m1 |
 
@@ -107,7 +107,7 @@ Severity says how much a finding matters. The unit's standard (S-5) writes the s
 
 Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch).
 
-> **Fix one flaw, re-run, look at the decision.** The draft recommends extending if waiting falls by 2 hours or more. C1 alone takes the fall below that: the decision changes, so C1 is critical.
+> **Fix one flaw, re-run, look at the decision.** The plan signed before the analysis extends slot booking only if waiting falls by at least 2 hours. C1 alone takes the fall below that: the decision changes, so C1 is critical.
 
 #### [day2#alone-then-compare] Two reviewers, one analysis, four steps
 
@@ -276,7 +276,7 @@ Those hours are its verification capacity.
 | Hours needed in week | 5 | 6 | 7 | 8 |
 | --- | --- | --- | --- | --- |
 | Every draft in full | 19.7 | 18.4 | 22.1 | 16.2 |
-| **Under the rule** | 11.3 | 14.7 | 13.4 | 11.7 |
+| **Under the rule**, drafts over the cap left out | 11.3 | 14.7 | 13.4 | 11.7 |
 | The rule without the cap | 15.8 | 14.7 | 17.9 | 11.7 |
 
 #### [day2#queue-not-shortcut] A week still needs more than 16 hours. What happens to the drafts?
