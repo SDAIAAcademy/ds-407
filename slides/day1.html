@@ -297,8 +297,8 @@ dwell = (imports.groupby("month")
   <div class="kicker">From habits to a policy</div>
   <h2>Every analyst has habits; the unit needs one policy</h2>
   <div class="callout recap"><b>Recap.</b> A <dfn data-term="lock file|lock files">lock file</dfn> pins package versions; a <dfn>seed</dfn> makes random steps repeat; an <dfn data-term="absolute path|absolute paths">absolute path</dfn> works only on its author's laptop.</div>
-  <div class="card c-teal mt frag"><h4>At unit scale</h4><p class="small mb0">From level 2 the reviewer re-runs every analysis (standard S-3). The log of those re-runs shows which habits fail; the policy follows.</p></div>
-  <aside class="notes"><p>Read the recap: it is all the room needs, and the lab asks nobody to fix a repository; depth is in DS-206. Press 1: what changes for a head of unit. One analyst can work from habit; twelve need a written rule, and the log says which rules.</p></aside>
+  <div class="card c-teal mt frag"><h4>At unit scale</h4><p class="small mb0">The unit's standard: from level 2 the reviewer re-runs every analysis. The log of those re-runs shows which habits fail; the policy follows.</p></div>
+  <aside class="notes"><p>Read the recap: it is all the room needs, and the lab asks nobody to fix a repository; depth is in DS-206. Press 1: what changes for a head of unit. One analyst can work from habit; twelve need a written rule, and the log says which rules.</p><p>The re-run rule is S-3 in the standard supplied with the labs.</p></aside>
 </section>
 
 <section class="slide" id="quarter-of-reruns" data-lo="LO1">
@@ -312,7 +312,7 @@ dwell = (imports.groupby("month")
       <li class="frag" data-frag="c">Seven kinds. One is <dfn>README drift</dfn>: the README names files or numbers the repository no longer holds</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the heading; take numbers. Press 1: 23 of 40. Press 2: the cost in hours. Press 3: seven kinds of failure, and the one whose name needs explaining.</p><p>Synthetic re-run record of Lab 1.3. The log is the evidence for the policy: without it, the policy is a list of good intentions.</p></aside>
+  <aside class="notes"><p>Ask the heading; take numbers. Press 1: 23 of 40. Press 2: the cost in hours. Press 3: seven kinds of failure, and the one whose name needs explaining.</p><p>Synthetic re-run record of Lab 1.3: 1,560 minutes, exactly 26 hours. The lab's table and policy file add hours already rounded by kind, so they give 25.9. The log is the evidence for the policy: without it, the policy is a list of good intentions.</p></aside>
 </section>
 
 <section class="slide" id="hours-not-counts" data-lo="LO1">
@@ -383,7 +383,7 @@ README drift    names containers.csv</code></pre>
     </ul>
     <div class="card c-amber frag" data-frag="c"><h4>Your call as head of unit</h4><p class="small mb0">A repository that fails the automated check goes back to its analyst. The review starts when it passes.</p></div>
   </div>
-  <aside class="notes"><p>Ask the heading: 26 hours were lost last quarter; how many would these rules save? Press 1: the saving. Press 2: who pays now. Press 3: the decision only the head of unit can take.</p><p>From the Lab 1.3 solution run: 18.4 hours saved a quarter against 19 hours of setup. Expect pushback ("we do not have time"): the time is spent anyway, by reviewers, on failures that recur.</p></aside>
+  <aside class="notes"><p>Ask the heading: 26 hours were lost last quarter; how many would these rules save? Press 1: the saving. Press 2: who pays now. Press 3: the decision only the head of unit can take.</p><p>From the Lab 1.3 solution run: about 18 hours saved a quarter (the lab prints 18.2) against 19 hours of setup, so the first quarter ends 0.8 hours short. Expect pushback ("we do not have time"): the time is spent anyway, by reviewers, on failures that recur.</p></aside>
 </section>
 
 <section class="slide" id="check-enforce-manual" data-lo="LO1">
