@@ -7,6 +7,8 @@ The course promises only what it has, and one stored answer is corrected. No top
 - Removed: the supervised check of the capstone day, which had no analysis or key in the course, and its slide `supervised-check`. Its 20% of the marks goes to the other two parts: the capstone pack is now 60% (was 50%) and the chaired meeting 40% (was 30%). The points inside the rubric are unchanged. Passing is 70% overall and at least 60% on each of the two parts. The first review of Day 2 (Lab 2.1) stays without AI.
 - Changed: the forty minutes of the check go to the brief and to questions on the pack and the meeting.
 - Corrected: the stored answer of Lab 1.3, shown when the savings exercise is left undone, gave 18.4 hours saved a quarter and -0.6 in the first. It now gives 18.2 and -0.8, as the solved lab, the slide and the answer key do. Two rules change in `data/reference/reruns.json`: README drift saves 4.8 hours (was 4.9) and no seed 0.9 (was 1.0). `prepare_data.py` now rounds the hours first, as the lab does, and the answer key no longer explains a difference.
+- Corrected: the same stored answer gave 1.1 hours lost for "no seed" (63 minutes). The solved lab prints 1.0, and the stored answer, the slide and the answer key now say 1.0 too.
+- Changed: the notes of the capstone deck no longer mention briefs for the role players from a trainer's folder. The trainer briefs them from the slide on the meeting, its notes and the capstone README.
 
 ## 2027.3.1 (2026-12-20)
 

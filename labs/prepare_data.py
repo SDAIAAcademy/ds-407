@@ -848,14 +848,14 @@ def write_reruns(rng):
             break
         top.append(k)
         cum += v
+    hours = {k: float(h) for k, h in (lost / 60).round(1).items()}  # rounded first, as Lab 1.3 does
     saved, setup = {}, 0.0
     for k in lost.index:
         mech = MECHANISMS[RULES[k][1]]
-        hours = float(round(lost[k] / 60, 1))  # rounded first, as Lab 1.3 does
-        saved[k] = round(hours * mech["prevents"] - mech["review_min"] * n_reruns / 60, 1)
+        saved[k] = round(hours[k] * mech["prevents"] - mech["review_min"] * n_reruns / 60, 1)
         setup += mech["setup_h"]
     wjson(REF / "reruns.json", {
-        "hours_lost": {k: round(v / 60, 1) for k, v in lost.items()}, "total_hours": round(total / 60, 1),
+        "hours_lost": hours, "total_hours": round(total / 60, 1),
         "failures": int((rec.kind != "none").sum()),
         "reruns_with_failure": int(rec[rec.kind != "none"].rerun_id.nunique()), "reruns": n_reruns,
         "top_80": top,
@@ -864,7 +864,7 @@ def write_reruns(rng):
         "net_first_quarter_h": round(sum(saved.values()) - setup, 1), "net_later_quarter_h": round(sum(saved.values()), 1),
         "lint_cargo_dwell": ["absolute path", "no lock file", "README drift", "missing input", "no seed"],
     })
-    return {"hours_lost": {k: round(v / 60, 1) for k, v in lost.items()}, "top_80": top}
+    return {"hours_lost": hours, "top_80": top}
 
 
 # ---------------------------------------------------------------------------------------------- 12 · assisted drafts (Lab 2.2)
