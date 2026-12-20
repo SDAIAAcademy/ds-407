@@ -9,7 +9,10 @@ The teaching pace of the slides: ideas arrive one at a time, each term is introd
 - Changed: 36 terms have a definition where they first appear; `course.json` lists them.
 - Changed: `checkable-rule` now comes before `four-rule-kinds`; `eight-scenarios` shows four cases and leaves the other four to Lab 1.4; `vague-feedback` uses another finding than the checkpoint that follows it.
 - Fixed: `hours-not-counts` no longer says that the most frequent failure costs the least; two rarer kinds cost slightly less.
-- Changed: one sentence of text in Lab 3.2. No figure, answer key, outcome, slide id or lab code changed.
+- Fixed: `where-they-part` gives the ten calm months as 12.9 to 13.9 hours, as Lab 3.2 computes them (it said 13.0 to 13.9).
+- Fixed: `demand-capacity` names its second row "Checking still undone", not a backlog that could be read as spare hours; `correction-notice` puts the duplicate check in the checklist at every level, since a published figure is never at level 1.
+- Changed: `risk-two-axes` is a plain table; `six-flaws` shows the names of the findings with their ratings.
+- Changed: one sentence of text in Lab 3.2. No other figure, and no answer key, outcome, slide id or lab code, changed.
 
 ## 2027.2.0 (2026-12-14)
 

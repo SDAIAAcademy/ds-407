@@ -69,12 +69,12 @@
   <div class="kicker">The matrix</div>
   <h2>How much checking does a request deserve?</h2>
   <p class="small">Four levels: 1 is a self-check, 4 is two independent reviewers.</p>
-  <div class="matrix" style="grid-template-columns: 180px repeat(3, 1fr)">
-    <div class="lbl">effect \ complexity</div><div class="lbl">low</div><div class="lbl">medium</div><div class="lbl">high</div>
-    <div class="lbl">high</div><div class="frag" data-frag="a">3</div><div class="frag" data-frag="a">3</div><div class="frag" data-frag="a">4</div>
-    <div class="lbl">medium</div><div class="frag" data-frag="b">2</div><div class="frag" data-frag="b">2</div><div class="frag" data-frag="b">3</div>
-    <div class="lbl">low</div><div class="frag" data-frag="b">1</div><div class="frag" data-frag="b">1</div><div class="frag" data-frag="b">2</div>
-  </div>
+  <table class="t">
+    <tr><th>Effect \ complexity</th><th class="num">low</th><th class="num">medium</th><th class="num">high</th></tr>
+    <tr><td>high</td><td class="num frag" data-frag="a">3</td><td class="num frag" data-frag="a">3</td><td class="num frag" data-frag="a">4</td></tr>
+    <tr><td>medium</td><td class="num frag" data-frag="b">2</td><td class="num frag" data-frag="b">2</td><td class="num frag" data-frag="b">3</td></tr>
+    <tr><td>low</td><td class="num frag" data-frag="b">1</td><td class="num frag" data-frag="b">1</td><td class="num frag" data-frag="b">2</td></tr>
+  </table>
   <p class="caption frag" data-frag="c"><dfn>Proportionate assurance</dfn>: more checking where an error does more harm (effect) or is more likely (complexity).</p>
   <aside class="notes"><p>Explain the two axes: the effect of an error, and the complexity of the work. Ask: "A simple count decides a fee at the board. High effect, low complexity: which level?" Take a vote. Press 1: the top row. A high-effect request (a board, tariff, capital or safety decision) never gets less than level 3, however simple. Press 2: the other rows; complexity moves a request up only at the edges. Press 3: the name for this, proportionate assurance.</p><p>The AQuA Book calls the pair business risk: the effect of an error and its likelihood, and complexity raises the likelihood. This is the reference matrix of Lab 1.1. Participants will argue for other cells: good, as long as a peer can apply them.</p><p>Sources: The AQuA Book (2025), section 3, proportionate assurance and the risk matrix.</p></aside>
 </section>
@@ -94,19 +94,19 @@
 
 <section class="slide" id="escalators" data-lo="LO1">
   <div class="kicker">Beyond the matrix</div>
-  <h2>Two uses add a level: the <dfn data-term="escalator|escalators">escalators</dfn></h2>
+  <h2>Some uses add a level: the <dfn data-term="escalator|escalators">escalators</dfn></h2>
   <div class="cols cols-2">
     <div class="card c-coral frag"><h4>Public release</h4><p class="small mb0">The figure leaves the authority: a bulletin, a ministry indicator. A published error cannot be quietly corrected.</p></div>
     <div class="card c-amber frag"><h4>Safety use</h4><p class="small mb0">The result sets pilots on duty, a navigation limit or a safety rule. An error falls on people, not on a budget.</p></div>
   </div>
   <div class="callout tip mt frag"><b>Personal data</b> does not raise the level. It adds a check by the data protection officer before the output leaves the unit.</div>
-  <aside class="notes"><p>Ask: "Which two uses would you treat more strictly than the matrix does?" Press 1: public release. Press 2: safety use. Then ask: "A staff count for human resources holds personal data. Does its level rise?" Press 3: no, another check is added.</p><p>The level is about whether the answer is right; personal data is about whether it may leave at all. Mixing the two makes every staff count a level 3. The unit's checklist has a privacy and classification item at every level (standard S-4). A berth count used to set the coming month's berth windows (N1) is not a safety use.</p></aside>
+  <aside class="notes"><p>Ask: "Which uses would you treat more strictly than the matrix does?" Press 1: public release. Press 2: safety use. Then ask: "A staff count for human resources holds personal data. Does its level rise?" Press 3: no, another check is added.</p><p>The level is about whether the answer is right; personal data is about whether it may leave at all. Mixing the two makes every staff count a level 3. The unit's checklist has a privacy and classification item at every level (standard S-4). A berth count used to set the coming month's berth windows (N1) is not a safety use.</p></aside>
 </section>
 
 <section class="slide" id="definitions-matter" data-lo="LO1">
   <div class="kicker">Testing the standard</div>
   <h2>Will a colleague reach the same level with your definition?</h2>
-  <p class="lead">A first draft: "Medium effect: a moderate impact."</p>
+  <p class="lead">One definition: "Medium effect: a moderate impact."</p>
   <div class="flow">
     <div class="step c-teal frag" data-frag="a"><b>1 · You grade</b>effect, complexity, public, safety for six new requests</div>
     <div class="arrow frag" data-frag="a">→</div>
@@ -115,7 +115,7 @@
     <div class="step c-purple frag" data-frag="b"><b>3 · Compare levels</b>every difference points at a definition</div>
   </div>
   <div class="callout tip mt frag" data-frag="c"><b>A peer applies your words, not your intentions.</b> Write what an error would change: "an operational decision for a month or more".</div>
-  <aside class="notes"><p>Ask everyone to grade one request from their own unit with the draft sentence, then compare with a neighbour. Press 1: the test, graded twice. Press 2: the comparison. Ask: "How would you rewrite the sentence?" Press 3: say what an error would change.</p><p>This is the evidence of outcome 1: a peer, working independently, assigns the same levels to six new requests. The usual culprit is "public": tell the room that a ministry indicator and the annual statistics book are the two cases people read differently, and that the standard must decide both in writing.</p></aside>
+  <aside class="notes"><p>Ask everyone to grade one request from their own unit with this definition, then compare with a neighbour. Press 1: the test, graded twice. Press 2: the comparison. Ask: "How would you rewrite the definition?" Press 3: say what an error would change.</p><p>This is the evidence of outcome 1: a peer, working independently, assigns the same levels to six new requests. The usual culprit is "public": tell the room that a ministry indicator and the annual statistics book are the two cases people read differently, and that the standard must decide both in writing.</p></aside>
 </section>
 
 <section class="slide" id="six-requests" data-lo="LO1">
@@ -165,9 +165,9 @@
     <div class="bars frag" data-frag="b">
       <div class="row"><span>M2 copy sheets</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5</span></div>
       <div class="row"><span>M7 filter dates</span><div class="bar c-teal" style="--w:80%"></div><span class="val">4</span></div>
-      <div class="row"><span>M1 drop transshipment</span><div class="bar c-coral" style="--w:60%"></div><span class="val">3</span></div>
-      <div class="row"><span>M4, M8</span><div class="bar c-cyan" style="--w:40%"></div><span class="val">2 each</span></div>
-      <div class="row"><span>M3, M6</span><div class="bar c-cyan" style="--w:20%"></div><span class="val">1 each</span></div>
+      <div class="row"><span>M1 drop transshipment</span><div class="bar c-teal" style="--w:60%"></div><span class="val">3</span></div>
+      <div class="row"><span>M4, M8</span><div class="bar c-teal" style="--w:40%"></div><span class="val">2 each</span></div>
+      <div class="row"><span>M3, M6</span><div class="bar c-teal" style="--w:20%"></div><span class="val">1 each</span></div>
     </div>
   </div>
   <p class="caption frag" data-frag="b">Transshipment: containers that change ship here and never enter the country.</p>
@@ -242,10 +242,10 @@ dwell = (imports.groupby("month")
 </section>
 
 <section class="slide" id="wrong-automation" data-lo="LO1">
-  <div class="kicker">A first attempt</div>
+  <div class="kicker">Another filter</div>
   <h2>This filter runs without an error. Is it right?</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="first attempt"><code class="language-python">imports = boxes[boxes.move_type != "export"]</code></pre>
+    <pre class="code" data-file="monthly dwell"><code class="language-python">imports = boxes[boxes.move_type != "export"]</code></pre>
     <ul class="bullets">
       <li class="frag">It keeps transshipment: 0 of 12 months agree</li>
       <li class="frag">Its figures look right; only the comparison with known months shows the fault</li>
@@ -328,7 +328,7 @@ dwell = (imports.groupby("month")
   </div>
   <p class="caption">In brackets: the count of failures.</p>
   <p class="frag" data-frag="b"><b>The rules follow the hours, not the counts.</b></p>
-  <aside class="notes"><p>Ask the heading; the counts are on screen, the hours are not. Press 1: the hours. Absolute paths failed nine times but each cost a few minutes. The four manual steps cost two to three hours each, because the reviewer had to find a hand edit that no file records. Press 2: the rule for the policy.</p><p>From Lab 1.3, task 1.</p></aside>
+  <aside class="notes"><p>Ask the heading; the counts are on screen, the hours are not. Press 1: the hours. Absolute paths failed nine times but each cost a few minutes. The four manual steps cost two to three hours each, because the reviewer had to find a hand edit that no file records. Press 2: the rule for the policy.</p><p>From Lab 1.3, task 1. "No seed" cost 63 minutes, 1.05 hours: the slide rounds it up to 1.1, the lab prints 1.0.</p></aside>
 </section>
 
 <section class="slide" id="rule-shape" data-lo="LO1">
@@ -348,7 +348,7 @@ dwell = (imports.groupby("month")
   <h2>Three ways to enforce a rule, each with its cost</h2>
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>Template repository</h4><p class="small mb0">Four hours once. Folders, lock file and dictionary in place; covers new repositories only.</p></div>
-    <div class="card c-cyan frag"><h4>Automated check</h4><p class="small mb0">About three hours per check, then free on every commit. Sees only what is in the files.</p></div>
+    <div class="card c-cyan frag"><h4>Automated check</h4><p class="small mb0">About three hours per check, then free on every commit (a saved version). Sees only what is in the files.</p></div>
     <div class="card c-purple frag"><h4>Reviewer item</h4><p class="small mb0">Nothing to set up, five minutes on every re-run. Catches what needs judgement.</p></div>
   </div>
   <aside class="notes"><p>Press 1: the template. Press 2: the automated check. Press 3: the reviewer item. After the third, ask which of the three the participants' own units use today.</p><p>The costs are the case's; the shape is general. The Analysis Function's minimum pipeline asks for version control and peer review, and then points teams to continuous integration, dependency management and input validation: the automated checks of this slide.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
@@ -445,7 +445,7 @@ README drift    names containers.csv</code></pre>
     <tr><th>A wish</th><th>A rule</th></tr>
     <tr><td>Use the assistant responsibly</td><td class="frag">Re-run every number it produced, in your own code, before it enters a draft</td></tr>
     <tr><td>Be transparent about AI use</td><td class="frag">Every deliverable with assisted content carries a <dfn>disclosure line</dfn>: tool, parts, verifier</td></tr>
-    <tr><td>Protect sensitive data where possible</td><td class="frag">Only public or anonymised data goes to a hosted assistant</td></tr>
+    <tr><td>Protect sensitive data where possible</td><td class="frag">Only public or anonymised data goes to a hosted assistant, one an outside provider runs</td></tr>
   </table>
   <aside class="notes"><p>Before presses 1 and 2, ask a pair to rewrite the wish: who does what, when, and what in the files shows it? The duties on the last slide say what to aim at, not how a reviewer would check it. Press 1: the numbers. Press 2: the disclosure line. Press 3: the data rule; do not ask for this one, since the last slide gave it.</p><p>The lab's problems check flags vague words ("be careful", "where possible") and rules with no record behind them. One page: at most 350 words. The reference set is 176.</p></aside>
 </section>
@@ -467,23 +467,23 @@ README drift    names containers.csv</code></pre>
   <h2>Allowed, needs action, or a breach?</h2>
   <table class="t small">
     <tr><th>What the analyst did</th><th>Under the rules</th></tr>
-    <tr><td>Used the approved tool on public statistics; prompts and outputs kept</td><td class="frag" data-frag="a">Allowed</td></tr>
-    <tr><td>Ran the assistant's code and checked three numbers by hand; kept the run only</td><td class="frag" data-frag="b">Needs action: keep prompts and a verification record</td></tr>
-    <tr><td>Sent a board paper with an assisted summary and no word about it</td><td class="frag" data-frag="c">Breach: no disclosure line</td></tr>
+    <tr><td>Sent a board paper with an assisted summary and no word about it</td><td class="frag" data-frag="a">Breach: no disclosure line</td></tr>
+    <tr><td>Used the approved tool on public statistics; prompts and outputs kept</td><td class="frag" data-frag="b">Allowed</td></tr>
     <tr><td>Tried a free chatbot found online on anonymised data</td><td class="frag" data-frag="c">Breach: not an approved tool</td></tr>
+    <tr><td>Ran the assistant's code and checked three numbers by hand; kept the run only</td><td class="frag" data-frag="d">Needs action: keep prompts and a verification record</td></tr>
   </table>
-  <div class="callout tip mt frag" data-frag="d"><b>The test.</b> A case your rules cannot decide shows a gap.</div>
-  <aside class="notes"><p>Vote on each row before its press; ask which rule decides it. Press 1: allowed. Press 2: needs action. Press 3: two breaches. Press 4: why a unit tests its rules before it adopts them.</p><p>Four of the lab's eight scenarios (S6, S4, S3 and S8). Leave the other four to the lab.</p></aside>
+  <div class="callout tip mt frag" data-frag="e"><b>The test.</b> Two people apply the rules and reach one verdict.</div>
+  <aside class="notes"><p>Vote on each row before its press; ask which rule decides it. Press 1: a breach. Press 2: allowed. Press 3: a breach, whatever the data. Press 4: needs action. Press 5: what a unit tests before it adopts its rules.</p><p>Four of the lab's eight scenarios (S3, S6, S8 and S4). Leave the other four to the lab.</p></aside>
 </section>
 
 <section class="slide" id="unaided-practice" data-lo="LO3 LO4">
-  <div class="kicker">A gap in the rules</div>
+  <div class="kicker">One more case</div>
   <h2>An analyst never works without the assistant. Is that a problem?</h2>
   <ul class="bullets">
     <li class="frag">Checking needs the skill the assistant replaces: who cannot do the work cannot see that a draft is wrong</li>
     <li class="frag">So one more rule, <dfn>unaided practice</dfn>: one analysis a quarter without an assistant, reviewed like any other</li>
   </ul>
-  <aside class="notes"><p>Ask the heading: none of the four kinds of rule covers this analyst. Press 1: why it matters. Press 2: the rule. The course does the same: the capstone day has a supervised review without AI.</p><p>This is a rule about people, not tools, and it is the stretch of Lab 1.4 (scenario S7). Expect the objection that it wastes time: one analysis a quarter is a small price for reviewers who can still spot an assistant's wrong number. The idea returns on Day 2, in development plans.</p></aside>
+  <aside class="notes"><p>Ask the heading and take both views. Press 1: why it matters. None of the four kinds of rule covers this analyst: a case the rules cannot decide shows a gap. Press 2: the rule that fills it. The course does the same: the capstone day has a supervised review without AI.</p><p>This is a rule about people, not tools, and it is the stretch of Lab 1.4 (scenario S7). Expect the objection that it wastes time: one analysis a quarter is a small price for reviewers who can still spot an assistant's wrong number. The idea returns on Day 2, in development plans.</p></aside>
 </section>
 
 <section class="slide" id="check-restricted-data" data-lo="LO3">
