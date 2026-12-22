@@ -4,9 +4,9 @@ A senior analyst has analysed the night shift of the authority's marine pilots a
 pilots to four. The director of marine operations wants to take the recommendation to the board. You
 are the head of the analytics unit. Before anything goes to the board, you assure the analysis.
 
-The practice version is in `data/`: `staffing.py` (the analysis) and `pilot_jobs.csv` (a year of synthetic night
-pilotage jobs). The trainer gives each participant an assessed variant of the same analysis; the variants are not
-published.
+The practice analysis is in `data/`: `staffing.py` (the analysis) and `pilot_jobs.csv` (a year of synthetic night
+pilotage jobs). Everyone is assessed on it. Its answer key is public (`../solutions/answer_key.md`), so the marks go to
+the evidence you produce, the ranking of the findings and your defence in the meeting, not to the bare list of flaws.
 
 ## What you submit
 
@@ -14,8 +14,8 @@ A public GitHub repository holding four documents and the commit history that pr
 
 1. **The applied standard** (`standard.md`): the assurance level of this analysis under the unit's standard, with the
    grades of effect and complexity, the escalators that apply, and the roles (analyst, assurer, approver).
-2. **The review report** (`review.md`): the re-run log, the findings, each rated by its effect on the decision, and
-   what must change before the board sees it.
+2. **The review report** (`review.md`): the re-run log, the findings, each with the run, number or line of code that
+   shows it and rated by its effect on the decision, and what must change before the board sees it.
 3. **The scope and definition agreement** (`agreement.md`): the decision the board takes, what is in and out of
    scope by the board date, and the agreed definition of the measure the decision rests on (a night short of
    pilots), with its owner, the teams who sign it, and its version.
@@ -40,7 +40,7 @@ kept), and the close (a decision, actions with owners, the record).
 | Part | Weight |
 |---|---|
 | Standard | 20 |
-| Review findings | 30 |
+| Review findings: evidence and ranking | 30 |
 | Scope and definition agreement | 20 |
 | Quality statement | 20 |
 | Clarity | 10 |

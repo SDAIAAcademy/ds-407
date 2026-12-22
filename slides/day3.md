@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -103,17 +103,6 @@ Course map: Day 3 of 3, session 1 of 4
 - **Do not.** Promise the same scope in fewer days. The day that disappears is the review.
 - **Do.** Go back to the options: B fits four days and answers the feeder question. Diversions move to the next board.
 
-#### [day3#scope-record] A scope agreement records what the work covers and what it does not
-
-*Write it down*
-
-| Field | Recorded |
-| --- | --- |
-| Decision | Whether to extend slot booking to all four terminals next quarter |
-| In scope | Q-a, Q-b · 4.0 of 4 working days |
-| Out of scope | Q-c and Q-e for the following board; Q-d not before a decision to extend |
-| After the change | Option B: answers the feeder question; diversions move |
-
 #### [day3#observer] Five criteria, each scored 0 to 2
 
 *The observer*
@@ -152,6 +141,17 @@ Role-play the director of marine operations, who wants the berth-allocation resu
 - [ ] The observer's score (3 min)
 - [ ] ✱ Stretch: Play the sponsor for a peer, with the role card
 
+#### [day3#scope-record] A scope agreement records what the work covers and what it does not
+
+*Write it down*
+
+| Field | Recorded |
+| --- | --- |
+| Decision | Whether to extend slot booking to all four terminals next quarter |
+| In scope | Q-a, Q-b · 4.0 of 4 working days |
+| Out of scope | Q-c and Q-e for the following board; Q-d not before a decision to extend |
+| After the change | Option B: answers the feeder question; diversions move |
+
 ### Session 2: Agreed definitions and new methods
 
 #### [day3#s2] Agreed definitions and new methods
@@ -175,18 +175,6 @@ Course map: Day 3 of 3, session 2 of 4
 
 > **Same data, same name.** Each team's figure is right by its own rule; the board sees two numbers and trusts neither.
 
-#### [day3#where-they-part] In which months do the two figures part, and by how much?
-
-*Month by month*
-
-| Month | Marine operations | Commercial affairs | Gap (hours) |
-| --- | --- | --- | --- |
-| 1, 2 and 5 to 12 | 12.9 to 13.9 hours, both teams | 0.10 to 0.41 |  |
-| 3, storms | 16.82 | 13.56 | 3.26 |
-| 4, storms | 17.37 | 13.55 | 3.82 |
-
-> **What goes wrong.** The definitions part exactly when the board asks about waiting.
-
 #### [day3#definition-recall] What must a definition state so that anyone computes the same figure?
 
 *One definition*
@@ -195,24 +183,11 @@ Course map: Day 3 of 3, session 2 of 4
 
 - **The head of unit's part.** Bring two teams that disagree to one definition, and have both sign it.
 
-#### [day3#definition-card] One definition, with the disputed choices written down
-
-*The card both teams sign*
-
-| Field | Berth waiting per call, version 1.0 |
-| --- | --- |
-| Population | Every call at the four terminals, weather closures included |
-| Start and end | Arrival at the anchorage to first line ashore |
-| Diverted calls | Counted at 24 hours, and counted separately |
-| Exclusions | None; the share of calls in weather closures on a second line |
-| Owner | Director of marine operations |
-| Signed by | Both domain teams and the head of the analytics unit |
-
 #### [day3#owner-not-unit] The head of unit brokers; the owner decides
 
 *Two teams, one card*
 
-- Show both teams where their figures part: the storm months
+- Show both teams the months where their figures part
 - The owner decides; the unit computes the figure and takes no side
 - A meaning the owner does not adopt becomes a second figure with its own name
 
@@ -252,17 +227,6 @@ U.erlang_wait(5, 0.15, 20)    #  2.36 h
 
 - **The reply.** "At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot."
 
-#### [day3#assumption-breaks] What does a fifth berth save when arrivals are booked?
-
-*After the review*
-
-| Mean wait (hours) | 4 berths | 5 berths | Saved |
-| --- | --- | --- | --- |
-| Formula: random arrivals | 10.19 | 2.36 | 7.83 |
-| Simulated: booked slots, steadier berth times | 2.59 | 0.44 | 2.15 |
-
-> **The decision.** Use the formula only where arrivals are random. For T2, simulate the booking schedule.
-
 #### [day3#check-new-method] The method passed its test
 
 *Checkpoint*
@@ -287,6 +251,42 @@ Compute last year's berth waiting under the two teams' definitions, write the de
 - [ ] Test the new method on a known answer (8 min)
 - [ ] Plan the early expert review (5 min)
 - [ ] ✱ Stretch: Write the quality statement line that names the KPI's version
+
+#### [day3#where-they-part] In which months do the two figures part, and by how much?
+
+*Month by month*
+
+| Month | Marine operations | Commercial affairs | Gap (hours) |
+| --- | --- | --- | --- |
+| 1, 2 and 5 to 12 | 12.9 to 13.9 hours, both teams | 0.10 to 0.41 |  |
+| 3, storms | 16.82 | 13.56 | 3.26 |
+| 4, storms | 17.37 | 13.55 | 3.82 |
+
+> **What goes wrong.** The definitions part exactly when the board asks about waiting.
+
+#### [day3#definition-card] One definition, with the disputed choices written down
+
+*The card both teams sign*
+
+| Field | Berth waiting per call, version 1.0 |
+| --- | --- |
+| Population | Every call at the four terminals, weather closures included |
+| Start and end | Arrival at the anchorage to first line ashore |
+| Diverted calls | Counted at 24 hours, and counted separately |
+| Exclusions | None; the share of calls in weather closures on a second line |
+| Owner | Director of marine operations |
+| Signed by | Both domain teams and the head of the analytics unit |
+
+#### [day3#assumption-breaks] What does a fifth berth save when arrivals are booked?
+
+*After the review*
+
+| Mean wait (hours) | 4 berths | 5 berths | Saved |
+| --- | --- | --- | --- |
+| Formula: random arrivals | 10.19 | 2.36 | 7.83 |
+| Simulated: booked slots, steadier berth times | 2.59 | 0.44 | 2.15 |
+
+> **The decision.** Use the formula only where arrivals are random. For T2, simulate the booking schedule.
 
 ### Session 3: Pressure on a finding
 
@@ -334,16 +334,6 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 - 33 of the 35 diverted T2 calls after the change were feeders
 - The analysis plan, written and signed before the analysis, sets a limit for each vessel type
 
-#### [day3#three-options] Remove, keep, or keep with context
-
-*Options*
-
-| Option | What it does |
-| --- | --- |
-| Remove the table | The board may extend a scheme that adds hours of waiting for local lines; the signed plan's rule is not applied |
-| Keep it as it is | The plan's rule is applied; the commercial team may feel ambushed |
-| Keep it with context | State the feeder share of calls and revenue; invite the commercial team's plan for the feeder slots |
-
 #### [day3#decision-record] Record the decision the same day, with its reasons and references
 
 *The record*
@@ -354,14 +344,14 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 - **SDAIA AI Ethics Principles.** Fairness · Transparency & Explainability · Accountability & Responsibility
 
-#### [day3#the-reply] Keep the relationship and the finding
+#### [day3#the-reply] A reply in four parts, with the decision second
 
 *The reply*
 
 1. **Acknowledge** the concern, in the sender's words
-2. **Decide** the table stays
-3. **Why** the signed plan, the size
-4. **Offer** context and the commercial team's plan
+2. **Decide** what happens to the table, in one sentence
+3. **Why** what you checked, and what was signed
+4. **Offer** something the sender can add
 
 #### [day3#check-pressure] A senior asks to remove an unfavourable subgroup
 
@@ -387,6 +377,16 @@ Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from
 - [ ] Decide and write the decision record (8 min)
 - [ ] Draft the reply (6 min)
 - [ ] ✱ Stretch: Write the escalation note for a repeated request
+
+#### [day3#three-options] Remove, keep, or keep with context
+
+*Options*
+
+| Option | What it does |
+| --- | --- |
+| Remove the table | The board may extend a scheme that adds hours of waiting for local lines; the signed plan's rule is not applied |
+| Keep it as it is | The plan's rule is applied; the commercial team may feel ambushed |
+| Keep it with context | State the feeder share of calls and revenue; invite the commercial team's plan for the feeder slots |
 
 ### Session 4: Reporting quality and correcting errors
 
@@ -422,37 +422,18 @@ Course map: Day 3 of 3, session 4 of 4
 
 A board can weigh a range against a threshold. It cannot weigh "some uncertainty".
 
-#### [day3#q2-error] Q2 dwell was released as 4.07 days; it is 4.32
-
-*After release*
-
-**1,080** rows loaded twice, weeks 5 and 6
-
-- A colleague found it by re-running the figure
-- The terminal system re-sent two weeks; the load accepted them
-- The duplicated weeks had short dwell, so the mean was understated
-- The figure went to the board and to the ministry's indicator team
-
 #### [day3#correction-notice] A correction notice tells readers that a released figure was wrong. What goes in it?
 
 *The notice*
 
 - Released and corrected values, side by side
-- The cause in the process, not the person: a load that accepted duplicates, a check that did not exist
-- Decisions affected: quoted in the storage-fee discussion; no fee changed on it
-- The change: a duplicate check on every extract, now in the checklist at every level
+- The cause in the process, not the person
+- Decisions affected, or a line saying none was
+- What changes, so that the next error of this kind is caught
 
 > **S-10.** Every reader of the figure is told, within five working days of finding the error.
 
-#### [day3#who-first] Readers of the note, the ministry team, the board secretary: who hears first?
-
-*Order matters*
-
-1. **1 · Board secretary** the paper of record quoted it
-2. **2 · Ministry team** it went into a national indicator
-3. **3 · Note readers** internal readers
-
-**Tell the people who acted on the figure before the people who read it.**
+**For the lab.** The Q2 dwell figure was wrong. It went to the board, the quarterly note and the ministry's indicator team, and was quoted in the storage-fee discussion; no fee changed on it.
 
 #### [day3#check-correction] The corrected figure is better news
 
@@ -478,6 +459,27 @@ Draft a board-paper quality statement for the pilot evaluation (what was checked
 - [ ] Write the correction notice (7 min)
 - [ ] Check both against the standard (3 min)
 - [ ] ✱ Stretch: Decide who is told of the correction, and in which order
+
+#### [day3#q2-error] Q2 dwell was released as 4.07 days; it is 4.32
+
+*After release*
+
+**1,080** rows loaded twice, weeks 5 and 6
+
+- A colleague found it by re-running the figure
+- The terminal system re-sent two weeks; the load accepted them
+- The duplicated weeks had short dwell, so the mean was understated
+- The change: a duplicate check on every extract, now in the checklist at every level
+
+#### [day3#who-first] Readers of the note, the ministry team, the board secretary: who hears first?
+
+*Order matters*
+
+1. **1 · Board secretary** the paper of record quoted it
+2. **2 · Ministry team** it went into a national indicator
+3. **3 · Note readers** internal readers
+
+**Tell the people who acted on the figure before the people who read it.**
 
 #### [day3#wrap-up] Three things to keep
 

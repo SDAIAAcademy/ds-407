@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -61,6 +61,7 @@ Course map: Day 2 of 3, session 1 of 4
 
 - The berth-allocation pilot: from month 13, ships book a slot at terminal T2
 - The director of marine operations wants it extended
+- The plan signed before the analysis: extend only if slot booking cuts waiting by at least 2 hours a call
 - Two reviewers work alone: you and the second reviewer, a senior analyst
 
 ```text
@@ -81,7 +82,53 @@ Severity says how much a finding matters. The unit's standard (S-5) writes the s
 - **2 · Major.** The size or the confidence of the result changes, not the decision
 - **1 · Minor.** Presentation: a label, a chart, a name
 
-#### [day2#six-flaws] How would you rate these six findings?
+#### [day2#alone-then-compare] Two reviewers, one analysis, four steps
+
+*The method*
+
+1. **1 · Alone** re-run, list findings, rate, without AI
+2. **2 · Compare** one table, both ratings side by side
+3. **3 · Discuss** gaps of two levels only
+4. **4 · Revise** the checklist sentence that allowed the gap: add an anchor, the rating this kind of finding always gets
+
+Done on a shared analysis, this is calibration: bringing reviewers to the same scale.
+
+#### [day2#kappa] Two reviewers agree on half of their ratings. Would you be content with that?
+
+*How much agreement?*
+
+- Two reviewers agree on some ratings by chance alone
+- Weighted kappa removes that part, and counts a gap of two as worse than a gap of one
+- 1 is perfect agreement; 0 is no better than chance
+
+Track it each quarter on a shared analysis.
+
+#### [day2#check-kappa] High agreement, low kappa: what happened?
+
+*Checkpoint*
+
+**Question:** Two reviewers rate 20 findings and agree on 16 of them, 80%. Their weighted kappa is 0.3. Which explanation fits?
+
+- A. The kappa was computed wrongly
+- B. Most findings were rated minor by both, so much of the agreement was expected by chance
+- C. Four disagreements are too many for any team
+- D. Twenty findings are too few to compute kappa
+
+#### [day2#lab-2-1] Two reviewers, one analysis
+
+Lab 2.1 · 25 min
+
+Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree.
+
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
+
+- [ ] Re-run and review alone (9 min)
+- [ ] Rate each finding by its effect on the decision (5 min)
+- [ ] Agreement table and weighted kappa (6 min)
+- [ ] Revise the checklist where you disagreed (5 min)
+- [ ] ✱ Stretch: Measure what each flaw does to the headline by fixing it alone
+
+#### [day2#six-flaws] Six findings, as the unit rates them
 
 *The reference review*
 
@@ -109,18 +156,7 @@ Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch).
 
 > **Fix one flaw, re-run, look at the decision.** The plan signed before the analysis extends slot booking only if waiting falls by at least 2 hours. C1 alone takes the fall below that: the decision changes, so C1 is critical.
 
-#### [day2#alone-then-compare] Two reviewers, one analysis, four steps
-
-*The method*
-
-1. **1 · Alone** re-run, list findings, rate, without AI
-2. **2 · Compare** one table, both ratings side by side
-3. **3 · Discuss** gaps of two levels only
-4. **4 · Revise** the checklist sentence that allowed the gap
-
-Done on a shared analysis, this is calibration: bringing reviewers to the same scale.
-
-#### [day2#agreement-table] On which finding will the second reviewer differ most?
+#### [day2#agreement-table] On which finding did the second reviewer differ most?
 
 *Two reviewers*
 
@@ -133,19 +169,7 @@ Done on a shared analysis, this is calibration: bringing reviewers to the same s
 | P1 · mobile numbers | 3 | 1 | 2 |
 | m1 · minutes for hours | 1 | 1 | 0 |
 
-**Three of six agree.** The second reviewer rated P1 by its effect on the decision, which is none; by the standard, the output cannot leave the unit.
-
-#### [day2#kappa] Three of six ratings agree. Would you be content with that?
-
-*How much agreement?*
-
-- Two reviewers agree on some ratings by chance alone
-- Weighted kappa removes that part, and counts a gap of two as worse than a gap of one
-- 1 is perfect agreement; 0 is no better than chance
-
-**0.25** weighted kappa, six findings (Lab 2.1)
-
-Track it each quarter on a shared analysis.
+**Three of six agree.** The second reviewer rated P1 by its effect on the decision, which is none; by the standard, the output cannot leave the unit. Weighted kappa: **0.25**.
 
 #### [day2#disagreement-to-wording] Each big gap becomes a sentence in the checklist
 
@@ -153,31 +177,6 @@ Track it each quarter on a shared analysis.
 
 - **P1, before.** Is the output free of personal data, and is its classification marked?
 - **P1, after.** The same question, plus the anchor: a breach is critical whatever its effect on the decision, because the output cannot leave the unit.
-
-#### [day2#check-kappa] High agreement, low kappa: what happened?
-
-*Checkpoint*
-
-**Question:** Two reviewers rate 20 findings and agree on 16 of them, 80%. Their weighted kappa is 0.3. Which explanation fits?
-
-- A. The kappa was computed wrongly
-- B. Most findings were rated minor by both, so much of the agreement was expected by chance
-- C. Four disagreements are too many for any team
-- D. Twenty findings are too few to compute kappa
-
-#### [day2#lab-2-1] Two reviewers, one analysis
-
-Lab 2.1 · 25 min
-
-Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree.
-
-[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
-
-- [ ] Re-run and review alone (9 min)
-- [ ] Rate each finding by its effect on the decision (5 min)
-- [ ] Agreement table and weighted kappa (6 min)
-- [ ] Revise the checklist where you disagreed (5 min)
-- [ ] ✱ Stretch: Measure what each flaw does to the headline by fixing it alone
 
 ### Session 2: Verification capacity for assisted work
 
@@ -252,34 +251,7 @@ Those hours are its verification capacity.
 - **No.** It appears in novices and experts alike; training and instructions do not prevent it. It grows when other work competes for attention.
 - **What the head of unit changes.** The load and the signal: hours that fit the volume, and a monitor that shows when checks shrink.
 
-#### [day2#who-rushed] Who made the 39 short checks?
-
-*By analyst*
-
-| Analyst | Short checks |
-| --- | --- |
-| A11 | 12 |
-| A07 | 7 |
-| Eight others | 20 |
-
-- Every check A11 or A07 made in weeks 6 to 8 was a short one
-- Ask what they were asked to do that week before judging how they checked
-- The pattern goes into feedback (Session 3), the cause into the rule
-
-#### [day2#verification-rule] What would you stop checking in full?
-
-*The choice*
-
-- Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest
-- At most two model-code drafts a week
-
-| Hours needed in week | 5 | 6 | 7 | 8 |
-| --- | --- | --- | --- | --- |
-| Every draft in full | 19.7 | 18.4 | 22.1 | 16.2 |
-| **Under the rule**, drafts over the cap left out | 11.3 | 14.7 | 13.4 | 11.7 |
-| The rule without the cap | 15.8 | 14.7 | 17.9 | 11.7 |
-
-#### [day2#queue-not-shortcut] A week still needs more than 16 hours. What happens to the drafts?
+#### [day2#queue-not-shortcut] A week needs more than 16 hours. What happens to the drafts?
 
 *Over the hours*
 
@@ -313,6 +285,33 @@ From eight weeks of assisted drafts, compare verification demand with the 16 hou
 - [ ] A rule whose demand fits (8 min)
 - [ ] Write the rule and its monitor (5 min)
 - [ ] ✱ Stretch: Work out the backlog if nothing changes
+
+#### [day2#who-rushed] Who made the 39 short checks?
+
+*By analyst*
+
+| Analyst | Short checks |
+| --- | --- |
+| A11 | 12 |
+| A07 | 7 |
+| Eight others | 20 |
+
+- Every check A11 or A07 made in weeks 6 to 8 was a short one
+- Ask what they were asked to do that week before judging how they checked
+- The pattern goes into feedback (Session 3), the cause into the rule
+
+#### [day2#verification-rule] What would you stop checking in full?
+
+*The choice*
+
+- Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest
+- At most two model-code drafts a week
+
+| Hours needed in week | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- |
+| Every draft in full | 19.7 | 18.4 | 22.1 | 16.2 |
+| **Under the rule**, drafts over the cap left out | 11.3 | 14.7 | 13.4 | 11.7 |
+| The rule without the cap | 15.8 | 14.7 | 17.9 | 11.7 |
 
 ### Session 3: Feedback that builds skill
 
@@ -372,25 +371,7 @@ Course map: Day 2 of 3, session 3 of 4
 
 Scored 1 to 4 (synthetic, Lab 2.3). Inference: saying how sure the data lets you be.
 
-#### [day2#three-months] Three months, each with a goal and its evidence
-
-*The plan*
-
-| Month | Goal | Evidence |
-| --- | --- | --- |
-| 1 | A comparison group every time | Two analyses passed on the checklist's fair-comparison item |
-| 2 | Verify every assisted number before review | Three complete verification records |
-| 3 | State uncertainty, working unaided | An unaided analysis that passes level 2 review |
-
-> **One goal a month.** Its evidence is work a reviewer can check against the unit's own checklist.
-
-#### [day2#unaided-in-plan] "Without the assistant I am slower." What do you answer?
-
-*The third month*
-
-- You verify assisted work, and that skill is 1 of 4: you cannot check what you cannot do
-- So month 3 is unaided practice: the full analysis, no assistant, a normal review
-- Everyone does it once a quarter (rule U1), not only new analysts
+**The plan:** one goal a month, from the lowest skills. Its evidence is work a reviewer can check against the unit's own checklist.
 
 #### [day2#check-specific-note] Which note will change what she does next week?
 
@@ -416,6 +397,26 @@ Turn review findings on a new analyst's notebook into a feedback note that names
 - [ ] A three-month plan from the skills profile (8 min)
 - [ ] Check that every line is specific (3 min)
 - [ ] ✱ Stretch: Write the two-line summary for the analyst's file
+
+#### [day2#three-months] Three months, each with a goal and its evidence
+
+*The plan*
+
+| Month | Goal | Evidence |
+| --- | --- | --- |
+| 1 | A comparison group every time | Two analyses passed on the checklist's fair-comparison item |
+| 2 | Verify every assisted number before review | Three complete verification records |
+| 3 | State uncertainty, working unaided | An unaided analysis that passes level 2 review |
+
+> **In all three,** a reviewer can check the evidence.
+
+#### [day2#unaided-in-plan] "Without the assistant I am slower." What do you answer?
+
+*The third month*
+
+- You verify assisted work, and that skill is 1 of 4: you cannot check what you cannot do
+- So month 3 is unaided practice: the full analysis, no assistant, a normal review
+- Everyone does it once a quarter (rule U1), not only new analysts
 
 ### Session 4: Review capacity and mentoring
 
@@ -460,29 +461,13 @@ Course map: Day 2 of 3, session 4 of 4
 - **Defer.** Move a level 3 analysis whose decision can wait to the next quarter, with the sponsor's agreement.
 - **Never.** Lower the level to fit the rota. The level comes from the risk, not the hours.
 
-#### [day2#the-rota] Every rule is kept. Which senior has hours left?
-
-*The rota*
-
-| Item | Value |
-| --- | --- |
-| A01 (senior) | 60 of 60 h |
-| A02 (senior) | 50 of 50 h |
-| A03 (senior) | 34 of 40 h |
-| A04 (mid) | 32 of 70 h |
-| A05 (mid) | 32 of 70 h |
-
-Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.
-
-#### [day2#mentoring-pairs] Juniors watch a mentor's reviews before they review
+#### [day2#mentor-rule] How does a junior learn to review?
 
 *Mentoring*
 
-- Juniors do not review alone, but they watch reviews from their first month
+- Juniors do not review alone, but they shadow a mentor, watching the mentor's reviews from their first month
 - One junior per mentor; the mentor reviews some of the junior's work when the rota allows
-- A10 with A01; A11 with A04; A12 with A05
-
-- **A trade-off to state.** A01 has no hours left and mentors A10, the new analyst. Either the shadowing fits inside A01's reviews, or one of those reviews moves.
+- Shadowing books no hours, so look at the mentor's load before you pair
 
 #### [day2#check-shortfall] Senior hours run short: what do you do?
 
@@ -508,6 +493,30 @@ Plan a quarter's review load and pairings for a team of twelve: assign 40 planne
 - [ ] Find the overload and the shortfall (6 min)
 - [ ] Pair the juniors with mentors (5 min)
 - [ ] ✱ Stretch: Choose which mid-level analyst trains as a level 3 reviewer, and how
+
+#### [day2#the-rota] Every rule is kept. Which senior has hours left?
+
+*The rota*
+
+| Item | Value |
+| --- | --- |
+| A01 (senior) | 60 of 60 h |
+| A02 (senior) | 50 of 50 h |
+| A03 (senior) | 34 of 40 h |
+| A04 (mid) | 32 of 70 h |
+| A05 (mid) | 32 of 70 h |
+
+Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.
+
+#### [day2#mentoring-pairs] Three pairs: what does the first one cost?
+
+*Mentoring*
+
+- A10 with A01
+- A11 with A04
+- A12 with A05
+
+- **A trade-off to state.** A01 has no hours left and mentors A10, the new analyst. Either the shadowing fits inside A01's reviews, or one of those reviews moves.
 
 #### [day2#wrap-up] Three things to keep
 

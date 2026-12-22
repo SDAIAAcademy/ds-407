@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -209,31 +209,6 @@ Transshipment: containers that change ship here and never enter the country.
 - **Errors.** Errors last year × the cost of one: rework, a correction, a wrong decision
 - **Payback.** The months until the saving covers the cost: cost to automate ÷ yearly cost × 12
 
-#### [day1#rank-by-payback] Which step would you automate first?
-
-*The ranking*
-
-| Step | Time (SAR) | Errors (SAR) | To automate (SAR) | Payback (months) |
-| --- | --- | --- | --- | --- |
-| M1 drop transshipment by hand | 1,200 | 18,000 | 1,800 | 1.1 |
-| M2 copy four terminal sheets | 6,500 | 4,500 | 3,000 | 3.3 |
-| M3 retype tariff totals | 600 | 12,000 | 1,500 | 1.4 |
-| M7 filter dates by hand | 600 | 6,000 | 900 | 1.6 |
-| M8 match files by vessel name | 1,800 | 8,000 | 12,000 | 14.7 |
-
-**M2 takes the most time; M1 pays back first.**
-
-#### [day1#not-every-step] What do you do with a step that pays back slowly?
-
-*The slow ones*
-
-- **M8 · match files by vessel name.** 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.
-- **M6 · annual chart labels.** Once a year, two hours. Payback 16 months.
-
-> **The limit is one year.** Both steps stay manual.
-
-> **With a written check.** A second person compares the matched count, or the labels, before release.
-
 #### [day1#one-filter] Step M1, by hand and then in code
 
 *Automating M1*
@@ -309,6 +284,31 @@ From last year's error log, count the errors of each manual step, rank the eight
 - [ ] Write the automation decision (5 min)
 - [ ] ✱ Stretch: Choose the second step, and say why not the one that takes the most time
 
+#### [day1#rank-by-payback] Which step did you put first?
+
+*The ranking*
+
+| Step | Time (SAR) | Errors (SAR) | To automate (SAR) | Payback (months) |
+| --- | --- | --- | --- | --- |
+| M1 drop transshipment by hand | 1,200 | 18,000 | 1,800 | 1.1 |
+| M2 copy four terminal sheets | 6,500 | 4,500 | 3,000 | 3.3 |
+| M3 retype tariff totals | 600 | 12,000 | 1,500 | 1.4 |
+| M7 filter dates by hand | 600 | 6,000 | 900 | 1.6 |
+| M8 match files by vessel name | 1,800 | 8,000 | 12,000 | 14.7 |
+
+**M2 takes the most time; M1 pays back first.**
+
+#### [day1#not-every-step] What do you do with a step that pays back slowly?
+
+*The slow ones*
+
+- **M8 · match files by vessel name.** 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.
+- **M6 · annual chart labels.** Once a year, two hours. Payback 16 months.
+
+> **The limit is one year.** Both steps stay manual.
+
+> **With a written check.** A second person compares the matched count, or the labels, before release.
+
 ### Session 3: Reproducibility as a team rule
 
 #### [day1#s3] Reproducibility as a team rule
@@ -338,23 +338,6 @@ Course map: Day 1 of 3, session 3 of 4
 - Reviewers log every failure: its kind, and the minutes it cost
 - Together 26 hours: three days of a senior reviewer, every quarter
 - Seven kinds. One is README drift: the README names files or numbers the repository no longer holds
-
-#### [day1#hours-not-counts] Which kind of failure cost the most hours?
-
-*Count and cost*
-
-| Item | Value |
-| --- | --- |
-| Absolute path (9) | 1.3 h |
-| No lock file (7) | 2.5 h |
-| README drift (6) | 5.1 h |
-| Missing input (5) | 5.0 h |
-| Manual step (4) | 9.8 h |
-| Undefined column (4), no seed (3) | 1.2, 1.0 h |
-
-In brackets: the count of failures.
-
-**The rules follow the hours, not the counts.**
 
 #### [day1#rule-shape] Turn each wish into a rule two reviewers read the same way
 
@@ -391,16 +374,6 @@ README drift    names containers.csv
 - Five kinds, all visible in the files
 - A manual step leaves no trace there: only a reviewer who traces each figure finds it
 
-#### [day1#rerun-cost] 19 hours of setup: what does the policy save each quarter?
-
-*Cost and saving*
-
-- Five automated checks, a template, one reviewer item
-- About 18 of the 26 hours; the first quarter roughly breaks even
-- The cost moves from the reviewer to the analyst, where it is smallest
-
-- **Your call as head of unit.** A repository that fails the automated check goes back to its analyst. The review starts when it passes.
-
 #### [day1#check-enforce-manual] How is the manual-step rule enforced?
 
 *Checkpoint*
@@ -425,6 +398,33 @@ Turn the unit's record of 40 re-runs into a repository policy: hours lost by kin
 - [ ] How each rule is enforced, and the automated check (7 min)
 - [ ] Hours saved, and the policy (5 min)
 - [ ] ✱ Stretch: Choose the rule to drop if the policy is too long
+
+#### [day1#hours-not-counts] Which kind of failure cost the most hours?
+
+*Count and cost*
+
+| Item | Value |
+| --- | --- |
+| Absolute path (9) | 1.3 h |
+| No lock file (7) | 2.5 h |
+| README drift (6) | 5.1 h |
+| Missing input (5) | 5.0 h |
+| Manual step (4) | 9.8 h |
+| Undefined column (4), no seed (3) | 1.2, 1.0 h |
+
+In brackets: the count of failures.
+
+**The rules follow the hours, not the counts.**
+
+#### [day1#rerun-cost] 19 hours of setup: what does the policy save each quarter?
+
+*Cost and saving*
+
+- Five automated checks, a template, one reviewer item
+- About 18 of the 26 hours; the first quarter roughly breaks even
+- The cost moves from the reviewer to the analyst, where it is smallest
+
+- **Your call as head of unit.** A repository that fails the automated check goes back to its analyst. The review starts when it passes.
 
 ### Session 4: Rules for AI-assisted analysis
 
@@ -480,22 +480,9 @@ Course map: Day 1 of 3, session 4 of 4
 - **Keep.** Process evidence: the prompts, the outputs, and a verification record of each number, its re-run value and who re-ran it
 - **Data.** Public or anonymised data only, approved tools only
 
-#### [day1#eight-scenarios] Allowed, needs action, or a breach?
-
-*Test before adopting*
-
-| What the analyst did | Under the rules |
-| --- | --- |
-| Sent a board paper with an assisted summary and no word about it | Breach: no disclosure line |
-| Used the approved tool on public statistics; prompts and outputs kept | Allowed |
-| Tried a free chatbot found online on anonymised data | Breach: not an approved tool |
-| Ran the assistant's code and checked three numbers by hand; kept the run only | Needs action: keep prompts and a verification record |
-
-> **The test.** Two people apply the rules and reach one verdict.
-
 #### [day1#unaided-practice] An analyst never works without the assistant. Is that a problem?
 
-*One more case*
+*A missing rule*
 
 - Checking needs the skill the assistant replaces: who cannot do the work cannot see that a draft is wrong
 - So one more rule, unaided practice: one analysis a quarter without an assistant, reviewed like any other
@@ -524,6 +511,19 @@ Write what analysts must verify, disclose and keep as evidence when an assistant
 - [ ] Decide eight scenarios with your rules (7 min)
 - [ ] Cut the rules to one page (4 min)
 - [ ] ✱ Stretch: Add the unaided-practice rule: work each analyst still does without the assistant
+
+#### [day1#eight-scenarios] Allowed, needs action, or a breach?
+
+*Test before adopting*
+
+| What the analyst did | Under the rules |
+| --- | --- |
+| Sent a board paper with an assisted summary and no word about it | Breach: no disclosure line |
+| Used the approved tool on public statistics; prompts and outputs kept | Allowed |
+| Tried a free chatbot found online on anonymised data | Breach: not an approved tool |
+| Ran the assistant's code and checked three numbers by hand; kept the run only | Needs action: keep prompts and a verification record |
+
+> **The test.** Two people apply the rules and reach one verdict.
 
 #### [day1#wrap-up] Three things to keep
 

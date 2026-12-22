@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -225,31 +225,6 @@ Transshipment: containers that change ship here and never enter the country.
 - **Errors.** Errors last year × the cost of one: rework, a correction, a wrong decision
 - **Payback.** The months until the saving covers the cost: cost to automate ÷ yearly cost × 12
 
-#### [day1#rank-by-payback] Which step would you automate first?
-
-*The ranking*
-
-| Step | Time (SAR) | Errors (SAR) | To automate (SAR) | Payback (months) |
-| --- | --- | --- | --- | --- |
-| M1 drop transshipment by hand | 1,200 | 18,000 | 1,800 | 1.1 |
-| M2 copy four terminal sheets | 6,500 | 4,500 | 3,000 | 3.3 |
-| M3 retype tariff totals | 600 | 12,000 | 1,500 | 1.4 |
-| M7 filter dates by hand | 600 | 6,000 | 900 | 1.6 |
-| M8 match files by vessel name | 1,800 | 8,000 | 12,000 | 14.7 |
-
-**M2 takes the most time; M1 pays back first.**
-
-#### [day1#not-every-step] What do you do with a step that pays back slowly?
-
-*The slow ones*
-
-- **M8 · match files by vessel name.** 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.
-- **M6 · annual chart labels.** Once a year, two hours. Payback 16 months.
-
-> **The limit is one year.** Both steps stay manual.
-
-> **With a written check.** A second person compares the matched count, or the labels, before release.
-
 #### [day1#one-filter] Step M1, by hand and then in code
 
 *Automating M1*
@@ -325,6 +300,31 @@ From last year's error log, count the errors of each manual step, rank the eight
 - [ ] Write the automation decision (5 min)
 - [ ] ✱ Stretch: Choose the second step, and say why not the one that takes the most time
 
+#### [day1#rank-by-payback] Which step did you put first?
+
+*The ranking*
+
+| Step | Time (SAR) | Errors (SAR) | To automate (SAR) | Payback (months) |
+| --- | --- | --- | --- | --- |
+| M1 drop transshipment by hand | 1,200 | 18,000 | 1,800 | 1.1 |
+| M2 copy four terminal sheets | 6,500 | 4,500 | 3,000 | 3.3 |
+| M3 retype tariff totals | 600 | 12,000 | 1,500 | 1.4 |
+| M7 filter dates by hand | 600 | 6,000 | 900 | 1.6 |
+| M8 match files by vessel name | 1,800 | 8,000 | 12,000 | 14.7 |
+
+**M2 takes the most time; M1 pays back first.**
+
+#### [day1#not-every-step] What do you do with a step that pays back slowly?
+
+*The slow ones*
+
+- **M8 · match files by vessel name.** 40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.
+- **M6 · annual chart labels.** Once a year, two hours. Payback 16 months.
+
+> **The limit is one year.** Both steps stay manual.
+
+> **With a written check.** A second person compares the matched count, or the labels, before release.
+
 ### Session 3: Reproducibility as a team rule
 
 #### [day1#s3] Reproducibility as a team rule
@@ -354,23 +354,6 @@ Course map: Day 1 of 3, session 3 of 4
 - Reviewers log every failure: its kind, and the minutes it cost
 - Together 26 hours: three days of a senior reviewer, every quarter
 - Seven kinds. One is README drift: the README names files or numbers the repository no longer holds
-
-#### [day1#hours-not-counts] Which kind of failure cost the most hours?
-
-*Count and cost*
-
-| Item | Value |
-| --- | --- |
-| Absolute path (9) | 1.3 h |
-| No lock file (7) | 2.5 h |
-| README drift (6) | 5.1 h |
-| Missing input (5) | 5.0 h |
-| Manual step (4) | 9.8 h |
-| Undefined column (4), no seed (3) | 1.2, 1.0 h |
-
-In brackets: the count of failures.
-
-**The rules follow the hours, not the counts.**
 
 #### [day1#rule-shape] Turn each wish into a rule two reviewers read the same way
 
@@ -407,16 +390,6 @@ README drift    names containers.csv
 - Five kinds, all visible in the files
 - A manual step leaves no trace there: only a reviewer who traces each figure finds it
 
-#### [day1#rerun-cost] 19 hours of setup: what does the policy save each quarter?
-
-*Cost and saving*
-
-- Five automated checks, a template, one reviewer item
-- About 18 of the 26 hours; the first quarter roughly breaks even
-- The cost moves from the reviewer to the analyst, where it is smallest
-
-- **Your call as head of unit.** A repository that fails the automated check goes back to its analyst. The review starts when it passes.
-
 #### [day1#check-enforce-manual] How is the manual-step rule enforced?
 
 *Checkpoint*
@@ -441,6 +414,33 @@ Turn the unit's record of 40 re-runs into a repository policy: hours lost by kin
 - [ ] How each rule is enforced, and the automated check (7 min)
 - [ ] Hours saved, and the policy (5 min)
 - [ ] ✱ Stretch: Choose the rule to drop if the policy is too long
+
+#### [day1#hours-not-counts] Which kind of failure cost the most hours?
+
+*Count and cost*
+
+| Item | Value |
+| --- | --- |
+| Absolute path (9) | 1.3 h |
+| No lock file (7) | 2.5 h |
+| README drift (6) | 5.1 h |
+| Missing input (5) | 5.0 h |
+| Manual step (4) | 9.8 h |
+| Undefined column (4), no seed (3) | 1.2, 1.0 h |
+
+In brackets: the count of failures.
+
+**The rules follow the hours, not the counts.**
+
+#### [day1#rerun-cost] 19 hours of setup: what does the policy save each quarter?
+
+*Cost and saving*
+
+- Five automated checks, a template, one reviewer item
+- About 18 of the 26 hours; the first quarter roughly breaks even
+- The cost moves from the reviewer to the analyst, where it is smallest
+
+- **Your call as head of unit.** A repository that fails the automated check goes back to its analyst. The review starts when it passes.
 
 ### Session 4: Rules for AI-assisted analysis
 
@@ -496,22 +496,9 @@ Course map: Day 1 of 3, session 4 of 4
 - **Keep.** Process evidence: the prompts, the outputs, and a verification record of each number, its re-run value and who re-ran it
 - **Data.** Public or anonymised data only, approved tools only
 
-#### [day1#eight-scenarios] Allowed, needs action, or a breach?
-
-*Test before adopting*
-
-| What the analyst did | Under the rules |
-| --- | --- |
-| Sent a board paper with an assisted summary and no word about it | Breach: no disclosure line |
-| Used the approved tool on public statistics; prompts and outputs kept | Allowed |
-| Tried a free chatbot found online on anonymised data | Breach: not an approved tool |
-| Ran the assistant's code and checked three numbers by hand; kept the run only | Needs action: keep prompts and a verification record |
-
-> **The test.** Two people apply the rules and reach one verdict.
-
 #### [day1#unaided-practice] An analyst never works without the assistant. Is that a problem?
 
-*One more case*
+*A missing rule*
 
 - Checking needs the skill the assistant replaces: who cannot do the work cannot see that a draft is wrong
 - So one more rule, unaided practice: one analysis a quarter without an assistant, reviewed like any other
@@ -540,6 +527,19 @@ Write what analysts must verify, disclose and keep as evidence when an assistant
 - [ ] Decide eight scenarios with your rules (7 min)
 - [ ] Cut the rules to one page (4 min)
 - [ ] ✱ Stretch: Add the unaided-practice rule: work each analyst still does without the assistant
+
+#### [day1#eight-scenarios] Allowed, needs action, or a breach?
+
+*Test before adopting*
+
+| What the analyst did | Under the rules |
+| --- | --- |
+| Sent a board paper with an assisted summary and no word about it | Breach: no disclosure line |
+| Used the approved tool on public statistics; prompts and outputs kept | Allowed |
+| Tried a free chatbot found online on anonymised data | Breach: not an approved tool |
+| Ran the assistant's code and checked three numbers by hand; kept the run only | Needs action: keep prompts and a verification record |
+
+> **The test.** Two people apply the rules and reach one verdict.
 
 #### [day1#wrap-up] Three things to keep
 
@@ -605,6 +605,7 @@ Course map: Day 2 of 3, session 1 of 4
 
 - The berth-allocation pilot: from month 13, ships book a slot at terminal T2
 - The director of marine operations wants it extended
+- The plan signed before the analysis: extend only if slot booking cuts waiting by at least 2 hours a call
 - Two reviewers work alone: you and the second reviewer, a senior analyst
 
 ```text
@@ -625,7 +626,53 @@ Severity says how much a finding matters. The unit's standard (S-5) writes the s
 - **2 · Major.** The size or the confidence of the result changes, not the decision
 - **1 · Minor.** Presentation: a label, a chart, a name
 
-#### [day2#six-flaws] How would you rate these six findings?
+#### [day2#alone-then-compare] Two reviewers, one analysis, four steps
+
+*The method*
+
+1. **1 · Alone** re-run, list findings, rate, without AI
+2. **2 · Compare** one table, both ratings side by side
+3. **3 · Discuss** gaps of two levels only
+4. **4 · Revise** the checklist sentence that allowed the gap: add an anchor, the rating this kind of finding always gets
+
+Done on a shared analysis, this is calibration: bringing reviewers to the same scale.
+
+#### [day2#kappa] Two reviewers agree on half of their ratings. Would you be content with that?
+
+*How much agreement?*
+
+- Two reviewers agree on some ratings by chance alone
+- Weighted kappa removes that part, and counts a gap of two as worse than a gap of one
+- 1 is perfect agreement; 0 is no better than chance
+
+Track it each quarter on a shared analysis.
+
+#### [day2#check-kappa] High agreement, low kappa: what happened?
+
+*Checkpoint*
+
+**Question:** Two reviewers rate 20 findings and agree on 16 of them, 80%. Their weighted kappa is 0.3. Which explanation fits?
+
+- A. The kappa was computed wrongly
+- B. Most findings were rated minor by both, so much of the agreement was expected by chance
+- C. Four disagreements are too many for any team
+- D. Twenty findings are too few to compute kappa
+
+#### [day2#lab-2-1] Two reviewers, one analysis
+
+Lab 2.1 · 25 min
+
+Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree.
+
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
+
+- [ ] Re-run and review alone (9 min)
+- [ ] Rate each finding by its effect on the decision (5 min)
+- [ ] Agreement table and weighted kappa (6 min)
+- [ ] Revise the checklist where you disagreed (5 min)
+- [ ] ✱ Stretch: Measure what each flaw does to the headline by fixing it alone
+
+#### [day2#six-flaws] Six findings, as the unit rates them
 
 *The reference review*
 
@@ -653,18 +700,7 @@ Effect of slot booking on waiting at T2, hours per call (Lab 2.1 stretch).
 
 > **Fix one flaw, re-run, look at the decision.** The plan signed before the analysis extends slot booking only if waiting falls by at least 2 hours. C1 alone takes the fall below that: the decision changes, so C1 is critical.
 
-#### [day2#alone-then-compare] Two reviewers, one analysis, four steps
-
-*The method*
-
-1. **1 · Alone** re-run, list findings, rate, without AI
-2. **2 · Compare** one table, both ratings side by side
-3. **3 · Discuss** gaps of two levels only
-4. **4 · Revise** the checklist sentence that allowed the gap
-
-Done on a shared analysis, this is calibration: bringing reviewers to the same scale.
-
-#### [day2#agreement-table] On which finding will the second reviewer differ most?
+#### [day2#agreement-table] On which finding did the second reviewer differ most?
 
 *Two reviewers*
 
@@ -677,19 +713,7 @@ Done on a shared analysis, this is calibration: bringing reviewers to the same s
 | P1 · mobile numbers | 3 | 1 | 2 |
 | m1 · minutes for hours | 1 | 1 | 0 |
 
-**Three of six agree.** The second reviewer rated P1 by its effect on the decision, which is none; by the standard, the output cannot leave the unit.
-
-#### [day2#kappa] Three of six ratings agree. Would you be content with that?
-
-*How much agreement?*
-
-- Two reviewers agree on some ratings by chance alone
-- Weighted kappa removes that part, and counts a gap of two as worse than a gap of one
-- 1 is perfect agreement; 0 is no better than chance
-
-**0.25** weighted kappa, six findings (Lab 2.1)
-
-Track it each quarter on a shared analysis.
+**Three of six agree.** The second reviewer rated P1 by its effect on the decision, which is none; by the standard, the output cannot leave the unit. Weighted kappa: **0.25**.
 
 #### [day2#disagreement-to-wording] Each big gap becomes a sentence in the checklist
 
@@ -697,31 +721,6 @@ Track it each quarter on a shared analysis.
 
 - **P1, before.** Is the output free of personal data, and is its classification marked?
 - **P1, after.** The same question, plus the anchor: a breach is critical whatever its effect on the decision, because the output cannot leave the unit.
-
-#### [day2#check-kappa] High agreement, low kappa: what happened?
-
-*Checkpoint*
-
-**Question:** Two reviewers rate 20 findings and agree on 16 of them, 80%. Their weighted kappa is 0.3. Which explanation fits?
-
-- A. The kappa was computed wrongly
-- B. Most findings were rated minor by both, so much of the agreement was expected by chance
-- C. Four disagreements are too many for any team
-- D. Twenty findings are too few to compute kappa
-
-#### [day2#lab-2-1] Two reviewers, one analysis
-
-Lab 2.1 · 25 min
-
-Review a seeded-flaw berth-delay analysis independently with a partner (AI-off), compare severity ratings in an agreement table, and revise the checklist where you disagree.
-
-[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-407/blob/main/labs/D2_1_calibrate_reviewers.ipynb)
-
-- [ ] Re-run and review alone (9 min)
-- [ ] Rate each finding by its effect on the decision (5 min)
-- [ ] Agreement table and weighted kappa (6 min)
-- [ ] Revise the checklist where you disagreed (5 min)
-- [ ] ✱ Stretch: Measure what each flaw does to the headline by fixing it alone
 
 ### Session 2: Verification capacity for assisted work
 
@@ -796,34 +795,7 @@ Those hours are its verification capacity.
 - **No.** It appears in novices and experts alike; training and instructions do not prevent it. It grows when other work competes for attention.
 - **What the head of unit changes.** The load and the signal: hours that fit the volume, and a monitor that shows when checks shrink.
 
-#### [day2#who-rushed] Who made the 39 short checks?
-
-*By analyst*
-
-| Analyst | Short checks |
-| --- | --- |
-| A11 | 12 |
-| A07 | 7 |
-| Eight others | 20 |
-
-- Every check A11 or A07 made in weeks 6 to 8 was a short one
-- Ask what they were asked to do that week before judging how they checked
-- The pattern goes into feedback (Session 3), the cause into the rule
-
-#### [day2#verification-rule] What would you stop checking in full?
-
-*The choice*
-
-- Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest
-- At most two model-code drafts a week
-
-| Hours needed in week | 5 | 6 | 7 | 8 |
-| --- | --- | --- | --- | --- |
-| Every draft in full | 19.7 | 18.4 | 22.1 | 16.2 |
-| **Under the rule**, drafts over the cap left out | 11.3 | 14.7 | 13.4 | 11.7 |
-| The rule without the cap | 15.8 | 14.7 | 17.9 | 11.7 |
-
-#### [day2#queue-not-shortcut] A week still needs more than 16 hours. What happens to the drafts?
+#### [day2#queue-not-shortcut] A week needs more than 16 hours. What happens to the drafts?
 
 *Over the hours*
 
@@ -857,6 +829,33 @@ From eight weeks of assisted drafts, compare verification demand with the 16 hou
 - [ ] A rule whose demand fits (8 min)
 - [ ] Write the rule and its monitor (5 min)
 - [ ] ✱ Stretch: Work out the backlog if nothing changes
+
+#### [day2#who-rushed] Who made the 39 short checks?
+
+*By analyst*
+
+| Analyst | Short checks |
+| --- | --- |
+| A11 | 12 |
+| A07 | 7 |
+| Eight others | 20 |
+
+- Every check A11 or A07 made in weeks 6 to 8 was a short one
+- Ask what they were asked to do that week before judging how they checked
+- The pattern goes into feedback (Session 3), the cause into the rule
+
+#### [day2#verification-rule] What would you stop checking in full?
+
+*The choice*
+
+- Nothing at level 2 and above; at level 1, one draft in four in full and a two-minute check of the rest
+- At most two model-code drafts a week
+
+| Hours needed in week | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- |
+| Every draft in full | 19.7 | 18.4 | 22.1 | 16.2 |
+| **Under the rule**, drafts over the cap left out | 11.3 | 14.7 | 13.4 | 11.7 |
+| The rule without the cap | 15.8 | 14.7 | 17.9 | 11.7 |
 
 ### Session 3: Feedback that builds skill
 
@@ -916,25 +915,7 @@ Course map: Day 2 of 3, session 3 of 4
 
 Scored 1 to 4 (synthetic, Lab 2.3). Inference: saying how sure the data lets you be.
 
-#### [day2#three-months] Three months, each with a goal and its evidence
-
-*The plan*
-
-| Month | Goal | Evidence |
-| --- | --- | --- |
-| 1 | A comparison group every time | Two analyses passed on the checklist's fair-comparison item |
-| 2 | Verify every assisted number before review | Three complete verification records |
-| 3 | State uncertainty, working unaided | An unaided analysis that passes level 2 review |
-
-> **One goal a month.** Its evidence is work a reviewer can check against the unit's own checklist.
-
-#### [day2#unaided-in-plan] "Without the assistant I am slower." What do you answer?
-
-*The third month*
-
-- You verify assisted work, and that skill is 1 of 4: you cannot check what you cannot do
-- So month 3 is unaided practice: the full analysis, no assistant, a normal review
-- Everyone does it once a quarter (rule U1), not only new analysts
+**The plan:** one goal a month, from the lowest skills. Its evidence is work a reviewer can check against the unit's own checklist.
 
 #### [day2#check-specific-note] Which note will change what she does next week?
 
@@ -960,6 +941,26 @@ Turn review findings on a new analyst's notebook into a feedback note that names
 - [ ] A three-month plan from the skills profile (8 min)
 - [ ] Check that every line is specific (3 min)
 - [ ] ✱ Stretch: Write the two-line summary for the analyst's file
+
+#### [day2#three-months] Three months, each with a goal and its evidence
+
+*The plan*
+
+| Month | Goal | Evidence |
+| --- | --- | --- |
+| 1 | A comparison group every time | Two analyses passed on the checklist's fair-comparison item |
+| 2 | Verify every assisted number before review | Three complete verification records |
+| 3 | State uncertainty, working unaided | An unaided analysis that passes level 2 review |
+
+> **In all three,** a reviewer can check the evidence.
+
+#### [day2#unaided-in-plan] "Without the assistant I am slower." What do you answer?
+
+*The third month*
+
+- You verify assisted work, and that skill is 1 of 4: you cannot check what you cannot do
+- So month 3 is unaided practice: the full analysis, no assistant, a normal review
+- Everyone does it once a quarter (rule U1), not only new analysts
 
 ### Session 4: Review capacity and mentoring
 
@@ -1004,29 +1005,13 @@ Course map: Day 2 of 3, session 4 of 4
 - **Defer.** Move a level 3 analysis whose decision can wait to the next quarter, with the sponsor's agreement.
 - **Never.** Lower the level to fit the rota. The level comes from the risk, not the hours.
 
-#### [day2#the-rota] Every rule is kept. Which senior has hours left?
-
-*The rota*
-
-| Item | Value |
-| --- | --- |
-| A01 (senior) | 60 of 60 h |
-| A02 (senior) | 50 of 50 h |
-| A03 (senior) | 34 of 40 h |
-| A04 (mid) | 32 of 70 h |
-| A05 (mid) | 32 of 70 h |
-
-Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.
-
-#### [day2#mentoring-pairs] Juniors watch a mentor's reviews before they review
+#### [day2#mentor-rule] How does a junior learn to review?
 
 *Mentoring*
 
-- Juniors do not review alone, but they watch reviews from their first month
+- Juniors do not review alone, but they shadow a mentor, watching the mentor's reviews from their first month
 - One junior per mentor; the mentor reviews some of the junior's work when the rota allows
-- A10 with A01; A11 with A04; A12 with A05
-
-- **A trade-off to state.** A01 has no hours left and mentors A10, the new analyst. Either the shadowing fits inside A01's reviews, or one of those reviews moves.
+- Shadowing books no hours, so look at the mentor's load before you pair
 
 #### [day2#check-shortfall] Senior hours run short: what do you do?
 
@@ -1052,6 +1037,30 @@ Plan a quarter's review load and pairings for a team of twelve: assign 40 planne
 - [ ] Find the overload and the shortfall (6 min)
 - [ ] Pair the juniors with mentors (5 min)
 - [ ] ✱ Stretch: Choose which mid-level analyst trains as a level 3 reviewer, and how
+
+#### [day2#the-rota] Every rule is kept. Which senior has hours left?
+
+*The rota*
+
+| Item | Value |
+| --- | --- |
+| A01 (senior) | 60 of 60 h |
+| A02 (senior) | 50 of 50 h |
+| A03 (senior) | 34 of 40 h |
+| A04 (mid) | 32 of 70 h |
+| A05 (mid) | 32 of 70 h |
+
+Review load from the reference rota of Lab 2.4; five co-signed level 3 reviews.
+
+#### [day2#mentoring-pairs] Three pairs: what does the first one cost?
+
+*Mentoring*
+
+- A10 with A01
+- A11 with A04
+- A12 with A05
+
+- **A trade-off to state.** A01 has no hours left and mentors A10, the new analyst. Either the shadowing fits inside A01's reviews, or one of those reviews moves.
 
 #### [day2#wrap-up] Three things to keep
 
@@ -1159,17 +1168,6 @@ Course map: Day 3 of 3, session 1 of 4
 - **Do not.** Promise the same scope in fewer days. The day that disappears is the review.
 - **Do.** Go back to the options: B fits four days and answers the feeder question. Diversions move to the next board.
 
-#### [day3#scope-record] A scope agreement records what the work covers and what it does not
-
-*Write it down*
-
-| Field | Recorded |
-| --- | --- |
-| Decision | Whether to extend slot booking to all four terminals next quarter |
-| In scope | Q-a, Q-b · 4.0 of 4 working days |
-| Out of scope | Q-c and Q-e for the following board; Q-d not before a decision to extend |
-| After the change | Option B: answers the feeder question; diversions move |
-
 #### [day3#observer] Five criteria, each scored 0 to 2
 
 *The observer*
@@ -1208,6 +1206,17 @@ Role-play the director of marine operations, who wants the berth-allocation resu
 - [ ] The observer's score (3 min)
 - [ ] ✱ Stretch: Play the sponsor for a peer, with the role card
 
+#### [day3#scope-record] A scope agreement records what the work covers and what it does not
+
+*Write it down*
+
+| Field | Recorded |
+| --- | --- |
+| Decision | Whether to extend slot booking to all four terminals next quarter |
+| In scope | Q-a, Q-b · 4.0 of 4 working days |
+| Out of scope | Q-c and Q-e for the following board; Q-d not before a decision to extend |
+| After the change | Option B: answers the feeder question; diversions move |
+
 ### Session 2: Agreed definitions and new methods
 
 #### [day3#s2] Agreed definitions and new methods
@@ -1231,18 +1240,6 @@ Course map: Day 3 of 3, session 2 of 4
 
 > **Same data, same name.** Each team's figure is right by its own rule; the board sees two numbers and trusts neither.
 
-#### [day3#where-they-part] In which months do the two figures part, and by how much?
-
-*Month by month*
-
-| Month | Marine operations | Commercial affairs | Gap (hours) |
-| --- | --- | --- | --- |
-| 1, 2 and 5 to 12 | 12.9 to 13.9 hours, both teams | 0.10 to 0.41 |  |
-| 3, storms | 16.82 | 13.56 | 3.26 |
-| 4, storms | 17.37 | 13.55 | 3.82 |
-
-> **What goes wrong.** The definitions part exactly when the board asks about waiting.
-
 #### [day3#definition-recall] What must a definition state so that anyone computes the same figure?
 
 *One definition*
@@ -1251,24 +1248,11 @@ Course map: Day 3 of 3, session 2 of 4
 
 - **The head of unit's part.** Bring two teams that disagree to one definition, and have both sign it.
 
-#### [day3#definition-card] One definition, with the disputed choices written down
-
-*The card both teams sign*
-
-| Field | Berth waiting per call, version 1.0 |
-| --- | --- |
-| Population | Every call at the four terminals, weather closures included |
-| Start and end | Arrival at the anchorage to first line ashore |
-| Diverted calls | Counted at 24 hours, and counted separately |
-| Exclusions | None; the share of calls in weather closures on a second line |
-| Owner | Director of marine operations |
-| Signed by | Both domain teams and the head of the analytics unit |
-
 #### [day3#owner-not-unit] The head of unit brokers; the owner decides
 
 *Two teams, one card*
 
-- Show both teams where their figures part: the storm months
+- Show both teams the months where their figures part
 - The owner decides; the unit computes the figure and takes no side
 - A meaning the owner does not adopt becomes a second figure with its own name
 
@@ -1308,17 +1292,6 @@ U.erlang_wait(5, 0.15, 20)    #  2.36 h
 
 - **The reply.** "At T2 vessels book a slot, and most arrive within a few hours of it; about one in five misses its slot."
 
-#### [day3#assumption-breaks] What does a fifth berth save when arrivals are booked?
-
-*After the review*
-
-| Mean wait (hours) | 4 berths | 5 berths | Saved |
-| --- | --- | --- | --- |
-| Formula: random arrivals | 10.19 | 2.36 | 7.83 |
-| Simulated: booked slots, steadier berth times | 2.59 | 0.44 | 2.15 |
-
-> **The decision.** Use the formula only where arrivals are random. For T2, simulate the booking schedule.
-
 #### [day3#check-new-method] The method passed its test
 
 *Checkpoint*
@@ -1343,6 +1316,42 @@ Compute last year's berth waiting under the two teams' definitions, write the de
 - [ ] Test the new method on a known answer (8 min)
 - [ ] Plan the early expert review (5 min)
 - [ ] ✱ Stretch: Write the quality statement line that names the KPI's version
+
+#### [day3#where-they-part] In which months do the two figures part, and by how much?
+
+*Month by month*
+
+| Month | Marine operations | Commercial affairs | Gap (hours) |
+| --- | --- | --- | --- |
+| 1, 2 and 5 to 12 | 12.9 to 13.9 hours, both teams | 0.10 to 0.41 |  |
+| 3, storms | 16.82 | 13.56 | 3.26 |
+| 4, storms | 17.37 | 13.55 | 3.82 |
+
+> **What goes wrong.** The definitions part exactly when the board asks about waiting.
+
+#### [day3#definition-card] One definition, with the disputed choices written down
+
+*The card both teams sign*
+
+| Field | Berth waiting per call, version 1.0 |
+| --- | --- |
+| Population | Every call at the four terminals, weather closures included |
+| Start and end | Arrival at the anchorage to first line ashore |
+| Diverted calls | Counted at 24 hours, and counted separately |
+| Exclusions | None; the share of calls in weather closures on a second line |
+| Owner | Director of marine operations |
+| Signed by | Both domain teams and the head of the analytics unit |
+
+#### [day3#assumption-breaks] What does a fifth berth save when arrivals are booked?
+
+*After the review*
+
+| Mean wait (hours) | 4 berths | 5 berths | Saved |
+| --- | --- | --- | --- |
+| Formula: random arrivals | 10.19 | 2.36 | 7.83 |
+| Simulated: booked slots, steadier berth times | 2.59 | 0.44 | 2.15 |
+
+> **The decision.** Use the formula only where arrivals are random. For T2, simulate the booking schedule.
 
 ### Session 3: Pressure on a finding
 
@@ -1390,16 +1399,6 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 - 33 of the 35 diverted T2 calls after the change were feeders
 - The analysis plan, written and signed before the analysis, sets a limit for each vessel type
 
-#### [day3#three-options] Remove, keep, or keep with context
-
-*Options*
-
-| Option | What it does |
-| --- | --- |
-| Remove the table | The board may extend a scheme that adds hours of waiting for local lines; the signed plan's rule is not applied |
-| Keep it as it is | The plan's rule is applied; the commercial team may feel ambushed |
-| Keep it with context | State the feeder share of calls and revenue; invite the commercial team's plan for the feeder slots |
-
 #### [day3#decision-record] Record the decision the same day, with its reasons and references
 
 *The record*
@@ -1410,14 +1409,14 @@ U.subgroup_did(exclude="feeder")   # -2.88 h
 
 - **SDAIA AI Ethics Principles.** Fairness · Transparency & Explainability · Accountability & Responsibility
 
-#### [day3#the-reply] Keep the relationship and the finding
+#### [day3#the-reply] A reply in four parts, with the decision second
 
 *The reply*
 
 1. **Acknowledge** the concern, in the sender's words
-2. **Decide** the table stays
-3. **Why** the signed plan, the size
-4. **Offer** context and the commercial team's plan
+2. **Decide** what happens to the table, in one sentence
+3. **Why** what you checked, and what was signed
+4. **Offer** something the sender can add
 
 #### [day3#check-pressure] A senior asks to remove an unfavourable subgroup
 
@@ -1443,6 +1442,16 @@ Handle a scripted request to drop an unfavourable subgroup (feeder vessels) from
 - [ ] Decide and write the decision record (8 min)
 - [ ] Draft the reply (6 min)
 - [ ] ✱ Stretch: Write the escalation note for a repeated request
+
+#### [day3#three-options] Remove, keep, or keep with context
+
+*Options*
+
+| Option | What it does |
+| --- | --- |
+| Remove the table | The board may extend a scheme that adds hours of waiting for local lines; the signed plan's rule is not applied |
+| Keep it as it is | The plan's rule is applied; the commercial team may feel ambushed |
+| Keep it with context | State the feeder share of calls and revenue; invite the commercial team's plan for the feeder slots |
 
 ### Session 4: Reporting quality and correcting errors
 
@@ -1478,37 +1487,18 @@ Course map: Day 3 of 3, session 4 of 4
 
 A board can weigh a range against a threshold. It cannot weigh "some uncertainty".
 
-#### [day3#q2-error] Q2 dwell was released as 4.07 days; it is 4.32
-
-*After release*
-
-**1,080** rows loaded twice, weeks 5 and 6
-
-- A colleague found it by re-running the figure
-- The terminal system re-sent two weeks; the load accepted them
-- The duplicated weeks had short dwell, so the mean was understated
-- The figure went to the board and to the ministry's indicator team
-
 #### [day3#correction-notice] A correction notice tells readers that a released figure was wrong. What goes in it?
 
 *The notice*
 
 - Released and corrected values, side by side
-- The cause in the process, not the person: a load that accepted duplicates, a check that did not exist
-- Decisions affected: quoted in the storage-fee discussion; no fee changed on it
-- The change: a duplicate check on every extract, now in the checklist at every level
+- The cause in the process, not the person
+- Decisions affected, or a line saying none was
+- What changes, so that the next error of this kind is caught
 
 > **S-10.** Every reader of the figure is told, within five working days of finding the error.
 
-#### [day3#who-first] Readers of the note, the ministry team, the board secretary: who hears first?
-
-*Order matters*
-
-1. **1 · Board secretary** the paper of record quoted it
-2. **2 · Ministry team** it went into a national indicator
-3. **3 · Note readers** internal readers
-
-**Tell the people who acted on the figure before the people who read it.**
+**For the lab.** The Q2 dwell figure was wrong. It went to the board, the quarterly note and the ministry's indicator team, and was quoted in the storage-fee discussion; no fee changed on it.
 
 #### [day3#check-correction] The corrected figure is better news
 
@@ -1534,6 +1524,27 @@ Draft a board-paper quality statement for the pilot evaluation (what was checked
 - [ ] Write the correction notice (7 min)
 - [ ] Check both against the standard (3 min)
 - [ ] ✱ Stretch: Decide who is told of the correction, and in which order
+
+#### [day3#q2-error] Q2 dwell was released as 4.07 days; it is 4.32
+
+*After release*
+
+**1,080** rows loaded twice, weeks 5 and 6
+
+- A colleague found it by re-running the figure
+- The terminal system re-sent two weeks; the load accepted them
+- The duplicated weeks had short dwell, so the mean was understated
+- The change: a duplicate check on every extract, now in the checklist at every level
+
+#### [day3#who-first] Readers of the note, the ministry team, the board secretary: who hears first?
+
+*Order matters*
+
+1. **1 · Board secretary** the paper of record quoted it
+2. **2 · Ministry team** it went into a national indicator
+3. **3 · Note readers** internal readers
+
+**Tell the people who acted on the figure before the people who read it.**
 
 #### [day3#wrap-up] Three things to keep
 
@@ -1565,7 +1576,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 
 *Capstone day*
 
-- **The brief and your questions**: the case, your own variant, the rubric and the meeting
+- **The brief and your questions**: the case, the rubric and the meeting
 - **Build and publish the pack**: standard, review report, scope and definition agreement and quality statement, in a public repository by the deadline
 - **Chaired review meetings**: each with a role-played analyst and sponsor, observed
 - **Review and closing**: what the room learned, the follow-up task
@@ -1591,13 +1602,13 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 - **agreement.md.** The decision, what is in and out of scope by the board date, and the signed definition of a night short of pilots
 - **quality_statement.md.** For the board, at most 160 words, with uncertainty as a number
 
-#### [capstone#own-variant] Each participant assures a variant of the staffing analysis of their own
+#### [capstone#own-variant] The answer key is public: what earns the marks?
 
-*Your own case*
+*One analysis for everyone*
 
-- The repository holds one version, for practice
-- The trainer gives you your own variant this morning, with its own data and flaws
-- Your review report is matched against your variant's key
+- Everyone assures the same practice analysis, and its key is in the course repository
+- A bare list of the flaws earns no marks
+- Marks go to the **evidence** you produce, the **ranking** by effect on the decision, and your **defence** in the meeting
 
 - **As in Lab 2.1.** The same severity scale, the same method: re-run first, then rate by what each finding does to the decision.
 
@@ -1608,7 +1619,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 | Item | Value |
 | --- | --- |
 | Standard applied and roles | 20% |
-| Review findings ranked by effect | 30% |
+| Review findings: evidence and ranking | 30% |
 | Scope and definition agreement | 20% |
 | Board quality statement | 20% |
 | Clarity | 10% |
@@ -1684,7 +1695,7 @@ Open the public link in a private window. Are the four documents there, and coul
 *After the meetings*
 
 - **The clearest pack.** Whose quality statement could the board read without a question?
-- **The flaw most missed.** Which seeded flaw went unrated or rated low most often?
+- **The weakest evidence.** Which finding most often came without a number, or with a rating too low?
 - **The best chairing.** Who held a finding under pressure and still left the sponsor with a way forward?
 
 #### [capstone#what-next] The follow-up task, and what comes next

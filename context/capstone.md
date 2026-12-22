@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "capstone"
 day: 4
 language: "en"
@@ -27,7 +27,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 
 *Capstone day*
 
-- **The brief and your questions**: the case, your own variant, the rubric and the meeting
+- **The brief and your questions**: the case, the rubric and the meeting
 - **Build and publish the pack**: standard, review report, scope and definition agreement and quality statement, in a public repository by the deadline
 - **Chaired review meetings**: each with a role-played analyst and sponsor, observed
 - **Review and closing**: what the room learned, the follow-up task
@@ -53,13 +53,13 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 - **agreement.md.** The decision, what is in and out of scope by the board date, and the signed definition of a night short of pilots
 - **quality_statement.md.** For the board, at most 160 words, with uncertainty as a number
 
-#### [capstone#own-variant] Each participant assures a variant of the staffing analysis of their own
+#### [capstone#own-variant] The answer key is public: what earns the marks?
 
-*Your own case*
+*One analysis for everyone*
 
-- The repository holds one version, for practice
-- The trainer gives you your own variant this morning, with its own data and flaws
-- Your review report is matched against your variant's key
+- Everyone assures the same practice analysis, and its key is in the course repository
+- A bare list of the flaws earns no marks
+- Marks go to the **evidence** you produce, the **ranking** by effect on the decision, and your **defence** in the meeting
 
 - **As in Lab 2.1.** The same severity scale, the same method: re-run first, then rate by what each finding does to the decision.
 
@@ -70,7 +70,7 @@ Data Science Track · 3 teaching days + capstone day · DS-407
 | Item | Value |
 | --- | --- |
 | Standard applied and roles | 20% |
-| Review findings ranked by effect | 30% |
+| Review findings: evidence and ranking | 30% |
 | Scope and definition agreement | 20% |
 | Board quality statement | 20% |
 | Clarity | 10% |
@@ -146,7 +146,7 @@ Open the public link in a private window. Are the four documents there, and coul
 *After the meetings*
 
 - **The clearest pack.** Whose quality statement could the board read without a question?
-- **The flaw most missed.** Which seeded flaw went unrated or rated low most often?
+- **The weakest evidence.** Which finding most often came without a number, or with a rating too low?
 - **The best chairing.** Who held a finding under pressure and still left the sponsor with a way forward?
 
 #### [capstone#what-next] The follow-up task, and what comes next
