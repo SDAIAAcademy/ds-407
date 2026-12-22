@@ -96,9 +96,10 @@ change in one section leaves the others as they are). The numbers below are thos
 - Stretch, who is told: the board secretary (the paper of record), then the ministry indicator team, then the readers
   of the quarterly note. The slide `who-first` of Day 3 gives the same order.
 
-## Capstone (`capstone/data/`, practice version)
+## Capstone (`capstone/data/`, the practice analysis)
 - `staffing.py` divides the mean of 10.7 night jobs by 3 jobs a pilot and recommends 4 pilots in place of 6.
 - Planted: the mean in place of the busy nights (95th percentile 18 jobs); the tanker season (nights 150 to 210,
   mean 15.4 jobs) averaged away; "3 jobs a pilot" with no regard to job hours (mean 2.7 hours a job); a safety use
-  that needs level 4; no decision rule and no uncertainty. The assessed variants are the trainer's and are not
-  published.
+  that needs level 4; no decision rule and no uncertainty.
+- Everyone is assessed on this analysis, and this key is public. Mark the evidence behind each finding, the ranking by
+  effect on the decision and the defence in the meeting. A bare list of these flaws earns no marks.

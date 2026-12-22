@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-22)
+
+No outcome, slide id, checkpoint key, practice question, lab or figure changed.
+
+- Day 2, session 1: the results of Lab 2.1 now come after the lab. `six-flaws`, `fix-one-at-a-time`, `agreement-table` and `disagreement-to-wording` follow it. `kappa` stays before it and explains the measure without the lab's result; the 0.25 is now on `agreement-table`. The notes follow the new order, and the note of `the-draft` no longer names a finding.
+- Capstone: the course promised each participant a private version of the analysis with a private key, and none exists. Everyone is now assessed on the supplied practice analysis, and the text says that its key is public. The marks go to the evidence, the ranking and the defence, not to the bare list of flaws. The second criterion of the rubric is now called "Review findings: evidence and ranking"; its 30 points, and all other points, are unchanged. Changed in the README, the capstone brief, the answer key and the slides (`own-variant`, `rubric`, `review` and notes).
+
 ## 2027.4.0 (2026-12-20)
 
 The course promises only what it has, and one stored answer is corrected. No topic, outcome or answer key of a question changes.

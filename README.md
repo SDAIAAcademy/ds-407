@@ -69,7 +69,7 @@ A quality-assurance pack for one high-risk analysis (applied standard, review re
 
 **Submission:** A public GitHub repository link holding the pack (the applied standard, the review report, the scope and definition agreement and the board quality statement) with its commit history; then a fifteen-minute review meeting the participant chairs with a role-played analyst and sponsor, observed against a rubric.
 
-The brief and the practice version of the analysis are in [`labs/capstone/`](labs/capstone/README.md). The capstone pack is 60% of the assessment and the chaired meeting 40%; passing is 70% overall and at least 60% on each component.
+The brief and the practice analysis are in [`labs/capstone/`](labs/capstone/README.md). Everyone is assessed on this analysis. Its answer key is public (`labs/solutions/answer_key.md`), so the marks go to the evidence, the ranking of the findings and the defence in the meeting, not to the bare list of flaws. The capstone pack is 60% of the assessment and the chaired meeting 40%; passing is 70% overall and at least 60% on each component.
 
 ## How the course runs
 

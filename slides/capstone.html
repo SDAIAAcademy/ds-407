@@ -1,12 +1,12 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Capstone day. Check two things before the room fills: each participant's own variant of the night pilot staffing analysis, prepared outside the repository and never published, and two role players (analyst and sponsor), briefed from the slide "The meeting" and its notes.</p></aside>
+  <aside class="notes"><p>Capstone day. Before the room fills, check that two role players (analyst and sponsor) are ready, briefed from the slide "The meeting" and its notes.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-label="Agenda">
   <div class="kicker">Capstone day</div>
   <h2>Ask your questions, build the pack, then chair the meeting</h2>
   <div class="agenda">
-    <div class="item now"><div><b>The brief and your questions</b><small>the case, your own variant, the rubric and the meeting</small></div></div>
+    <div class="item now"><div><b>The brief and your questions</b><small>the case, the rubric and the meeting</small></div></div>
     <div class="item"><div><b>Build and publish the pack</b><small>standard, review report, scope and definition agreement and quality statement, in a public repository by the deadline</small></div></div>
     <div class="item"><div><b>Chaired review meetings</b><small>each with a role-played analyst and sponsor, observed</small></div></div>
     <div class="item"><div><b>Review and closing</b><small>what the room learned, the follow-up task</small></div></div>
@@ -28,7 +28,7 @@
       <li>A safety use: pilot numbers decide whether ships wait for a pilot at night</li>
     </ul>
   </div>
-  <aside class="notes"><p>Read the two messages aloud, then give the room five minutes with the two files.</p><p>This is the practice version, also in <code>labs/capstone/README.md</code>. Do not help participants find the flaws: the review is assessed. Answer questions as the director or the analyst would, in a sentence, and only what they would know.</p></aside>
+  <aside class="notes"><p>Read the two messages aloud, then give the room five minutes with the two files.</p><p>The brief is also in <code>labs/capstone/README.md</code>. Everyone is assessed on this one analysis. Its key is public, so do not guard the list of flaws; ask for the evidence behind each finding instead. Answer questions as the director or the analyst would, in a sentence, and only what they would know.</p></aside>
 </section>
 
 <section class="slide" id="hand-in" data-label="What you hand in" data-lo="LO1 LO2 LO5">
@@ -43,18 +43,18 @@
   <aside class="notes"><p>Press 1: the standard and the review. Press 2: the agreement. Press 3: the quality statement.</p><p>An assistant is allowed in the pack: the README says where it was used and the prompts are kept in the repository, the rules of Lab 1.4 applied to themselves. Read the commit history before the meeting: a pack that arrives in one commit is a question for the meeting.</p></aside>
 </section>
 
-<section class="slide" id="own-variant" data-label="Your variant" data-lo="LO2">
-  <div class="kicker">Your own case</div>
-  <h2>Each participant assures a variant of the staffing analysis of their own</h2>
+<section class="slide" id="own-variant" data-label="One analysis" data-lo="LO2">
+  <div class="kicker">One analysis for everyone</div>
+  <h2>The answer key is public: what earns the marks?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The repository holds one version, for practice</li>
-      <li class="frag" data-frag="a">The trainer gives you your own variant this morning, with its own data and flaws</li>
-      <li class="frag" data-frag="b">Your review report is matched against your variant's key</li>
+      <li>Everyone assures the same practice analysis, and its key is in the course repository</li>
+      <li class="frag" data-frag="a">A bare list of the flaws earns no marks</li>
+      <li class="frag" data-frag="b">Marks go to the <b>evidence</b> you produce, the <b>ranking</b> by effect on the decision, and your <b>defence</b> in the meeting</li>
     </ul>
     <div class="card c-purple frag" data-frag="c"><h4>As in Lab 2.1</h4><p class="small mb0">The same severity scale, the same method: re-run first, then rate by what each finding does to the decision.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: the variant. Press 2: how it is marked. Press 3: the method they know from Day 2.</p><p>Variants and keys are prepared by the trainer outside the repository; the practice version's flaws are in the answer key and must not be used for assessment. Hand the variants out as files, one per participant, and record who had which.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: what does not count. Press 2: what does. Press 3: the method they know from Day 2.</p><p>The key is in <code>labs/solutions/answer_key.md</code>, and participants may read it. A finding counts when the review report shows the run, the number or the line of code behind it, and says what it does to the decision. In the meeting, the analyst asks for that evidence.</p></aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric" data-lo="LO1 LO2 LO5">
@@ -62,12 +62,12 @@
   <h2>Five criteria, 100 points</h2>
   <div class="bars">
     <div class="row"><span>Standard applied and roles</span><div class="bar c-teal" style="--w:67%"></div><span class="val">20%</span></div>
-    <div class="row"><span>Review findings ranked by effect</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">30%</span></div>
+    <div class="row"><span>Review findings: evidence and ranking</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">30%</span></div>
     <div class="row"><span>Scope and definition agreement</span><div class="bar c-purple" style="--w:67%"></div><span class="val">20%</span></div>
     <div class="row"><span>Board quality statement</span><div class="bar c-coral" style="--w:67%"></div><span class="val">20%</span></div>
     <div class="row"><span>Clarity</span><div class="bar c-amber" style="--w:33%"></div><span class="val">10%</span></div>
   </div>
-  <aside class="notes"><p>Full marks, one example each: the safety escalator applied, so level 4 with a second reviewer; the finding that flips the decision listed first (the mean in place of the busy nights); a scope that fits the board date and a definition of a night short of pilots that the variant's data can compute, owned by marine operations and signed; a statement with a range and the disclosure line; documents a board secretary could read without the analyst present.</p></aside>
+  <aside class="notes"><p>Full marks, one example each: the safety escalator applied, so level 4 with a second reviewer; each finding with the run or the number behind it, and the one that flips the decision first (the mean in place of the busy nights); a scope that fits the board date and a definition of a night short of pilots that the data can compute, owned by marine operations and signed; a statement with a range and the disclosure line; documents a board secretary could read without the analyst present.</p></aside>
 </section>
 
 <section class="slide" id="weights" data-label="How the result is made">
@@ -159,7 +159,7 @@
   <h2>What the room learned</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The clearest pack</h4><p class="small mb0">Whose quality statement could the board read without a question?</p></div>
-    <div class="card c-coral"><h4>The flaw most missed</h4><p class="small mb0">Which seeded flaw went unrated or rated low most often?</p></div>
+    <div class="card c-coral"><h4>The weakest evidence</h4><p class="small mb0">Which finding most often came without a number, or with a rating too low?</p></div>
     <div class="card c-purple"><h4>The best chairing</h4><p class="small mb0">Who held a finding under pressure and still left the sponsor with a way forward?</p></div>
   </div>
   <aside class="notes"><p>Fill these in from the scoring sheets during the last changeover. Name participants for strengths; keep gaps anonymous.</p></aside>
