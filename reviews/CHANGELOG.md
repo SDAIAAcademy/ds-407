@@ -5,6 +5,10 @@
 No outcome, slide id, checkpoint key, practice question, lab or figure changed.
 
 - Day 2, session 1: the results of Lab 2.1 now come after the lab. `six-flaws`, `fix-one-at-a-time`, `agreement-table` and `disagreement-to-wording` follow it. `kappa` stays before it and explains the measure without the lab's result; the 0.25 is now on `agreement-table`. The notes follow the new order, and the note of `the-draft` no longer names a finding.
+- All three days: other slides that gave the finished answer to a lab task now follow their lab, in the same order as before. The notes follow the new order.
+  - Day 1: `rank-by-payback`, `not-every-step` (Lab 1.2); `hours-not-counts`, `rerun-cost` (1.3); `eight-scenarios` (1.4).
+  - Day 2: `who-rushed`, `verification-rule` (2.2); `three-months`, `unaided-in-plan` (2.3); `the-rota`, `mentoring-pairs` (2.4).
+  - Day 3: `scope-record` (3.1); `where-they-part`, `definition-card`, `assumption-breaks` (3.2); `three-options` (3.3); `who-first` (3.4).
 - Capstone: the course promised each participant a private version of the analysis with a private key, and none exists. Everyone is now assessed on the supplied practice analysis, and the text says that its key is public. The marks go to the evidence, the ranking and the defence, not to the bare list of flaws. The second criterion of the rubric is now called "Review findings: evidence and ranking"; its 30 points, and all other points, are unchanged. Changed in the README, the capstone brief, the answer key and the slides (`own-variant`, `rubric`, `review` and notes).
 
 ## 2027.4.0 (2026-12-20)

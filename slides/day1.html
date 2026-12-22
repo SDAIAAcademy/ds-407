@@ -185,33 +185,6 @@
   <aside class="notes"><p>Press 1: time. Press 2: errors. Ask: "Which number on these two cards would be hardest to find in your own unit?" Usually the cost of one error: use the rework hours in the error log, and a judgement for errors that reached a decision. Press 3: payback, which puts both costs against the cost to automate.</p><p>The hour rate and the costs per error are invented for the case. The UK government's Analysis Function gives the same advice in its strategy for reproducible pipelines: remove manual steps, and analysis becomes cheaper and more reliable.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
 </section>
 
-<section class="slide" id="rank-by-payback" data-lo="LO1">
-  <div class="kicker">The ranking</div>
-  <h2>Which step would you automate first?</h2>
-  <table class="t small">
-    <tr><th>Step</th><th>Time (SAR)</th><th>Errors (SAR)</th><th>To automate (SAR)</th><th>Payback (months)</th></tr>
-    <tr><td>M1 drop transshipment by hand</td><td>1,200</td><td>18,000</td><td>1,800</td><td class="frag" data-frag="a">1.1</td></tr>
-    <tr><td>M2 copy four terminal sheets</td><td>6,500</td><td>4,500</td><td>3,000</td><td class="frag" data-frag="a">3.3</td></tr>
-    <tr><td>M3 retype tariff totals</td><td>600</td><td>12,000</td><td>1,500</td><td class="frag" data-frag="a">1.4</td></tr>
-    <tr><td>M7 filter dates by hand</td><td>600</td><td>6,000</td><td>900</td><td class="frag" data-frag="a">1.6</td></tr>
-    <tr><td>M8 match files by vessel name</td><td>1,800</td><td>8,000</td><td>12,000</td><td class="frag" data-frag="a">14.7</td></tr>
-  </table>
-  <p class="mt-s frag" data-frag="b"><b>M2 takes the most time; M1 pays back first.</b></p>
-  <aside class="notes"><p>Ask the heading and take a show of hands; most rooms pick M2, the step that takes the most time. Give pairs a minute to compute one payback. Press 1: the five paybacks. Press 2: the conclusion.</p><p>Five of the eight steps, from the Lab 1.2 solution run, in the order of their numbers. M2 runs every week and takes 22 hours a year, but its errors are cheap. M1 runs monthly, and its errors reached released figures.</p></aside>
-</section>
-
-<section class="slide" id="not-every-step" data-lo="LO1">
-  <div class="kicker">The slow ones</div>
-  <h2>What do you do with a step that pays back slowly?</h2>
-  <div class="cols cols-2">
-    <div class="card c-cyan"><h4>M8 · match files by vessel name</h4><p class="small mb0">40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.</p></div>
-    <div class="card c-cyan"><h4>M6 · annual chart labels</h4><p class="small mb0">Once a year, two hours. Payback 16 months.</p></div>
-  </div>
-  <div class="callout note mt frag"><b>The limit is one year.</b> Both steps stay manual.</div>
-  <div class="callout tip mt frag"><b>With a written check.</b> A second person compares the matched count, or the labels, before release.</div>
-  <aside class="notes"><p>Ask the heading: automate anyway, leave it alone, or something else? Press 1: the limit. Press 2: a step stays manual only with a written check.</p><p>The threshold of one year is the unit's standard (S-11 in the reference standard). Some units choose six months; the point is that the threshold is written down, so the choice is the same next year. The Analysis Function's minimum pipeline also allows a manual step only when it is documented.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
-</section>
-
 <section class="slide" id="one-filter" data-lo="LO1">
   <div class="kicker">Automating M1</div>
   <h2>Step M1, by hand and then in code</h2>
@@ -286,7 +259,34 @@ dwell = (imports.groupby("month")
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
-  <aside class="notes"><p>Task 2 is the long one: insist that payback uses both costs. The check of task 3 fails if a participant filters on "not export"; that is the point of the parallel run. Stretch: the second step and why not M2.</p></aside>
+  <aside class="notes"><p>Task 2 is the long one: insist that payback uses both costs. The check of task 3 fails if a participant filters on "not export"; that is the point of the parallel run. Stretch: the second step and why not M2. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="rank-by-payback" data-lo="LO1">
+  <div class="kicker">The ranking</div>
+  <h2>Which step would you automate first?</h2>
+  <table class="t small">
+    <tr><th>Step</th><th>Time (SAR)</th><th>Errors (SAR)</th><th>To automate (SAR)</th><th>Payback (months)</th></tr>
+    <tr><td>M1 drop transshipment by hand</td><td>1,200</td><td>18,000</td><td>1,800</td><td class="frag" data-frag="a">1.1</td></tr>
+    <tr><td>M2 copy four terminal sheets</td><td>6,500</td><td>4,500</td><td>3,000</td><td class="frag" data-frag="a">3.3</td></tr>
+    <tr><td>M3 retype tariff totals</td><td>600</td><td>12,000</td><td>1,500</td><td class="frag" data-frag="a">1.4</td></tr>
+    <tr><td>M7 filter dates by hand</td><td>600</td><td>6,000</td><td>900</td><td class="frag" data-frag="a">1.6</td></tr>
+    <tr><td>M8 match files by vessel name</td><td>1,800</td><td>8,000</td><td>12,000</td><td class="frag" data-frag="a">14.7</td></tr>
+  </table>
+  <p class="mt-s frag" data-frag="b"><b>M2 takes the most time; M1 pays back first.</b></p>
+  <aside class="notes"><p>The ranking of Lab 1.2, task 2. Ask who expected M2, the step that takes the most time, to come first. Press 1: the five paybacks. Press 2: the conclusion.</p><p>Five of the eight steps, from the Lab 1.2 solution run, in the order of their numbers. M2 runs every week and takes 22 hours a year, but its errors are cheap. M1 runs monthly, and its errors reached released figures.</p></aside>
+</section>
+
+<section class="slide" id="not-every-step" data-lo="LO1">
+  <div class="kicker">The slow ones</div>
+  <h2>What do you do with a step that pays back slowly?</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>M8 · match files by vessel name</h4><p class="small mb0">40 hours to automate, because names are spelled differently in the two files. Payback 14.7 months.</p></div>
+    <div class="card c-cyan"><h4>M6 · annual chart labels</h4><p class="small mb0">Once a year, two hours. Payback 16 months.</p></div>
+  </div>
+  <div class="callout note mt frag"><b>The limit is one year.</b> Both steps stay manual.</div>
+  <div class="callout tip mt frag"><b>With a written check.</b> A second person compares the matched count, or the labels, before release.</div>
+  <aside class="notes"><p>Ask the heading: automate anyway, leave it alone, or something else? Press 1: the limit. Press 2: a step stays manual only with a written check.</p><p>The threshold of one year is the unit's standard (S-11 in the reference standard). Some units choose six months; the point is that the threshold is written down, so the choice is the same next year. The Analysis Function's minimum pipeline also allows a manual step only when it is documented.</p><p>Sources: Government Analysis Function, Reproducible Analytical Pipelines strategy.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -313,22 +313,6 @@ dwell = (imports.groupby("month")
     </ul>
   </div>
   <aside class="notes"><p>Ask the heading; take numbers. Press 1: 23 of 40. Press 2: the cost in hours. Press 3: seven kinds of failure, and the one whose name needs explaining.</p><p>Synthetic re-run record of Lab 1.3: 1,560 minutes, exactly 26 hours. The lab's table and policy file add hours already rounded by kind, so they give 25.9. The log is the evidence for the policy: without it, the policy is a list of good intentions.</p></aside>
-</section>
-
-<section class="slide" id="hours-not-counts" data-lo="LO1">
-  <div class="kicker">Count and cost</div>
-  <h2>Which kind of failure cost the most hours?</h2>
-  <div class="bars">
-    <div class="row"><span>Absolute path (9)</span><div class="bar c-teal frag" data-frag="a" style="--w:13%"></div><span class="val frag" data-frag="a">1.3 h</span></div>
-    <div class="row"><span>No lock file (7)</span><div class="bar c-cyan frag" data-frag="a" style="--w:26%"></div><span class="val frag" data-frag="a">2.5 h</span></div>
-    <div class="row"><span>README drift (6)</span><div class="bar c-amber frag" data-frag="a" style="--w:52%"></div><span class="val frag" data-frag="a">5.1 h</span></div>
-    <div class="row"><span>Missing input (5)</span><div class="bar c-amber frag" data-frag="a" style="--w:51%"></div><span class="val frag" data-frag="a">5.0 h</span></div>
-    <div class="row"><span>Manual step (4)</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">9.8 h</span></div>
-    <div class="row"><span>Undefined column (4), no seed (3)</span><div class="bar c-teal frag" data-frag="a" style="--w:12%"></div><span class="val frag" data-frag="a">1.2, 1.0 h</span></div>
-  </div>
-  <p class="caption">In brackets: the count of failures.</p>
-  <p class="frag" data-frag="b"><b>The rules follow the hours, not the counts.</b></p>
-  <aside class="notes"><p>Ask the heading; the counts are on screen, the hours are not. Press 1: the hours. Absolute paths failed nine times but each cost a few minutes. The four manual steps cost two to three hours each, because the reviewer had to find a hand edit that no file records. Press 2: the rule for the policy.</p><p>From Lab 1.3, task 1. "No seed" cost 63 minutes; the lab rounds it to 1.0 hours.</p></aside>
 </section>
 
 <section class="slide" id="rule-shape" data-lo="LO1">
@@ -372,20 +356,6 @@ README drift    names containers.csv</code></pre>
   <aside class="notes"><p>Ask the heading, then ask which ones a script would miss. Press 1: what it finds, five kinds. Press 2: what it cannot see. The meaning of a column also needs a person: a script sees a missing dictionary, not a vague definition.</p><p>From the Lab 1.3 solution run of <code>U.repo_lint</code>, a check of about thirty lines.</p></aside>
 </section>
 
-<section class="slide" id="rerun-cost" data-lo="LO1">
-  <div class="kicker">Cost and saving</div>
-  <h2>19 hours of setup: what does the policy save each quarter?</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Five automated checks, a template, one reviewer item</li>
-      <li class="frag" data-frag="a">About 18 of the 26 hours; the first quarter roughly breaks even</li>
-      <li class="frag" data-frag="b">The cost moves from the reviewer to the analyst, where it is smallest</li>
-    </ul>
-    <div class="card c-amber frag" data-frag="c"><h4>Your call as head of unit</h4><p class="small mb0">A repository that fails the automated check goes back to its analyst. The review starts when it passes.</p></div>
-  </div>
-  <aside class="notes"><p>Ask the heading: 26 hours were lost last quarter; how many would these rules save? Press 1: the saving. Press 2: who pays now. Press 3: the decision only the head of unit can take.</p><p>From the Lab 1.3 solution run: about 18 hours saved a quarter (the lab prints 18.2) against 19 hours of setup, so the first quarter ends 0.8 hours short. Expect pushback ("we do not have time"): the time is spent anyway, by reviewers, on failures that recur.</p></aside>
-</section>
-
 <section class="slide" id="check-enforce-manual" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
   <h2>How is the manual-step rule enforced?</h2>
@@ -403,7 +373,37 @@ README drift    names containers.csv</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
-  <aside class="notes"><p>Nobody fixes a repository in this lab: it is a policy lab. Insist on evidence for each rule before the choice of enforcement. Common failure: "automated check" for the manual step; the problems check names it. Stretch: the rule to drop if the policy is too long (undefined columns saves least).</p></aside>
+  <aside class="notes"><p>Nobody fixes a repository in this lab: it is a policy lab. Insist on evidence for each rule before the choice of enforcement. Common failure: "automated check" for the manual step; the problems check names it. Stretch: the rule to drop if the policy is too long (undefined columns saves least). The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="hours-not-counts" data-lo="LO1">
+  <div class="kicker">Count and cost</div>
+  <h2>Which kind of failure cost the most hours?</h2>
+  <div class="bars">
+    <div class="row"><span>Absolute path (9)</span><div class="bar c-teal frag" data-frag="a" style="--w:13%"></div><span class="val frag" data-frag="a">1.3 h</span></div>
+    <div class="row"><span>No lock file (7)</span><div class="bar c-cyan frag" data-frag="a" style="--w:26%"></div><span class="val frag" data-frag="a">2.5 h</span></div>
+    <div class="row"><span>README drift (6)</span><div class="bar c-amber frag" data-frag="a" style="--w:52%"></div><span class="val frag" data-frag="a">5.1 h</span></div>
+    <div class="row"><span>Missing input (5)</span><div class="bar c-amber frag" data-frag="a" style="--w:51%"></div><span class="val frag" data-frag="a">5.0 h</span></div>
+    <div class="row"><span>Manual step (4)</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">9.8 h</span></div>
+    <div class="row"><span>Undefined column (4), no seed (3)</span><div class="bar c-teal frag" data-frag="a" style="--w:12%"></div><span class="val frag" data-frag="a">1.2, 1.0 h</span></div>
+  </div>
+  <p class="caption">In brackets: the count of failures.</p>
+  <p class="frag" data-frag="b"><b>The rules follow the hours, not the counts.</b></p>
+  <aside class="notes"><p>Ask the heading; the counts are on screen, the hours are not. Press 1: the hours. Absolute paths failed nine times but each cost a few minutes. The four manual steps cost two to three hours each, because the reviewer had to find a hand edit that no file records. Press 2: the rule for the policy.</p><p>From Lab 1.3, task 1. "No seed" cost 63 minutes; the lab rounds it to 1.0 hours.</p></aside>
+</section>
+
+<section class="slide" id="rerun-cost" data-lo="LO1">
+  <div class="kicker">Cost and saving</div>
+  <h2>19 hours of setup: what does the policy save each quarter?</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Five automated checks, a template, one reviewer item</li>
+      <li class="frag" data-frag="a">About 18 of the 26 hours; the first quarter roughly breaks even</li>
+      <li class="frag" data-frag="b">The cost moves from the reviewer to the analyst, where it is smallest</li>
+    </ul>
+    <div class="card c-amber frag" data-frag="c"><h4>Your call as head of unit</h4><p class="small mb0">A repository that fails the automated check goes back to its analyst. The review starts when it passes.</p></div>
+  </div>
+  <aside class="notes"><p>Ask the heading: 26 hours were lost last quarter; how many do your rules save? Press 1: the saving. Press 2: who pays now. Press 3: the decision only the head of unit can take.</p><p>From the Lab 1.3 solution run: about 18 hours saved a quarter (the lab prints 18.2) against 19 hours of setup, so the first quarter ends 0.8 hours short. Expect pushback ("we do not have time"): the time is spent anyway, by reviewers, on failures that recur.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -462,20 +462,6 @@ README drift    names containers.csv</code></pre>
   <aside class="notes"><p>Press 1: verify and disclose. Before press 2 ask: "An auditor asks how this draft was made. What can you put on the table?" Press 2: the process evidence, kept in the repository. Press 3: the data rules.</p><p>Each card is one to three rules in the reference set (V1 to V3, D1 and D2, K1 and K2, C1 and C2).</p></aside>
 </section>
 
-<section class="slide" id="eight-scenarios" data-lo="LO3">
-  <div class="kicker">Test before adopting</div>
-  <h2>Allowed, needs action, or a breach?</h2>
-  <table class="t small">
-    <tr><th>What the analyst did</th><th>Under the rules</th></tr>
-    <tr><td>Sent a board paper with an assisted summary and no word about it</td><td class="frag" data-frag="a">Breach: no disclosure line</td></tr>
-    <tr><td>Used the approved tool on public statistics; prompts and outputs kept</td><td class="frag" data-frag="b">Allowed</td></tr>
-    <tr><td>Tried a free chatbot found online on anonymised data</td><td class="frag" data-frag="c">Breach: not an approved tool</td></tr>
-    <tr><td>Ran the assistant's code and checked three numbers by hand; kept the run only</td><td class="frag" data-frag="d">Needs action: keep prompts and a verification record</td></tr>
-  </table>
-  <div class="callout tip mt frag" data-frag="e"><b>The test.</b> Two people apply the rules and reach one verdict.</div>
-  <aside class="notes"><p>Vote on each row before its press; ask which rule decides it. Press 1: a breach. Press 2: allowed. Press 3: a breach, whatever the data. Press 4: needs action. Press 5: what a unit tests before it adopts its rules.</p><p>Four of the lab's eight scenarios (S3, S6, S8 and S4). Leave the other four to the lab.</p></aside>
-</section>
-
 <section class="slide" id="unaided-practice" data-lo="LO3 LO4">
   <div class="kicker">One more case</div>
   <h2>An analyst never works without the assistant. Is that a problem?</h2>
@@ -503,7 +489,21 @@ README drift    names containers.csv</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>AI-tutor: participants may ask the tutor to question their rules, not to write them. Common failure: rules that restate the guideline ("verify outputs") with no record behind them; the problems check flags missing re-run and prompt rules. The reference set decides all eight scenarios once the unaided rule is added.</p></aside>
+  <aside class="notes"><p>AI-tutor: participants may ask the tutor to question their rules, not to write them. Common failure: rules that restate the guideline ("verify outputs") with no record behind them; the problems check flags missing re-run and prompt rules. The reference set decides all eight scenarios once the unaided rule is added. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="eight-scenarios" data-lo="LO3">
+  <div class="kicker">Test before adopting</div>
+  <h2>Allowed, needs action, or a breach?</h2>
+  <table class="t small">
+    <tr><th>What the analyst did</th><th>Under the rules</th></tr>
+    <tr><td>Sent a board paper with an assisted summary and no word about it</td><td class="frag" data-frag="a">Breach: no disclosure line</td></tr>
+    <tr><td>Used the approved tool on public statistics; prompts and outputs kept</td><td class="frag" data-frag="b">Allowed</td></tr>
+    <tr><td>Tried a free chatbot found online on anonymised data</td><td class="frag" data-frag="c">Breach: not an approved tool</td></tr>
+    <tr><td>Ran the assistant's code and checked three numbers by hand; kept the run only</td><td class="frag" data-frag="d">Needs action: keep prompts and a verification record</td></tr>
+  </table>
+  <div class="callout tip mt frag" data-frag="e"><b>The test.</b> Two people apply the rules and reach one verdict.</div>
+  <aside class="notes"><p>Compare with the verdicts of Lab 1.4. Vote on each row before its press; ask which rule decides it. Press 1: a breach. Press 2: allowed. Press 3: a breach, whatever the data. Press 4: needs action. Press 5: what a unit tests before it adopts its rules.</p><p>Four of the lab's eight scenarios (S3, S6, S8 and S4).</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">
