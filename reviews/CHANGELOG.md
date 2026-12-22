@@ -8,7 +8,10 @@ No outcome, slide id, checkpoint key, practice question, lab or figure changed.
 - All three days: other slides that gave the finished answer to a lab task now follow their lab, in the same order as before. The notes follow the new order.
   - Day 1: `rank-by-payback`, `not-every-step` (Lab 1.2); `hours-not-counts`, `rerun-cost` (1.3); `eight-scenarios` (1.4).
   - Day 2: `who-rushed`, `verification-rule` (2.2); `three-months`, `unaided-in-plan` (2.3); `the-rota`, `mentoring-pairs` (2.4).
-  - Day 3: `scope-record` (3.1); `where-they-part`, `definition-card`, `assumption-breaks` (3.2); `three-options` (3.3); `who-first` (3.4).
+  - Day 3: `scope-record` (3.1); `where-they-part`, `definition-card`, `assumption-breaks` (3.2); `three-options` (3.3); `q2-error`, `who-first` (3.4).
+- What a lab needs is taught before it: the plan's 2-hour threshold (`the-draft`) and the severity anchor (`alone-then-compare`) for Lab 2.1, what makes a development plan (`skills-profile`) for Lab 2.3, and how juniors are paired with mentors (new slide `mentor-rule`) for Lab 2.4. `mentoring-pairs` keeps the result.
+- Day 3: `the-reply` shows the four parts of a reply without the decision. `correction-notice` shows what a notice holds and the facts Lab 3.4 needs, without the cause of the error.
+- The README and the notes of Day 1 say that five to ten minutes of a session are for the results after the lab. `queue-not-shortcut`, `unaided-practice` and `rank-by-payback` are reworded to fit their new neighbours.
 - Capstone: the course promised each participant a private version of the analysis with a private key, and none exists. Everyone is now assessed on the supplied practice analysis, and the text says that its key is public. The marks go to the evidence, the ranking and the defence, not to the bare list of flaws. The second criterion of the rubric is now called "Review findings: evidence and ranking"; its 30 points, and all other points, are unchanged. Changed in the README, the capstone brief, the answer key and the slides (`own-variant`, `rubric`, `review` and notes).
 
 ## 2027.4.0 (2026-12-20)
