@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.5.0"
+version: "2027.5.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-407/index.html"
@@ -17,7 +17,7 @@ Set the unit's quality standard, run review as a system, and hold the line on ev
 
 Participants lead the analytics unit of a fictional port authority with four terminals (the case organisation): twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard, decide which manual steps to automate, turn a quarter of re-runs into repository rules, set the unit's rules for AI-assisted work and the hours to verify it, review colleagues' analyses and turn findings into feedback, agree a KPI definition with the domain teams that own it, and negotiate scope and deadline with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.
 
-**Who it is for:** Specialists. Data scientists who have completed the level 300 core and practicum, or can show equivalent work: an analysis they led from question to recommendation and defended.
+**Who it is for:** Practitioners. Data scientists who have completed the level 300 core and practicum, or can show equivalent work: an analysis they led from question to recommendation and defended.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -175,4 +175,4 @@ A quality-assurance pack for one high-risk analysis (applied standard, review re
 
 SDAIA Academy · Data Science Track · Leading Analytical Work: Review, Standards and Stakeholders
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit 1a0a338
+Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit 4d8939b

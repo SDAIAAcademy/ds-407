@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.5.0"
+version: "2027.5.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Set the unit's quality standard, run review as a system, and hold the line on ev
 
 Participants lead the analytics unit of a fictional port authority with four terminals (the case organisation): twelve analysts whose work increasingly starts as an assistant's draft. They write a proportionate quality-assurance standard, decide which manual steps to automate, turn a quarter of re-runs into repository rules, set the unit's rules for AI-assisted work and the hours to verify it, review colleagues' analyses and turn findings into feedback, agree a KPI definition with the domain teams that own it, and negotiate scope and deadline with role-played sponsors, one of whom asks for an unfavourable result to be dropped. DS-310 teaches reviewing one analysis; this course sets the standards and runs the system.
 
-- **Audience:** Specialists. Data scientists who have completed the level 300 core and practicum, or can show equivalent work: an analysis they led from question to recommendation and defended.
+- **Audience:** Practitioners. Data scientists who have completed the level 300 core and practicum, or can show equivalent work: an analysis they led from question to recommendation and defended.
 - **Prerequisites:** DS-310 Problem Framing and Analytical Review; DS-206 Analysis with AI Assistants: Delegate, Verify, Reproduce; DS-307 Metrics, Semantic Models and Dashboards; Has reviewed an analysis written by someone else and written comments the author acted on; Uses version control for analysis code; Setup: a laptop processor with uv, or Google Colab. Nothing downloads a model; a free hosted model key is optional (every assistant and tutor cell has a stand-in). Run 00_setup_check before Day 1; see labs/README.md.
 - **Case study:** A fictional port authority: The port authority is the case organisation; its analytics unit of twelve analysts serves marine operations, commercial affairs, finance and staffing, with more and more work starting as a draft by the unit's drafting assistant. Participants, as the unit's head, write the assurance standard from a log of 30 requests, choose which manual step to automate from a year of errors, write repository rules from a quarter of re-runs, set rules for assisted work and the hours to verify it, calibrate severity with a second reviewer on a seeded-flaw berth-delay analysis, write feedback and a review rota, agree a KPI definition and test a queueing method new to the unit, and negotiate scope and a pressured subgroup finding with two role-played sponsors. The capstone is the quality-assurance pack for the marine pilot staffing analysis. All data is synthetic and generated with a fixed seed.
 
