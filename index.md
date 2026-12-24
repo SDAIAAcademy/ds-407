@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.5.1"
+version: "2027.5.2"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-407/index.html"
@@ -175,4 +175,4 @@ A quality-assurance pack for one high-risk analysis (applied standard, review re
 
 SDAIA Academy · Data Science Track · Leading Analytical Work: Review, Standards and Stakeholders
 
-Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit 4d8939b
+Course version 2027.5.2 · engine 1.1.2 · built 2026-12-24 · commit 1441823

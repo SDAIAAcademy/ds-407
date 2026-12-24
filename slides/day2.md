@@ -1,7 +1,7 @@
 ---
 course: "Leading Analytical Work: Review, Standards and Stakeholders"
 code: "DS-407"
-version: "2027.5.1"
+version: "2027.5.2"
 deck: "day2"
 day: 2
 language: "en"

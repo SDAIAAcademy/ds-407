@@ -1,6 +1,6 @@
 # Leading Analytical Work: Review, Standards and Stakeholders
 
-> Set the unit's quality standard, run review as a system, and hold the line on evidence with sponsors. SDAIA Academy course DS-407, version 2027.5.1, in English.
+> Set the unit's quality standard, run review as a system, and hold the line on evidence with sponsors. SDAIA Academy course DS-407, version 2027.5.2, in English.
 
 Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
 
